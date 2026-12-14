@@ -23,7 +23,7 @@ jobs:
   e2e-shard:
     name: End-to-end tests (${{ matrix.shard }}/12)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -53,11 +53,12 @@ jobs:
         run: pnpm exec playwright install-deps chromium firefox webkit
 
       # Non-blocking for now (see the top of this file). One retry, not two, so the
-      # known failures don't triple the run.
+      # known failures don't triple the run. Playwright stops itself after 25 minutes,
+      # before the job's own timeout, so a slow shard reports rather than being cancelled.
       - name: Run the end-to-end tests
         id: e2e
         continue-on-error: true
-        run: pnpm test:e2e --shard=${{ matrix.shard }}/12 --retries=1
+        run: pnpm test:e2e --shard=${{ matrix.shard }}/12 --retries=1 --global-timeout=1500000
 
       - name: Report failures
         if: steps.e2e.outcome == 'failure'
