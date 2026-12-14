@@ -1,3 +1,3 @@
 import { describeEachTemplate } from './templates-harness';
 
-describeEachTemplate(2, 4);
+describeEachTemplate(2, 6);

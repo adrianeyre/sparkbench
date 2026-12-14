@@ -67,8 +67,11 @@ describe('ESC and brushless motor (#288, ADR-0100)', () => {
         ],
         [V('battery', 'bat', '0', battery)],
       ),
-      { sampleInterval: 5e-3 },
+      // Simulated time only: a busy test machine must not use up the solver's wall-clock budget.
+      { sampleInterval: 5e-3, now: () => 0 },
     );
+  /** Seconds of ESC and motor Run: about 15 s on an idle machine, several times that in CI. */
+  const ESC_TIMEOUT = 120_000;
   const ARM_THEN_HALF = `#include <Servo.h>
 Servo esc;
 void setup() {
@@ -80,17 +83,21 @@ void setup() {
 void loop() {}
 `;
 
-  it('[unit] plays its power-on notes, arms on low throttle, then spins the motor', () => {
-    const run = escRun(ARM_THEN_HALF);
-    const early = run.advance(0.05).samples.at(-1)!.digital!['E1']!;
-    expect(Number(early.tone)).toBeGreaterThan(0);
-    const armed = run.advance(1.4).samples.at(-1)!.digital!['E1']!;
-    expect(armed.state).toBe(ESC_STATES.armed);
-    const spinning = run.advance(3).samples.at(-1)!.digital!;
-    expect(Number(spinning['M1']!.rpm)).toBeGreaterThan(3000);
-    expect(Number(spinning['E1']!.throttle)).toBeCloseTo(0.5, 1);
-    expect(run.faults).toEqual([]);
-  });
+  it(
+    '[unit] plays its power-on notes, arms on low throttle, then spins the motor',
+    { timeout: ESC_TIMEOUT },
+    () => {
+      const run = escRun(ARM_THEN_HALF);
+      const early = run.advance(0.05).samples.at(-1)!.digital!['E1']!;
+      expect(Number(early.tone)).toBeGreaterThan(0);
+      const armed = run.advance(1.4).samples.at(-1)!.digital!['E1']!;
+      expect(armed.state).toBe(ESC_STATES.armed);
+      const spinning = run.advance(3).samples.at(-1)!.digital!;
+      expect(Number(spinning['M1']!.rpm)).toBeGreaterThan(3000);
+      expect(Number(spinning['E1']!.throttle)).toBeCloseTo(0.5, 1);
+      expect(run.faults).toEqual([]);
+    },
+  );
 
   it('[unit] a high throttle at power-on does not arm it, and the motor stays still', () => {
     const run = escRun(`#include <Servo.h>
@@ -112,7 +119,7 @@ void loop() {}
     expect(v['E1:bec'] ?? 0).toBeGreaterThan(0);
   });
 
-  it('[unit] a propeller loads it: slower and more current', () => {
+  it('[unit] a propeller loads it: slower and more current', { timeout: ESC_TIMEOUT }, () => {
     const free = escRun(ARM_THEN_HALF).advance(3).samples.at(-1)!;
     const loaded = escRun(ARM_THEN_HALF, 11.1, '8x4.5').advance(3).samples.at(-1)!;
     expect(Number(loaded.digital!['M1']!.rpm)).toBeLessThan(Number(free.digital!['M1']!.rpm));

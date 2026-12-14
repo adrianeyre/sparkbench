@@ -116,7 +116,8 @@ describe('nRF24L01 Radio link (#223, #245)', () => {
     expect(state?.R1?.radioLost).toBe(3);
   });
 
-  it('an unpowered receiver loses it', () => {
+  // The unpowered radio's floating supply takes many small solver steps: about 20 s idle.
+  it('an unpowered receiver loses it', { timeout: 120_000 }, () => {
     const { radioMessages } = run([
       nano('A', SENDER, spiPins('A')),
       radio('R1', 'A'),

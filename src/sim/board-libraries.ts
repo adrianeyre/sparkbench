@@ -134,6 +134,12 @@ export { serialPortNames };
 
 /** Bytes a serial port holds before more are lost, as in the Arduino core. */
 export const SERIAL_RX_BUFFER = 64;
+/**
+ * Bytes not yet sent may queue this far ahead (s) before new ones are dropped from
+ * the line. A Program printing in a tight loop prints far faster than 9600 baud
+ * sends; without a limit its TX edges would pile up without end.
+ */
+export const TX_BACKLOG = 1;
 /** `Serial.setTimeout`'s default (ms). */
 const SERIAL_TIMEOUT = 1000;
 /** Object numbers for the receive-only SoftwareSerials a library makes itself (#286, Rdm6300). */
@@ -626,10 +632,12 @@ export function boardLibraries(host: BoardHost) {
     // #270: bytes go out one after another, 10 bits each.
     // #286: text sent while earlier bytes are still going out follows them on the line.
     const start = s.baud !== null && s.baud > 0 ? Math.max(s.txDoneAt, time) : time;
-    if (s.baud !== null && s.baud > 0) s.txDoneAt = start + (text.length * 10) / s.baud;
     // A board with no USB (#279, the Pro Mini-style board) reaches the Serial Monitor
     // only through a USB-serial adapter on its TX Pin.
     if (s.index === 0 && !profile.noUsb) host.ctx().message({ type: 'serial', text, time });
+    // The line is TX_BACKLOG behind: this text never goes out on it.
+    if (start - time > TX_BACKLOG) return;
+    if (s.baud !== null && s.baud > 0) s.txDoneAt = start + (text.length * 10) / s.baud;
     if (s.uart && bus) bus.send(s.uart, text, start);
     host.transmit?.(s.index, text, start);
   };

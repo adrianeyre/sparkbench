@@ -4,7 +4,12 @@ import {
   type DigitalBlockElement,
   type ProgramLanguage,
 } from '../model';
-import { boardLibraries, serialPortNames, type PinEdgeListener } from './board-libraries';
+import {
+  boardLibraries,
+  serialPortNames,
+  TX_BACKLOG,
+  type PinEdgeListener,
+} from './board-libraries';
 import type { BusHub, UartPort } from './bus';
 import { inputLibraries } from './input-libraries';
 import type { OutputLevel } from './digital';
@@ -181,8 +186,6 @@ export const SERVO_MIN_PULSE = 1000;
 export const SERVO_MAX_PULSE = 2000;
 /** `pulseIn`'s default timeout (s), as on an Uno. */
 const PULSE_IN_TIMEOUT = 1;
-/** Bytes not yet sent may queue this far ahead (s) before new ones are dropped. */
-const TX_BACKLOG = 1;
 
 interface ServoState {
   slot: number | null;
