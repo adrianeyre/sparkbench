@@ -33,17 +33,45 @@ jobs:
       - run: pnpm content:check
       - run: pnpm format:check
 
-  unit:
-    name: Unit tests
+  # The unit tests run on 8 machines at once. `--shard` splits the files by how long
+  # each takes (tests/unit-timings.json, scripts/test-sequencer.ts), so the shards finish
+  # together; `pnpm test:timings` refreshes the times after a slow file is added or split.
+  unit-shard:
+    name: Unit tests (${{ matrix.shard }}/8)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      # A worker that runs many Circuits in one file can pass the default heap limit.
+      NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
-      - run: pnpm test
+      - run: pnpm test --shard=${{ matrix.shard }}/8
 
-  e2e:
-    name: End-to-end tests
+  # One check named "Unit tests" for branch protection, whatever the shard count.
+  unit:
+    name: Unit tests
+    needs: unit-shard
+    if: always()
     runs-on: ubuntu-latest
+    steps:
+      - name: Every shard passed
+        run: test "${{ needs.unit-shard.result }}" = success
+
+  # Playwright splits the specs across 12 machines, each building the app itself rather
+  # than waiting for the Build job.
+  e2e-shard:
+    name: End-to-end tests (${{ matrix.shard }}/12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
@@ -68,15 +96,25 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium firefox webkit
 
-      - run: pnpm test:e2e
+      - run: pnpm test:e2e --shard=${{ matrix.shard }}/12
 
       - name: Upload the Playwright report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 14
+
+  # One check named "End-to-end tests" for branch protection, whatever the shard count.
+  e2e:
+    name: End-to-end tests
+    needs: e2e-shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every shard passed
+        run: test "${{ needs.e2e-shard.result }}" = success
 
   build:
     name: Build

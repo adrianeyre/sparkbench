@@ -1,7 +1,7 @@
 /**
  * `node scripts/generate-board-content.ts`: writes the Microcontroller boards
  * topic (#185) from `scripts/boards/content.ts`: its Missions (with
- * `scripts/boards/plays.json`, which `tests/unit/missions-content.test.ts`
+ * `scripts/boards/plays.json`, which `tests/unit/missions-plays.ts`
  * plays), its "Meet the board" Lessons and a Template of each finished
  * Mission. Refuses to write anything that reads above grade 7.
  */

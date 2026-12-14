@@ -2,7 +2,7 @@
  * `node scripts/generate-missions.ts [--notes] [id-or-topic ...]`: builds every
  * Mission from its spec in `scripts/missions/` (Missions 11 onwards; 1–10 are
  * written by hand) and writes `content/missions/<id>/` plus
- * `scripts/missions/plays.json`, which `tests/unit/missions-content.test.ts`
+ * `scripts/missions/plays.json`, which `tests/unit/missions-plays.ts`
  * uses to play each one end to end. Refuses to write when any Mission fails to
  * lay out, reads above grade 7, or doesn't play through. `--notes` prints the
  * readings at the end of each Step, for choosing bands.

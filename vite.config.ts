@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { BACKGROUND_COLOUR, THEME_COLOUR } from './scripts/brand.ts';
 import { siteFilesPlugin } from './scripts/site-files-plugin.ts';
 import { syncLocales } from './scripts/sync-locales.ts';
+import DurationSequencer from './scripts/test-sequencer.ts';
 import { SITE } from './src/site.ts';
 
 /** The version the footer shows: package.json's, which each release sets (ADR-0040). */
@@ -184,6 +185,9 @@ export default defineConfig({
     // Content checks read every Lesson, Mission and Template and solve their Circuits:
     // a few seconds alone, but more than the default 5 s while every file runs at once.
     testTimeout: 30_000,
+    // `--shard` splits the files by how long each takes (tests/unit-timings.json), so
+    // every CI shard finishes at about the same time.
+    sequence: { sequencer: DurationSequencer },
     // Type-level tests (e.g. the Circuit is read-only) live in *.test-d.ts.
     typecheck: {
       enabled: true,

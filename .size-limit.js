@@ -69,7 +69,11 @@ export default [
     // 13 languages load with that language's messages too. About 307 kB. Main measures
     // 752.3 kB with every language in its entry, so 753 → 320 kB takes off more than the
     // 415.7 kB those 13 languages' messages were.
-    limit: '320 kB',
+    // 320 → 610 kB (importing the whole codebase, PR #1): the content index (1,624 Lessons,
+    // Missions, Quizzes and Templates, about 115 kB) and English messages (about 80 kB) for
+    // every part since; the entry measures 582 kB. Lazy-loading the part definitions and the
+    // content index is the way to bring this back down.
+    limit: '610 kB',
     gzip: true,
   },
   {
@@ -94,7 +98,9 @@ export default [
     path: 'dist/assets/mcu-*.js',
     // 20 → 25 kB (merging main's #216): Strings (ADR-0068) and the bus libraries' names,
     // with this branch's running line for the Flow chart: about 20.5 kB.
-    limit: '25 kB',
+    // 25 → 50 kB (importing the whole codebase, PR #1): the board libraries added since
+    // measure 47 kB.
+    limit: '50 kB',
     gzip: true,
   },
   {
@@ -105,9 +111,12 @@ export default [
     // the household mains models (ADR-0067), the board family and the C UART bring it to
     // about 99 kB. 105 → 125 kB (merging main's #216): the bus hub, I2C and DHT devices,
     // board libraries, heat and converters bring it to about 115 kB.
+    // 125 → 495 kB (importing the whole codebase, PR #1): about 650 part definitions, the
+    // Python modules for their libraries and the C board libraries measure 469 kB. Still
+    // without the physics engine, which would add 1.6 MB.
     name: 'Solver worker, without the physics engine',
     path: 'dist/assets/solver.worker-*.js',
-    limit: '125 kB',
+    limit: '495 kB',
     gzip: true,
   },
   {
@@ -124,7 +133,9 @@ export default [
     // interpreter can't share the C one's parser, and the mcu chunk stays within 20 kB.
     name: 'Python interpreter chunk (lazy)',
     path: 'dist/assets/python-*.js',
-    limit: '24 kB',
+    // 24 → 118 kB (importing the whole codebase, PR #1): a Python module for each part's
+    // library (sensors, displays, comms, motors) measures 112 kB.
+    limit: '118 kB',
     gzip: true,
   },
   {

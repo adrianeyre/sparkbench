@@ -176,7 +176,7 @@ function measureLeaves(check: Check): Check[] {
   }
 }
 
-/** A learner's Bench, as `tests/unit/missions-content.test.ts` plays it. */
+/** A learner's Bench, as `tests/unit/missions-bench.ts` plays it. */
 class Bench {
   circuit: Circuit;
   samples: Sample[] = [];

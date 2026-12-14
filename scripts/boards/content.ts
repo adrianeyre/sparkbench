@@ -6,7 +6,7 @@
  * Each Mission starts with its board (or boards) already on the Bench, its
  * Program loaded, so nobody has to type code: the learner wires the parts,
  * reads the Program, then Runs and tries it. Layouts are explicit, Hole by
- * Hole; `tests/unit/missions-content.test.ts` plays each Mission from
+ * Hole; `tests/unit/missions-plays.ts` plays each Mission from
  * `scripts/boards/plays.json` and checks every Step fails before and passes
  * after, and the Template tests Run each finished build.
  */

@@ -113,6 +113,11 @@ interface BlockRuntime {
   drivenSupply: number;
 }
 
+/** Whether `a` leaves the queue before `b`: sooner, or queued first at the same time. */
+function earlier(a: QueuedEvent, b: QueuedEvent): boolean {
+  return a.time < b.time || (a.time === b.time && a.seq < b.seq);
+}
+
 interface QueuedEvent {
   readonly time: number;
   readonly seq: number;
@@ -151,6 +156,7 @@ const SERIES_DATA_RESISTANCE = 1000;
 export class DigitalEngine {
   readonly #system: MnaSystem;
   readonly #blocks: BlockRuntime[];
+  /** A binary min-heap by (time, seq): a board in a tight loop keeps thousands of events waiting. */
   #queue: QueuedEvent[] = [];
   #seq = 0;
   readonly events: DigitalEvent[] = [];
@@ -423,7 +429,7 @@ export class DigitalEngine {
     const changes = new Map<string, ElectricalElement>();
     const due = time + 1e-15 * Math.max(1, time);
     while (this.#queue.length > 0 && this.#queue[0]!.time <= due) {
-      const event = this.#queue.shift()!;
+      const event = this.#dequeue();
       const block = this.#blocks[event.block]!;
       if (event.action.type === 'serial') {
         if (!block.powered || !block.logic.serialReceive) continue;
@@ -652,22 +658,41 @@ export class DigitalEngine {
   }
 
   /**
-   * Puts an event in the queue in time order, after any event at the same time
-   * (its seq is always the newest). A binary search, not a sort: a board printing
-   * in a tight loop keeps thousands of events waiting.
+   * Puts an event in the queue. Events leave in time order, and in the order they
+   * were queued at the same time (its seq is always the newest). A heap, not a
+   * sorted array: shifting and splicing thousands of waiting events made long runs
+   * quadratic.
    */
   #enqueue(event: QueuedEvent): void {
     const queue = this.#queue;
-    let lo = 0;
-    let hi = queue.length;
-    while (lo < hi) {
-      const mid = (lo + hi) >>> 1;
-      const other = queue[mid]!;
-      if (other.time < event.time || (other.time === event.time && other.seq < event.seq)) {
-        lo = mid + 1;
-      } else hi = mid;
+    let i = queue.push(event) - 1;
+    while (i > 0) {
+      const parent = (i - 1) >>> 1;
+      if (!earlier(event, queue[parent]!)) break;
+      queue[i] = queue[parent]!;
+      i = parent;
     }
-    queue.splice(lo, 0, event);
+    queue[i] = event;
+  }
+
+  /** Takes the earliest event off the queue, which must not be empty. */
+  #dequeue(): QueuedEvent {
+    const queue = this.#queue;
+    const first = queue[0]!;
+    const last = queue.pop()!;
+    if (queue.length === 0) return first;
+    let i = 0;
+    for (;;) {
+      const left = 2 * i + 1;
+      if (left >= queue.length) break;
+      const right = left + 1;
+      const child = right < queue.length && earlier(queue[right]!, queue[left]!) ? right : left;
+      if (!earlier(queue[child]!, last)) break;
+      queue[i] = queue[child]!;
+      i = child;
+    }
+    queue[i] = last;
+    return first;
   }
 
   #elementsFor(
