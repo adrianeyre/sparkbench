@@ -44,8 +44,8 @@ function gifInfo(gif: Buffer) {
 
 test.describe('Screenshot and GIF export (#111)', () => {
   test('Save picture downloads a PNG matching the canvas size', async ({ page }) => {
-    // Slow to draw and encode on a software renderer.
-    test.setTimeout(90_000);
+    // Slow to draw, read back and encode on a software renderer.
+    test.setTimeout(240_000);
     await openWithHooks(page);
     await load(page, ledCircuit());
     const download = page.waitForEvent('download');

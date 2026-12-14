@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { expect, test, type Page } from '@playwright/test';
 
 import { ledCircuit, load, openWithHooks, pressRun, runState, simTime } from './circuits';
-import { expectNoSeriousAxeViolations } from './helpers';
+import { expectNoSeriousAxeViolations, FIRST_FRAMES_TIMEOUT } from './helpers';
 import AxeBuilder from '@axe-core/playwright';
 
 /** #119: the Embed view, and the embed code in the share dialog. */
@@ -35,7 +35,7 @@ async function shareLed(page: Page): Promise<string> {
 async function openEmbed(page: Page, hash: string) {
   await page.goto(`/embed?test-hooks${hash}`);
   await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
   await expect
     .poll(() => page.evaluate(() => window.__sparkbench!.circuit().components.length))

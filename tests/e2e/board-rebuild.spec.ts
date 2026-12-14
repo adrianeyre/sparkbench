@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { reveal } from './helpers';
+import { reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** Rebuild the board (#183). */
 
@@ -14,7 +14,7 @@ async function stageReady(page: Page) {
   await page.waitForFunction(
     () => (window.__sparkbenchStages?.rebuild?.frameCount() ?? 0) > 0,
     null,
-    { timeout: 30_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
 }
 

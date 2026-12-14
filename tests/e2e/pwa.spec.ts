@@ -6,6 +6,7 @@ import { extname, join, normalize } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { ledCircuit, load, openWithHooks } from './circuits';
+import { FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** #108: installable PWA, offline use, and the update prompt. */
 
@@ -100,7 +101,7 @@ test.describe('Installable PWA (#108)', () => {
     await context.setOffline(true);
     await page.reload();
     await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-      timeout: 30_000,
+      timeout: FIRST_FRAMES_TIMEOUT,
     });
     await expect(page.getByTestId('network-status')).toContainText('Offline');
     await expect

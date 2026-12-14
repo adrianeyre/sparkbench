@@ -46,10 +46,16 @@ export function inHoles(board: string, pins: Record<string, string>) {
   };
 }
 
+/**
+ * How long to wait for the Bench's (or a 3D stage's) first frames. Seconds with a GPU; on
+ * CI's software renderer, building and compiling the first scene can take over a minute.
+ */
+export const FIRST_FRAMES_TIMEOUT = 90_000;
+
 /** Waits until the Bench has rendered a few frames. */
 export async function waitForBench(page: Page): Promise<void> {
   await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-    timeout: 60_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 }
 
@@ -63,7 +69,7 @@ export async function waitForBenchSettled(page: Page): Promise<void> {
       (window.__sparkbench?.frameCount() ?? 0) > 3 ||
       document.querySelector('[data-testid="renderer-unsupported"]') !== null,
     null,
-    { timeout: 60_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
 }
 

@@ -2,6 +2,7 @@ import { expect, type Page } from '@playwright/test';
 
 import type { Circuit, Component, Wire } from '../../src/model/circuit';
 import type { SparkbenchTestHooks } from '../../src/ui/simulation/test-hooks';
+import { FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /**
  * Test Circuits for the Run, Settings, Instrument and Challenge specs, and
@@ -225,7 +226,7 @@ export async function openWithHooks(page: Page, query = ''): Promise<void> {
       (window.__sparkbench?.frameCount() ?? 0) > 3 ||
       document.querySelector('[data-testid="renderer-unsupported"]') !== null,
     null,
-    { timeout: 60_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
 }
 

@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { choose, reveal } from './helpers';
+import { choose, reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** #96: the Maths tab's live values. */
 
 const embed = (page: Page) =>
   page.waitForFunction(() => (window.__sparkbenchEmbeds?.lesson?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 
 async function openLesson(page: Page, id: string, title: string) {

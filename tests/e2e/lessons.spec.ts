@@ -1,11 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { selectInList } from './circuits';
-import { expectNoSeriousAxeViolations, waitForBench, choose, reveal } from './helpers';
+import {
+  expectNoSeriousAxeViolations,
+  waitForBench,
+  choose,
+  reveal,
+  FIRST_FRAMES_TIMEOUT,
+} from './helpers';
 
 const embed = (page: Page) =>
   page.waitForFunction(() => (window.__sparkbenchEmbeds?.lesson?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 const ledLevel = (page: Page) =>
   page.evaluate(() => window.__sparkbenchEmbeds!.lesson!.ledLevel('led'));

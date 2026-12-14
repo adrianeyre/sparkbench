@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { reveal } from './helpers';
+import { reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** The Quiz asks in this order (content/quizzes/find-the-part). */
 const ANSWERS = ['p5', 'p7', 'p4', 'p1', 'p9', 'p6', 'p8', 'p3', 'p2'];
@@ -9,7 +9,7 @@ async function openQuiz(page: Page) {
   await reveal(page, '[data-quiz="find-the-part"]');
   await page.locator('[data-quiz="find-the-part"]').click();
   await page.waitForFunction(() => (window.__sparkbenchEmbeds?.quiz?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 }
 

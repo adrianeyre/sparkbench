@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openWithHooks } from './circuits';
-import { clickComponent, topView } from './helpers';
+import { clickComponent, topView, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /**
  * The Bench list in the Properties panel: Boards, Components and Wires fold
@@ -42,7 +42,7 @@ test('Boards, Components and Wires are collapsible, and stay as they were left',
 
   await page.reload();
   await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
   await expect(category(page, 'components').locator('xpath=..')).not.toHaveAttribute('open', '');
   await expect(category(page, 'boards').locator('xpath=..')).toHaveAttribute('open', '');
