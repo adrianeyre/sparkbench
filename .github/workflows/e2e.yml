@@ -20,15 +20,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Playwright splits the specs across 12 machines, each building the app itself.
+  # Playwright splits the specs across 24 machines, each building the app itself and
+  # running one browser at a time (see playwright.config.ts).
   e2e-shard:
-    name: End-to-end tests (${{ matrix.shard }}/12)
+    name: End-to-end tests (${{ matrix.shard }}/24)
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        shard:
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
@@ -57,7 +59,7 @@ jobs:
       # itself after 25 minutes, before the job's own timeout, so a slow shard reports
       # what it ran rather than being cancelled.
       - name: Run the end-to-end tests
-        run: pnpm test:e2e --shard=${{ matrix.shard }}/12 --retries=1 --global-timeout=1500000
+        run: pnpm test:e2e --shard=${{ matrix.shard }}/24 --retries=1 --global-timeout=1500000
 
       - name: Upload the Playwright report
         if: failure()

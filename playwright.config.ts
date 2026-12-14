@@ -25,7 +25,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  // One at a time on CI: every browser there draws in software, and two at once on a
+  // 4-core runner starve each other (WebGPU devices are lost, real-time Runs fall behind).
+  // e2e.yml splits the suite over more machines instead.
+  workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   expect: {
     toHaveScreenshot: { maxDiffPixelRatio: 0.02, animations: 'disabled' },
@@ -50,14 +53,13 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         launchOptions: {
           args: [
-            // With a GPU, turn WebGPU on so both renderer backends are exercised (ADR-0012).
-            // Without `--use-angle=default`, headless Chromium on macOS loses the WebGPU device.
-            // CI's runners have no GPU, and WebGPU on SwiftShader there loses its device
-            // ("Instance dropped in popErrorScope") part-way through a test, so CI uses the
-            // WebGL 2 backend, as a browser without WebGPU does.
-            ...(process.env.CI
-              ? []
-              : ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=default']),
+            // Turn WebGPU on so both renderer backends are exercised (ADR-0012). Without
+            // `--use-angle=default`, headless Chromium on macOS loses the WebGPU device. On
+            // CI's GPU-less runners this is WebGPU on SwiftShader, which is far quicker there
+            // than WebGL 2 on SwiftShader.
+            '--enable-unsafe-webgpu',
+            '--enable-features=Vulkan',
+            '--use-angle=default',
             // Buzzers and relay clicks (#76) are tested through the audio system, never heard.
             '--mute-audio',
           ],

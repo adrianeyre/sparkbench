@@ -121,7 +121,9 @@ test.describe('JSON export and import', () => {
     await expect(components(page)).toHaveCount(2);
     const path = testInfo.outputPath('exported.json');
     await writeFile(path, JSON.stringify(exported));
-    await importWithKeyboard(page, path, browserName);
+    // Straight into the Import button's file input: the keyboard route is tested above, and
+    // Firefox does not open a second file chooser in one page.
+    await page.locator('input[type="file"][accept=".json,application/json"]').setInputFiles(path);
     await expect(components(page)).toHaveCount(3);
 
     expect(await exportJson(page)).toEqual(exported);
