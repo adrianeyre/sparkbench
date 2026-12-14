@@ -1,0 +1,159 @@
+diff --git a/build/three.webgpu.js b/build/three.webgpu.js
+index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..8dd67934099d517c2d8643dc1b12c68e6011c809 100644
+--- a/build/three.webgpu.js
++++ b/build/three.webgpu.js
+@@ -6683,7 +6683,7 @@ class Attributes extends DataMap {
+ 				attribute.removeEventListener( 'dispose', attributeData.onDispose );
+ 
+ 				this._tracked.delete( attributeData.ref );
+-				this._registry.unregister( attributeData.ref );
++				if ( attributeData.ref !== undefined ) this._registry.unregister( attributeData.ref );
+ 
+ 			}
+ 
+@@ -7026,7 +7026,7 @@ class Geometries extends DataMap {
+ 			geometry.removeEventListener( 'dispose', geometryData.onDispose );
+ 
+ 			this._tracked.delete( geometryData.ref );
+-			this._registry.unregister( geometryData.ref );
++			if ( geometryData.ref !== undefined ) this._registry.unregister( geometryData.ref );
+ 
+ 			this.delete( geometry );
+ 
+@@ -10729,7 +10729,7 @@ class Textures extends DataMap {
+ 			renderTarget.removeEventListener( 'dispose', renderTargetData.onDispose );
+ 
+ 			this._tracked.delete( renderTargetData.ref );
+-			this._registry.unregister( renderTargetData.ref );
++			if ( renderTargetData.ref !== undefined ) this._registry.unregister( renderTargetData.ref );
+ 
+ 			//
+ 
+@@ -10771,7 +10771,7 @@ class Textures extends DataMap {
+ 			texture.removeEventListener( 'dispose', textureData.onDispose );
+ 
+ 			this._tracked.delete( textureData.ref );
+-			this._registry.unregister( textureData.ref );
++			if ( textureData.ref !== undefined ) this._registry.unregister( textureData.ref );
+ 
+ 			// if a texture is not ready for use, it falls back to a default texture so it's possible
+ 			// to use it for rendering. If a texture in this state is disposed, it's important to
+@@ -19591,7 +19591,7 @@ class Lighting {
+ 
+ 			if ( node !== undefined ) {
+ 
+-				this._registry.unregister( ref );
++				if ( ref !== undefined ) this._registry.unregister( ref );
+ 				node.dispose();
+ 
+ 			}
+diff --git a/build/three.webgpu.nodes.js b/build/three.webgpu.nodes.js
+index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..0a571c9f0d90a747b1158e3633b1a90068a28c17 100644
+--- a/build/three.webgpu.nodes.js
++++ b/build/three.webgpu.nodes.js
+@@ -33217,7 +33217,7 @@ class Attributes extends DataMap {
+ 				attribute.removeEventListener( 'dispose', attributeData.onDispose );
+ 
+ 				this._tracked.delete( attributeData.ref );
+-				this._registry.unregister( attributeData.ref );
++				if ( attributeData.ref !== undefined ) this._registry.unregister( attributeData.ref );
+ 
+ 			}
+ 
+@@ -33560,7 +33560,7 @@ class Geometries extends DataMap {
+ 			geometry.removeEventListener( 'dispose', geometryData.onDispose );
+ 
+ 			this._tracked.delete( geometryData.ref );
+-			this._registry.unregister( geometryData.ref );
++			if ( geometryData.ref !== undefined ) this._registry.unregister( geometryData.ref );
+ 
+ 			this.delete( geometry );
+ 
+@@ -37263,7 +37263,7 @@ class Textures extends DataMap {
+ 			renderTarget.removeEventListener( 'dispose', renderTargetData.onDispose );
+ 
+ 			this._tracked.delete( renderTargetData.ref );
+-			this._registry.unregister( renderTargetData.ref );
++			if ( renderTargetData.ref !== undefined ) this._registry.unregister( renderTargetData.ref );
+ 
+ 			//
+ 
+@@ -37305,7 +37305,7 @@ class Textures extends DataMap {
+ 			texture.removeEventListener( 'dispose', textureData.onDispose );
+ 
+ 			this._tracked.delete( textureData.ref );
+-			this._registry.unregister( textureData.ref );
++			if ( textureData.ref !== undefined ) this._registry.unregister( textureData.ref );
+ 
+ 			// if a texture is not ready for use, it falls back to a default texture so it's possible
+ 			// to use it for rendering. If a texture in this state is disposed, it's important to
+@@ -60793,7 +60793,7 @@ class Lighting {
+ 
+ 			if ( node !== undefined ) {
+ 
+-				this._registry.unregister( ref );
++				if ( ref !== undefined ) this._registry.unregister( ref );
+ 				node.dispose();
+ 
+ 			}
+diff --git a/src/renderers/common/Attributes.js b/src/renderers/common/Attributes.js
+index d054d0d1e855f2441be501616b89b02b69646075..ff77b5a069196f1b99719efc058055d6386f8552 100644
+--- a/src/renderers/common/Attributes.js
++++ b/src/renderers/common/Attributes.js
+@@ -85,7 +85,7 @@ class Attributes extends DataMap {
+ 				attribute.removeEventListener( 'dispose', attributeData.onDispose );
+ 
+ 				this._tracked.delete( attributeData.ref );
+-				this._registry.unregister( attributeData.ref );
++				if ( attributeData.ref !== undefined ) this._registry.unregister( attributeData.ref );
+ 
+ 			}
+ 
+diff --git a/src/renderers/common/Geometries.js b/src/renderers/common/Geometries.js
+index 086ab906cd5b6a91552d2afbecceb006332815e9..975468b63900bc6a15dd604d846abc5900d8b561 100644
+--- a/src/renderers/common/Geometries.js
++++ b/src/renderers/common/Geometries.js
+@@ -240,7 +240,7 @@ class Geometries extends DataMap {
+ 			geometry.removeEventListener( 'dispose', geometryData.onDispose );
+ 
+ 			this._tracked.delete( geometryData.ref );
+-			this._registry.unregister( geometryData.ref );
++			if ( geometryData.ref !== undefined ) this._registry.unregister( geometryData.ref );
+ 
+ 			this.delete( geometry );
+ 
+diff --git a/src/renderers/common/Lighting.js b/src/renderers/common/Lighting.js
+index f963e36452a550ac95f7b97698825f20f1a90f70..0318da05019f8a8ec67944069d9eebd939e6382e 100644
+--- a/src/renderers/common/Lighting.js
++++ b/src/renderers/common/Lighting.js
+@@ -155,7 +155,7 @@ class Lighting {
+ 
+ 			if ( node !== undefined ) {
+ 
+-				this._registry.unregister( ref );
++				if ( ref !== undefined ) this._registry.unregister( ref );
+ 				node.dispose();
+ 
+ 			}
+diff --git a/src/renderers/common/Textures.js b/src/renderers/common/Textures.js
+index 1084b2f90288142f45e01ddc9dd44b32eaadce45..7520abf7395759d2be4fd97e9f70d2932e3b36b2 100644
+--- a/src/renderers/common/Textures.js
++++ b/src/renderers/common/Textures.js
+@@ -662,7 +662,7 @@ class Textures extends DataMap {
+ 			renderTarget.removeEventListener( 'dispose', renderTargetData.onDispose );
+ 
+ 			this._tracked.delete( renderTargetData.ref );
+-			this._registry.unregister( renderTargetData.ref );
++			if ( renderTargetData.ref !== undefined ) this._registry.unregister( renderTargetData.ref );
+ 
+ 			//
+ 
+@@ -704,7 +704,7 @@ class Textures extends DataMap {
+ 			texture.removeEventListener( 'dispose', textureData.onDispose );
+ 
+ 			this._tracked.delete( textureData.ref );
+-			this._registry.unregister( textureData.ref );
++			if ( textureData.ref !== undefined ) this._registry.unregister( textureData.ref );
+ 
+ 			// if a texture is not ready for use, it falls back to a default texture so it's possible
+ 			// to use it for rendering. If a texture in this state is disposed, it's important to
