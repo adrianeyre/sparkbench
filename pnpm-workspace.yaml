@@ -18,8 +18,9 @@ minimumReleaseAgeExclude:
   - semantic-release@26.0.2
   - typescript-eslint@8.75.0
   - vite@8.4.2
-# three@0.187.0 throws `Invalid unregisterToken` when a geometry is disposed whose
-# attribute data was created without a registry ref (seen in CI's WebGPU-on-SwiftShader
-# Chromium). The patch skips unregister when there is no ref. Drop it once three fixes it.
+# three@0.187.0 throws when a geometry is disposed before its attributes reached the GPU
+# (seen in CI's WebGPU-on-SwiftShader Chromium): `Invalid unregisterToken` when there is
+# no registry ref, then reading `destroy` of the buffer that was never made. The patch
+# skips both. Drop it once three fixes it.
 patchedDependencies:
   three@0.187.0: patches/three@0.187.0.patch
