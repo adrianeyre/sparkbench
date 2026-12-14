@@ -45,7 +45,11 @@ async function captureClipboard(page: Page, { fail = false } = {}) {
   }, fail);
 }
 
-/** Import a file using only the keyboard: Tab to the Import button and press Enter. */
+/**
+ * Import a file using only the keyboard: Tab to the Import button and press Enter. It starts
+ * from the Export button beside it: tabbing from the top of the page goes through every open
+ * Parts drawer entry first, which takes minutes on a slow (software-rendered) browser.
+ */
 async function importWithKeyboard(page: Page, path: string, browserName: string) {
   const importButton = page.getByRole('button', { name: 'Import JSON' });
   // Start waiting before any key press: Playwright turns on file-chooser interception
@@ -53,10 +57,10 @@ async function importWithKeyboard(page: Page, path: string, browserName: string)
   const chooser = page.waitForEvent('filechooser');
   // Safari (WebKit) only tabs to buttons with Option+Tab by default.
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
-  // The open Parts drawer groups come first in the tab order, so this grows with the catalogue.
+  await page.getByRole('button', { name: 'Export JSON' }).focus();
   for (
     let i = 0;
-    i < 1000 && !(await importButton.evaluate((b) => b === document.activeElement));
+    i < 5 && !(await importButton.evaluate((b) => b === document.activeElement));
     i++
   ) {
     await page.keyboard.press(tab);

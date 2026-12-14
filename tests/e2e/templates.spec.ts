@@ -77,8 +77,15 @@ test('the picker lists every Template in 20 categories, is keyboard operable and
   await expect(dialog.locator('details[data-category]')).toHaveCount(20);
   // Only the first category starts open.
   await expect(dialog.locator('details[data-category][open]')).toHaveCount(1);
+  // Only its Templates' Open buttons show.
+  const firstCategory = await dialog
+    .locator('details[data-category]')
+    .first()
+    .locator('li[data-template]')
+    .count();
+  expect(firstCategory).toBeGreaterThan(0);
   await expect(dialog.locator('li[data-template] button:visible')).toHaveText(
-    Array.from({ length: 11 }, () => 'Open'),
+    Array.from({ length: firstCategory }, () => 'Open'),
   );
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

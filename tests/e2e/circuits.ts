@@ -218,9 +218,15 @@ export function generatorLedCircuit(frequency = 1): Circuit {
 export async function openWithHooks(page: Page, query = ''): Promise<void> {
   await page.goto(`/?test-hooks${query}`);
   await page.waitForFunction(() => window.__sparkbenchSim !== undefined);
-  await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
-  });
+  // Or the Bench says it cannot draw (no WebGL, as in Firefox on some GPU-less machines):
+  // the panels and the Run work without it.
+  await page.waitForFunction(
+    () =>
+      (window.__sparkbench?.frameCount() ?? 0) > 3 ||
+      document.querySelector('[data-testid="renderer-unsupported"]') !== null,
+    null,
+    { timeout: 60_000 },
+  );
 }
 
 /** Replaces the Circuit, as an import would. */

@@ -6,6 +6,12 @@ const drawer = (page: Page) => page.getByTestId('parts-drawer');
 /** Built-in Components in the drawer. */
 const PARTS = 644;
 
+/**
+ * Drawing every part's thumbnail: a few seconds on a GPU, a couple of minutes on CI's
+ * software renderer.
+ */
+const THUMBNAILS_TIMEOUT = 180_000;
+
 test.describe('parts drawer (#24)', () => {
   test('lists every Component under thirteen groups', async ({ page }) => {
     await page.goto('/');
@@ -666,12 +672,13 @@ test.describe('parts drawer (#24)', () => {
   });
 
   test('shows a thumbnail rendered from each procedural model', async ({ page }) => {
+    test.setTimeout(THUMBNAILS_TIMEOUT + 30_000);
     await page.goto('/');
     await waitForBench(page);
     // One per Component, plus one per Board.
     const boards = await drawer(page).locator('button[data-board]').count();
     await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
-      timeout: 30_000,
+      timeout: THUMBNAILS_TIMEOUT,
     });
     const src = await drawer(page).locator('img.thumb').first().getAttribute('src');
     expect(src).toMatch(/^data:image\/png;base64,/);
@@ -795,12 +802,13 @@ test.describe('parts drawer (#24)', () => {
   });
 
   test('axe reports no violations for the drawer', async ({ page }) => {
+    test.setTimeout(THUMBNAILS_TIMEOUT + 30_000);
     await page.goto('/');
     await waitForBench(page);
     // One per Component, plus one per Board.
     const boards = await drawer(page).locator('button[data-board]').count();
     await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
-      timeout: 30_000,
+      timeout: THUMBNAILS_TIMEOUT,
     });
     const results = await new AxeBuilder({ page })
       .include('[data-testid="parts-drawer"]')

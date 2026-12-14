@@ -49,7 +49,7 @@ export function inHoles(board: string, pins: Record<string, string>) {
 /** Waits until the Bench has rendered a few frames. */
 export async function waitForBench(page: Page): Promise<void> {
   await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: 60_000,
   });
 }
 
@@ -63,7 +63,7 @@ export async function waitForBenchSettled(page: Page): Promise<void> {
       (window.__sparkbench?.frameCount() ?? 0) > 3 ||
       document.querySelector('[data-testid="renderer-unsupported"]') !== null,
     null,
-    { timeout: 30_000 },
+    { timeout: 60_000 },
   );
 }
 
@@ -468,4 +468,19 @@ export function blinker() {
       wire('a40', 'tn40'),
     ],
   };
+}
+
+/**
+ * Whether the page renders in software (SwiftShader or llvmpipe), as on CI's GPU-less
+ * runners. The Bench draws well under a frame a second there, so checks that need it
+ * to draw in real time (recording a GIF of a Run) cannot pass.
+ */
+export async function softwareRendering(page: Page): Promise<boolean> {
+  return page.evaluate(() => {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return true;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    return /swiftshader|llvmpipe|software/i.test(renderer);
+  });
 }

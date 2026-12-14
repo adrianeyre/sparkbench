@@ -64,7 +64,7 @@ async function tabTo(page: Page, target: Locator, browserName: string) {
 
 test.describe('named saves (#114)', () => {
   // Each test saves, reloads and exports several times: slow on emulated mobile.
-  test.describe.configure({ timeout: 90_000 });
+  test.describe.configure({ timeout: 180_000 });
 
   test('create two named saves, reload, open each: both restore exactly', async ({ page }) => {
     await page.goto('/');

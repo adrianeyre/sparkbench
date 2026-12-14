@@ -109,6 +109,8 @@ test.describe('app shell (#13)', () => {
   });
 
   test('axe: no serious or critical violations on every section', async ({ page }) => {
+    // Six full pages, each a large tree (the Parts drawer, the Library): slow in software.
+    test.setTimeout(180_000);
     for (const path of ['/', '/missions', '/lessons', '/quiz', '/library', '/settings']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
