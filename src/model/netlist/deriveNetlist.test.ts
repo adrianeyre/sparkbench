@@ -238,7 +238,7 @@ describe('deriveNetlist', () => {
 
     for (let i = 0; i < 5; i += 1) deriveNetlist(big(), defs); // Warm up the JIT.
     const runs: number[] = [];
-    for (let i = 0; i < 15; i += 1) {
+    for (let i = 0; i < 60; i += 1) {
       const c = big(); // A new Circuit object each time, so memoisation can't help.
       const start = performance.now();
       deriveNetlist(c, defs);
@@ -246,7 +246,8 @@ describe('deriveNetlist', () => {
     }
     // Budget is 5 ms; a run is typically ~1 ms locally. The fastest of the runs is what
     // deriveNetlist itself costs: in CI other test workers share the machine, and that
-    // can only add time, which pushed even the median past 5 ms.
+    // can only add time, which pushed even the median past 5 ms (and, over 15 runs, once
+    // the fastest too). Sixty runs, a few milliseconds each, give a quiet moment.
     const fastest = Math.min(...runs);
     expect(fastest).toBeLessThan(5);
   });
