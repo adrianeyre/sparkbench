@@ -1,0 +1,159 @@
+{
+  "id": "half-size-breadboard-led",
+  "order": 403,
+  "topic": "basics",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "half",
+          "kind": "half-size-breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "half",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": {
+            "type": "hole",
+            "boardId": "half",
+            "holeId": "j8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "half",
+            "holeId": "tp6"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "w2",
+          "from": {
+            "type": "hole",
+            "boardId": "half",
+            "holeId": "j13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "half",
+            "holeId": "tn11"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "resistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor",
+              "board": "half-size-breadboard"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "half",
+          "pins": {
+            "1": "h8",
+            "2": "h12"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor",
+              "board": "half-size-breadboard"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led",
+              "board": "half-size-breadboard"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-dark",
+            "part": {
+              "kind": "led",
+              "board": "half-size-breadboard"
+            },
+            "band": {
+              "min": 0.005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "half",
+          "pins": {
+            "anode": "f12",
+            "cathode": "f13"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["board-sizes"]
+}

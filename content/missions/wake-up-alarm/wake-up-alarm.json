@@ -1,0 +1,658 @@
+{
+  "id": "wake-up-alarm",
+  "order": 339,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <RTClib.h>\n\n// A wake-up alarm: a DS3231 clock rings 5 seconds after the start (LED on 13),\n// and prints the time and its own temperature every second.\nRTC_DS3231 rtc;\nconst int LED = 13;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED, OUTPUT);\n  if (!rtc.begin()) {\n    Serial.println(\"Couldn't find the RTC\");\n  }\n  if (rtc.lostPower()) {\n    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  }\n  rtc.writeSqwPinMode(DS3231_OFF);\n  rtc.clearAlarm(1);\n  rtc.setAlarm1(rtc.now() + TimeSpan(5), DS3231_A1_Second);\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  Serial.print(now.timestamp(DateTime::TIMESTAMP_TIME));\n  Serial.print(\"  \");\n  Serial.print(rtc.getTemperature());\n  Serial.println(\" C\");\n  if (rtc.alarmFired(1)) {\n    Serial.println(\"Wake up!\");\n    digitalWrite(LED, HIGH);\n  }\n  delay(1000);\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i25"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i21"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f21"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "scl-e23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-e25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-j22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "alarm-h43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-i29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp24"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-rtc",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rtc",
+            "part": {
+              "kind": "ds3231-rtc"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "rtc-silent",
+            "text": "21.00 C",
+            "part": {
+              "kind": "microcontroller"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ds3231-rtc",
+          "boardId": "bb",
+          "pins": {
+            "k32": "a21",
+            "sqw": "a22",
+            "scl": "a23",
+            "sda": "a24",
+            "vcc": "a25",
+            "gnd": "a26"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "alarm",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rtc",
+            "part": {
+              "kind": "ds3231-rtc"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-alarm",
+            "text": "Wake up!",
+            "part": {
+              "kind": "microcontroller"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "alarm-led-dark",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "warm-room",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rtc",
+            "part": {
+              "kind": "ds3231-rtc"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-wired",
+            "a": {
+              "part": {
+                "kind": "ds3231-rtc"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-warm",
+            "text": "30.00 C",
+            "part": {
+              "kind": "microcontroller"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["ds1307-or-ds3231", "quarter-degrees"]
+}

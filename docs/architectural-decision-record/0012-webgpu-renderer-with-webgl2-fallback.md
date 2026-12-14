@@ -1,0 +1,3 @@
+# three.js WebGPURenderer with automatic WebGL 2 fallback
+
+We render with three.js's `WebGPURenderer`, which uses WebGPU where available and falls back to WebGL 2 automatically. Materials and effects are written in TSL (three.js's node-based shading language), not as classic `ShaderMaterial`/GLSL. WebGL 2 remains the minimum we support, with a clear message if neither is available. We took this over the PRD's original WebGL-only plan because WebGPU is now in every major browser and it is the direction three.js is heading. Switching the shading approach later would mean rewriting every material, so this is effectively one-way.

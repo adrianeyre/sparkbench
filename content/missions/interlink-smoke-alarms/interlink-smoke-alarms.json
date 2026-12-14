@@ -1,0 +1,150 @@
+{
+  "id": "interlink-smoke-alarms",
+  "order": 1019,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-hall",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-hall", "part": { "kind": "smoke-alarm" } },
+              {
+                "type": "sameNet",
+                "reason": "no-hall",
+                "a": { "part": { "kind": "smoke-alarm" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-hall",
+                "a": { "part": { "kind": "smoke-alarm" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-landing",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-hall", "part": { "kind": "smoke-alarm" } },
+              {
+                "type": "sameNet",
+                "reason": "no-hall",
+                "a": { "part": { "kind": "smoke-alarm" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-hall",
+                "a": { "part": { "kind": "smoke-alarm" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "no-landing",
+            "part": { "kind": "smoke-alarm" },
+            "count": 2
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "all-quiet",
+            "part": { "kind": "smoke-alarm" },
+            "band": { "min": 0.5 }
+          },
+          {
+            "type": "not",
+            "reason": "landing-quiet",
+            "check": {
+              "type": "measure",
+              "quantity": "brightness",
+              "reason": "landing-quiet",
+              "part": { "kind": "smoke-alarm" },
+              "band": { "max": 0.5 }
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "let-go",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-hall", "part": { "kind": "smoke-alarm" } },
+              {
+                "type": "sameNet",
+                "reason": "no-hall",
+                "a": { "part": { "kind": "smoke-alarm" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-hall",
+                "a": { "part": { "kind": "smoke-alarm" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "no-landing",
+            "part": { "kind": "smoke-alarm" },
+            "count": 2
+          },
+          {
+            "type": "not",
+            "reason": "still-sounding",
+            "check": {
+              "type": "measure",
+              "quantity": "brightness",
+              "reason": "still-sounding",
+              "part": { "kind": "smoke-alarm" },
+              "band": { "min": 0.5 }
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["battery-backup"],
+  "requires": []
+}

@@ -1,0 +1,112 @@
+{
+  "id": "due-true-voltage",
+  "order": 433,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "due",
+          "definitionId": "due-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -43.18,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// DAC0 gives a true, steady voltage, not a PWM pulse.\nvoid setup() {\n  analogWrite(DAC0, 255);\n}\n\nvoid loop() {\n}\n"
+        },
+        {
+          "id": "r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "due",
+            "pinId": "DAC0"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "due",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        }
+      ]
+    }
+  }
+}

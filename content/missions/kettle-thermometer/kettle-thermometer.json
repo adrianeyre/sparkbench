@@ -1,0 +1,523 @@
+{
+  "id": "kettle-thermometer",
+  "order": 191,
+  "topic": "sensors",
+  "requires": ["missions/dusty-workshop"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h43"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Adafruit_MAX31865.h>\n\n// A kettle thermometer: a PT100 probe through a MAX31865\n// (CS 10, SDI 11, SDO 12, CLK 13).\nAdafruit_MAX31865 thermo = Adafruit_MAX31865(10, 11, 12, 13);\n\nvoid setup() {\n  Serial.begin(9600);\n  thermo.begin(MAX31865_3WIRE);\n}\n\nvoid loop() {\n  float t = thermo.temperature(100.0, 430.0);\n  Serial.print(\"Water: \");\n  Serial.print(t, 1);\n  Serial.println(\" C\");\n  if (t > 99.5) {\n    Serial.println(\"Boiling!\");\n  }\n  delay(500);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-b21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn12"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn35"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "clk-c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sdo-e25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sdi-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "cs-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i31"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "plus-a43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp36"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-max31865",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-max31865",
+            "part": {
+              "kind": "max31865"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "sdi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "sdo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D12"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "clk"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-water",
+            "text": "Water: 2"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "max31865",
+          "boardId": "bb",
+          "pins": {
+            "vin": "a21",
+            "gnd": "a22",
+            "v3": "a23",
+            "clk": "a24",
+            "sdo": "a25",
+            "sdi": "a26",
+            "cs": "a27",
+            "drdy": "a28"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "boil",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-max31865",
+            "part": {
+              "kind": "max31865"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "sdi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "sdo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D12"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max31865-not-wired",
+            "a": {
+              "part": {
+                "kind": "max31865"
+              },
+              "pin": "clk"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-boiling",
+            "text": "Boiling!"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["platinum", "wires"]
+}

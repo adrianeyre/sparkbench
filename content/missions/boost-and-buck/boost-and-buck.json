@@ -1,0 +1,461 @@
+{
+  "id": "boost-and-buck",
+  "order": 397,
+  "topic": "power-supplies-and-batteries",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "buck",
+          "definitionId": "lm2596-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 110,
+              "y": 0,
+              "z": 9
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "boost",
+          "definitionId": "mt3608-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 184,
+              "y": 0,
+              "z": 6
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "boost-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "boost-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "buck-inp",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "inp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "buck-inn",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "inn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "buck-outp",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "outp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "buck-outn",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "outn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "boost-vinp",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "vinp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "boost-vinn",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "vinn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "boost-voutp",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "voutp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f34"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "boost-voutn",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "voutn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-buck",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lm2596",
+            "part": {
+              "kind": "lm2596-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "buck-not-five",
+            "at": {
+              "part": {
+                "kind": "lm2596-module"
+              },
+              "pin": "outp"
+            },
+            "band": {
+              "min": 4.7,
+              "max": 5.3
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "buck-led-dark",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a30",
+            "cathode": "a31"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d34",
+            "2": "d30"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-cell",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lm2596",
+            "part": {
+              "kind": "lm2596-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-cell",
+            "part": {
+              "kind": "cell-18650"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "boost-not-on-cell",
+            "a": {
+              "part": {
+                "kind": "mt3608-module"
+              },
+              "pin": "vinp"
+            },
+            "b": {
+              "part": {
+                "kind": "cell-18650"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "boost-not-five",
+            "at": {
+              "part": {
+                "kind": "mt3608-module"
+              },
+              "pin": "voutp"
+            },
+            "band": {
+              "min": 4.7,
+              "max": 5.3
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "cell-18650",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a32",
+            "negative": "a33"
+          },
+          "rotation": 90
+        }
+      ]
+    }
+  ],
+  "deeper": ["power-in-power-out"]
+}

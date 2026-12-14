@@ -1,0 +1,400 @@
+{
+  "id": "esp32-vs1053-python",
+  "order": 604,
+  "topic": "sound-and-music",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "a18"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "i18"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "i19"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "i21"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "i22"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i25"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "i27"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i28"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import SPI, Pin\nfrom vs1053_syn import VS1053\n\n# A VS1053 MP3 decoder board on SPI 2: SCK GPIO 18, MOSI 23, MISO 19.\n# XRST 21, DREQ 22, XDCS 15, XCS 5 and the microSD card's CS 4.\nspi = SPI(2, sck=Pin(18), mosi=Pin(23), miso=Pin(19))\nplayer = VS1053(spi, Pin(21, Pin.OUT), Pin(22, Pin.IN), Pin(15, Pin.OUT),\n                Pin(5, Pin.OUT), Pin(4, Pin.OUT))\nplayer.volume(-10, -10)   # in dB: 0 is loudest\nprint('VS1053 version', player.version())\nfor name in ('track001.mp3', 'track004.mp3'):\n    print('Playing', name)\n    player.play('/fc/' + name)\nprint('Done')\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "mp3",
+          "definitionId": "vs1053",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "miso": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "mosi": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "xcs": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "xdcs": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "sdcs": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "dreq": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "xrst": {
+                "type": "hole",
+                "holeId": "g38"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "mosi-j18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f43"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "dreq-j19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "xrst-j22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f38"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "miso-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f44"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "sck-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f45"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "xcs-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f42"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "sdcs-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f40"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "xdcs-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn42"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v33-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f47"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "id": "blow-a-fuse",
+  "order": 24,
+  "topic": "resistors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "fused-e34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-fuse",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-fuse",
+            "part": {
+              "kind": "fuse"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "fuse-not-in-line",
+            "parts": [
+              {
+                "kind": "fuse"
+              },
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.01,
+              "max": 0.02
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "fuse",
+          "boardId": "bb",
+          "pins": {
+            "1": "a30",
+            "2": "a34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "make-a-fault",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-fuse",
+            "part": {
+              "kind": "fuse"
+            }
+          },
+          {
+            "type": "damaged",
+            "reason": "fuse-intact",
+            "part": {
+              "kind": "fuse"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j34",
+          "to": "tn28"
+        }
+      ]
+    }
+  ],
+  "deeper": ["rating"]
+}

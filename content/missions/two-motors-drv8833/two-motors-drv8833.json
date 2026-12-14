@@ -1,0 +1,716 @@
+{
+  "id": "two-motors-drv8833",
+  "order": 412,
+  "topic": "motors-and-movement",
+  "requires": ["missions/spin-a-drone-motor"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-6v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c25"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// Motor A on IN1/IN2, motor B on IN3/IN4.\nconst int IN1 = 9;\nconst int IN2 = 10;\nconst int IN3 = 3;\nconst int IN4 = 11;\n\n// speed: -255 to 255. One input gets PWM, the other stays low.\nvoid motor(int a, int b, int speed) {\n  if (speed >= 0) {\n    analogWrite(a, speed);\n    digitalWrite(b, LOW);\n  } else {\n    digitalWrite(a, LOW);\n    analogWrite(b, -speed);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(\"Both forwards\");\n  motor(IN1, IN2, 200);\n  motor(IN3, IN4, 200);\n  delay(500);\n  Serial.println(\"Spin\");\n  motor(IN1, IN2, 200);\n  motor(IN3, IN4, -200);\n  delay(500);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "logic-i28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i45"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "minus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-i25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp22"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp41"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "in4-b38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i46"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "in2-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i48"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "in1-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j49"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "in3-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j47"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-drv8833",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-drv8833",
+            "part": {
+              "kind": "drv8833-driver"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in1-not-on-9",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in2-not-on-10",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in3-not-on-3",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in4-not-on-11",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drv8833-asleep",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "eep"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drv8833-power",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drv8833-ground",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "drv8833-driver",
+          "boardId": "bb",
+          "pins": {
+            "in1": "g49",
+            "in2": "g48",
+            "in3": "g47",
+            "in4": "g46",
+            "eep": "g45",
+            "ult": "g44",
+            "vcc": "d49",
+            "gnd": "d48",
+            "out1": "d47",
+            "out2": "d46",
+            "out3": "d45",
+            "out4": "d44"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b16",
+          "to": "b47"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b19",
+          "to": "b46"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b21",
+          "to": "b45"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c18",
+          "to": "a44"
+        }
+      ]
+    },
+    {
+      "id": "add-motors",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-drv8833",
+            "part": {
+              "kind": "drv8833-driver"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in1-not-on-9",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in2-not-on-10",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in3-not-on-3",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in4-not-on-11",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "in4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drv8833-asleep",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "eep"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drv8833-power",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drv8833-ground",
+            "a": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-motors",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "count": 2
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-a",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "out1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-b",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "drv8833-driver"
+              },
+              "pin": "out3"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.02
+            },
+            "tooLow": "motors-still"
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-spin",
+            "text": "Spin"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a16",
+            "negative": "a19"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "d21",
+            "negative": "d18"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["two-bridges", "small-motors"]
+}

@@ -1,0 +1,849 @@
+{
+  "id": "thermometer-dial-on-a-tft",
+  "order": 140,
+  "topic": "screens-and-displays",
+  "requires": ["missions/distance-meter-on-an-oled"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "from machine import Pin, SPI\nimport ili9341, dht, math, time\n\n# A greenhouse thermometer: a DHT22 on GP15 and a dial on the TFT.\nsensor = dht.DHT22(Pin(15))\nspi = SPI(0, baudrate=10000000, sck=Pin(18), mosi=Pin(19))\ndisplay = ili9341.Display(spi, Pin(17), Pin(20), Pin(21))\nWHITE = ili9341.color565(255, 255, 255)\nRED = ili9341.color565(255, 40, 40)\nCX, CY, R = 120, 170, 90\n\ndef needle(temp, colour):\n    # 0 C points left, 40 C points right: half a turn over the top.\n    t = min(max(temp, 0), 40)\n    angle = math.pi * (1 - t / 40)\n    x = CX + int(R * math.cos(angle))\n    y = CY - int(R * math.sin(angle))\n    display.draw_line(CX, CY, x, y, colour)\n\ndisplay.clear(0)\ndisplay.draw_circle(CX, CY, R + 6, WHITE)\ndisplay.fill_rectangle(0, CY + 1, 240, 120, 0)\ndisplay.text('Greenhouse', 80, 40, WHITE)\ntemp = 0\nwhile True:\n    sensor.measure()\n    needle(temp, 0)\n    temp = sensor.temperature()\n    needle(temp, RED)\n    display.fill_rectangle(80, 200, 100, 10, 0)\n    display.text(str(temp) + ' C', 90, 200, WHITE)\n    time.sleep(2)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v3-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-e16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn7"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "cs-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "res-d18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "dc-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "mosi-d20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "sck-e21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "data-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i23"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dht22",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "f22",
+            "data": "f23",
+            "nc": "f24",
+            "gnd": "f25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e22",
+          "to": "h22"
+        }
+      ]
+    },
+    {
+      "id": "add-tft",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP20"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tft-ili9341",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a15",
+            "gnd": "a16",
+            "cs": "a17",
+            "res": "a18",
+            "dc": "a19",
+            "mosi": "a20",
+            "sck": "a21",
+            "led": "a22",
+            "miso": "a23",
+            "tclk": "a24",
+            "tcs": "a25",
+            "tdin": "a26",
+            "tdo": "a27",
+            "tirq": "a28"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c15",
+          "to": "c22"
+        }
+      ]
+    },
+    {
+      "id": "warm-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP20"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tft-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-ili9341"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "not-warmer",
+            "text": "30.0 C",
+            "part": {
+              "kind": "tft-ili9341"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["sine-cosine", "rub-out"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, SPI\nimport ili9341, dht, math, time\n\n# A greenhouse thermometer: a DHT22 on GP15 and a dial on the TFT.\nsensor = dht.DHT22(Pin(15))\nspi = SPI(0, baudrate=10000000, sck=Pin(18), mosi=Pin(19))\ndisplay = ili9341.Display(spi, Pin(17), Pin(20), Pin(21))\nWHITE = ili9341.color565(255, 255, 255)\nRED = ili9341.color565(255, 40, 40)\nCX, CY, R = 120, 170, 90\n\ndef needle(temp, colour):\n    # 0 C points left, 40 C points right: half a turn over the top.\n    t = min(max(temp, 0), 40)\n    angle = math.pi * (1 - t / 40)\n    x = CX + int(R * math.cos(angle))\n    y = CY - int(R * math.sin(angle))\n    display.draw_line(CX, CY, x, y, colour)\n\ndisplay.clear(0)\ndisplay.draw_circle(CX, CY, R + 6, WHITE)\ndisplay.fill_rectangle(0, CY + 1, 240, 120, 0)\ndisplay.text('Greenhouse', 80, 40, WHITE)\ntemp = 0\nwhile True:\n    sensor.measure()\n    needle(temp, 0)\n    temp = sensor.temperature()\n    needle(temp, RED)\n    display.fill_rectangle(80, 200, 100, 10, 0)\n    display.text(str(temp) + ' C', 90, 200, WHITE)\n    time.sleep(2)\n",
+      "c": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <DHT.h>\n\n// A greenhouse thermometer: a DHT22 on GP15 and a dial on the TFT.\nAdafruit_ILI9341 tft(17, 20, 21);\nDHT sensor(15, DHT22);\nconst int CX = 120;\nconst int CY = 170;\nconst int R = 90;\nfloat shown = 0;\n\nvoid needle(float temp, int colour) {\n  // 0 C points left, 40 C points right: half a turn over the top.\n  float t = constrain(temp, 0, 40);\n  float angle = 3.14159 * (1 - t / 40);\n  tft.drawLine(CX, CY, CX + R * cos(angle), CY - R * sin(angle), colour);\n}\n\nvoid setup() {\n  sensor.begin();\n  tft.begin();\n  tft.fillScreen(ILI9341_BLACK);\n  tft.drawCircle(CX, CY, R + 6, ILI9341_WHITE);\n  tft.fillRect(0, CY + 1, 240, 120, ILI9341_BLACK);\n  tft.setTextColor(ILI9341_WHITE);\n  tft.setCursor(80, 40);\n  tft.print(\"Greenhouse\");\n}\n\nvoid loop() {\n  needle(shown, ILI9341_BLACK);\n  shown = sensor.readTemperature();\n  needle(shown, ILI9341_RED);\n  tft.fillRect(80, 200, 100, 10, ILI9341_BLACK);\n  tft.setCursor(90, 200);\n  tft.print(shown, 1);\n  tft.print(\" C\");\n  delay(2000);\n}\n"
+    }
+  }
+}

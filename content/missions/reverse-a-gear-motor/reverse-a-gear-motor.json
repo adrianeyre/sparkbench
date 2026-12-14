@@ -1,0 +1,700 @@
+{
+  "id": "reverse-a-gear-motor",
+  "order": 274,
+  "topic": "motors-and-movement",
+  "requires": ["missions/n20-motor-with-encoder"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "forward",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "on": false
+          }
+        },
+        {
+          "id": "fwd-pull-down",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "backward",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "on": false
+          }
+        },
+        {
+          "id": "rev-pull-down",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b44"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp17"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp17"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "fwd-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "fwd-e31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn10"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rev-b27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i31"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rev-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d44"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-driver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "family": "h-bridge-chips"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "enable-not-high",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "power-not-high",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "16"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ground-not-low",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-button",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "toggle-switch"
+              },
+              "pin": "2"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "sn754410-driver",
+          "boardId": "bb",
+          "pins": {
+            "1": "e21",
+            "2": "e22",
+            "3": "e23",
+            "4": "e24",
+            "5": "e25",
+            "6": "e26",
+            "7": "e27",
+            "8": "e28",
+            "9": "f28",
+            "10": "f27",
+            "11": "f26",
+            "12": "f25",
+            "13": "f24",
+            "14": "f23",
+            "15": "f22",
+            "16": "f21"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "family": "h-bridge-chips"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "enable-not-high",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "power-not-high",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "16"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ground-not-low",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-button",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "toggle-switch"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "family": "dc-motors"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-out1",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-out2",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "6"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "forward-current",
+            "part": {
+              "family": "dc-motors"
+            },
+            "band": {
+              "min": 0.02
+            },
+            "tooLow": "motor-still"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "gear-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a23",
+            "negative": "a26"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "go-backwards",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "family": "h-bridge-chips"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "enable-not-high",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "power-not-high",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "16"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ground-not-low",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-button",
+            "a": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "toggle-switch"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "family": "dc-motors"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-out1",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-out2",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "6"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "backward-volts",
+            "at": {
+              "part": {
+                "family": "h-bridge-chips"
+              },
+              "pin": "6"
+            },
+            "band": {
+              "min": 3
+            },
+            "tooLow": "wrong-way"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["the-h", "two-chips"]
+}

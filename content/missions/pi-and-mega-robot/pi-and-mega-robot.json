@@ -1,0 +1,453 @@
+{
+  "id": "pi-and-mega-robot",
+  "order": 115,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pi",
+          "definitionId": "pi-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -144.78,
+              "y": 0,
+              "z": -119.38
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "# The brain: tells the Mega-style board what to do, over the USB link.\nimport serial\nimport time\n\nmega = serial.Serial('/dev/ttyACM0', 9600)\n\nwhile True:\n    mega.write(b'F')\n    print('Sent F: go forward')\n    time.sleep(2)\n    mega.write(b'S')\n    print('Sent S: stop')\n    time.sleep(1)\n"
+        },
+        {
+          "id": "mega",
+          "definitionId": "mega-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 15.24,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The muscle: turns each letter from the Pi into motor moves.\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(8, OUTPUT);\n  pinMode(9, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(11, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int c = Serial.read();\n    if (c == 'F') {\n      digitalWrite(8, HIGH);\n      digitalWrite(9, LOW);\n      digitalWrite(10, HIGH);\n      digitalWrite(11, LOW);\n      Serial.println(\"Forward\");\n    }\n    if (c == 'S') {\n      digitalWrite(8, LOW);\n      digitalWrite(9, LOW);\n      digitalWrite(10, LOW);\n      digitalWrite(11, LOW);\n      Serial.println(\"Stop\");\n    }\n  }\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-driver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "driver-not-powered",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "vs"
+            },
+            "b": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "driver-not-powered",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-common-ground",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "l298n-driver",
+          "boardId": "bb",
+          "pins": {
+            "out1": "e10",
+            "out2": "e11",
+            "vs": "e12",
+            "gnd": "e13",
+            "v5": "e14",
+            "ena": "e15",
+            "in1": "e16",
+            "in2": "e17",
+            "in3": "e18",
+            "in4": "e19",
+            "enb": "e20",
+            "out3": "e21",
+            "out4": "e22"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "battery",
+          "boardId": "bb",
+          "pins": {
+            "positive": "j5",
+            "negative": "j6"
+          },
+          "rotation": 90
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "f5",
+          "to": "d12"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "f6",
+          "to": "c13"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b13",
+          "definitionId": "mega-board",
+          "pin": "GND"
+        }
+      ]
+    },
+    {
+      "id": "control-wires",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "control-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "in1"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "control-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "in2"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "control-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "in3"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "control-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "in4"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D11"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a16",
+          "definitionId": "mega-board",
+          "pin": "D8"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a17",
+          "definitionId": "mega-board",
+          "pin": "D9"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a18",
+          "definitionId": "mega-board",
+          "pin": "D10"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a19",
+          "definitionId": "mega-board",
+          "pin": "D11"
+        }
+      ]
+    },
+    {
+      "id": "add-motors",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "motors-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "out1"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motors-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "out2"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motors-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "out3"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motors-not-wired",
+            "a": {
+              "part": {
+                "kind": "l298n-driver"
+              },
+              "pin": "out4"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a30",
+            "negative": "a33"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a40",
+            "negative": "a43"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a10",
+          "to": "b30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a11",
+          "to": "b33"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a21",
+          "to": "b40"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a22",
+          "to": "b43"
+        }
+      ]
+    },
+    {
+      "id": "usb-link",
+      "check": {
+        "type": "sameNet",
+        "reason": "boards-not-linked",
+        "a": {
+          "part": {
+            "kind": "pi-board"
+          },
+          "pin": "USB"
+        },
+        "b": {
+          "part": {
+            "kind": "mega-board"
+          },
+          "pin": "USB"
+        }
+      },
+      "ghost": [
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j55",
+          "definitionId": "pi-board",
+          "pin": "USB"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "i55",
+          "definitionId": "mega-board",
+          "pin": "USB"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "serialContains",
+            "reason": "no-commands",
+            "text": "Forward",
+            "part": {
+              "kind": "mega-board"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motors-still",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.02
+            },
+            "settle": 0.05,
+            "window": 0.2
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-two", "h-bridge"]
+}

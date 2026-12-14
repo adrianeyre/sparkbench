@@ -1,0 +1,181 @@
+{
+  "id": "plant-asks-for-water",
+  "order": 429,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The soil sensor on A0 reads lower the wetter the soil is.\nconst int DRY = 330;  // drier than about 30 %\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  int soil = analogRead(A0);\n  Serial.print(\"Soil: \");\n  Serial.println(soil);\n  if (soil > DRY) {\n    digitalWrite(13, HIGH);  // please water me\n  } else {\n    digitalWrite(13, LOW);\n  }\n  delay(500);\n}\n"
+        },
+        {
+          "id": "soil",
+          "definitionId": "capacitive-soil-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "c10"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "c11"
+              },
+              "aout": {
+                "type": "hole",
+                "holeId": "c12"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j24"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j25"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b11"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "5V"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "wire-3",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b12"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "A0"
+          },
+          "bendPoints": [],
+          "colour": "#16a34a"
+        },
+        {
+          "id": "wire-4",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D13"
+          },
+          "bendPoints": [],
+          "colour": "#f59e0b"
+        },
+        {
+          "id": "wire-5",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i25"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND_2"
+          },
+          "bendPoints": [],
+          "colour": "#7c3aed"
+        }
+      ]
+    }
+  }
+}

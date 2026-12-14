@@ -1,0 +1,325 @@
+{
+  "id": "green-digit",
+  "order": 259,
+  "topic": "leds-and-diodes",
+  "requires": ["missions/show-a-one-common-anode"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-display",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "family": "common-cathode-displays"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "common-not-to-minus",
+            "a": {
+              "part": {
+                "family": "common-cathode-displays"
+              },
+              "pin": "com1"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "seven-segment-green-cc",
+          "boardId": "bb",
+          "pins": {
+            "e": "c27",
+            "d": "c28",
+            "com1": "c29",
+            "c": "c30",
+            "dp": "c31",
+            "b": "g31",
+            "a": "g30",
+            "com2": "g29",
+            "f": "g28",
+            "g": "g27"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a30",
+          "to": "b32"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j31",
+          "to": "j38"
+        }
+      ]
+    },
+    {
+      "id": "draw-a-seven",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "family": "common-cathode-displays"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "common-not-to-minus",
+            "a": {
+              "part": {
+                "family": "common-cathode-displays"
+              },
+              "pin": "com1"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "sameNet",
+            "reason": "a-not-joined",
+            "a": {
+              "part": {
+                "family": "common-cathode-displays"
+              },
+              "pin": "a"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "b-not-joined",
+            "a": {
+              "part": {
+                "family": "common-cathode-displays"
+              },
+              "pin": "b"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "c-not-joined",
+            "a": {
+              "part": {
+                "family": "common-cathode-displays"
+              },
+              "pin": "c"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "segment-current",
+            "part": {
+              "kind": "resistor"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.025
+            },
+            "tooLow": "dark"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i34",
+            "2": "i30"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f34",
+            "2": "f38"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a36",
+            "2": "a32"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["two-colours"]
+}

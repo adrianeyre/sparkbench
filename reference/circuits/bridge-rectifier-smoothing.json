@@ -1,0 +1,81 @@
+{
+  "name": "bridge-rectifier-smoothing",
+  "description": "Function generator (10 V peak sine, 50 Hz, 50 Ω output) into a bridge rectifier with 100 µF and 1 kΩ, 0–100 ms. 1 MΩ from each AC input to 0 V (as a scope probe would) gives those Nodes a defined voltage while no diode conducts",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "FG1",
+        "kind": "voltageSource",
+        "nodes": ["ac1", "ac2"],
+        "voltage": 0,
+        "seriesResistance": 50,
+        "sine": {
+          "amplitude": 10,
+          "frequency": 50
+        }
+      },
+      {
+        "id": "BR1/d1",
+        "kind": "diode",
+        "nodes": ["ac1", "dc"],
+        "saturationCurrent": 1.411e-8,
+        "emissionCoefficient": 1.984,
+        "seriesResistance": 0.03389
+      },
+      {
+        "id": "BR1/d2",
+        "kind": "diode",
+        "nodes": ["ac2", "dc"],
+        "saturationCurrent": 1.411e-8,
+        "emissionCoefficient": 1.984,
+        "seriesResistance": 0.03389
+      },
+      {
+        "id": "BR1/d3",
+        "kind": "diode",
+        "nodes": ["0", "ac1"],
+        "saturationCurrent": 1.411e-8,
+        "emissionCoefficient": 1.984,
+        "seriesResistance": 0.03389
+      },
+      {
+        "id": "BR1/d4",
+        "kind": "diode",
+        "nodes": ["0", "ac2"],
+        "saturationCurrent": 1.411e-8,
+        "emissionCoefficient": 1.984,
+        "seriesResistance": 0.03389
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["dc", "0"],
+        "capacitance": 0.0001
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["dc", "0"],
+        "resistance": 1000
+      },
+      {
+        "id": "RP1",
+        "kind": "resistor",
+        "nodes": ["ac1", "0"],
+        "resistance": 1000000.0
+      },
+      {
+        "id": "RP2",
+        "kind": "resistor",
+        "nodes": ["ac2", "0"],
+        "resistance": 1000000.0
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.1,
+    "sampleInterval": 0.0005
+  },
+  "voltageFloor": 0.02
+}

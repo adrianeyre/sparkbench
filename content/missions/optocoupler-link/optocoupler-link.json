@@ -1,0 +1,426 @@
+{
+  "id": "optocoupler-link",
+  "order": 53,
+  "topic": "transistors",
+  "requires": ["missions/transistor-not-gate"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "input-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j34"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "opto-a-b35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-a-f34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-optocoupler",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-opto",
+            "part": {
+              "kind": "optocoupler"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-led-in",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-led-out",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-collector",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-emitter",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "optocoupler",
+          "boardId": "bb",
+          "pins": {
+            "1": "e35",
+            "2": "e36",
+            "3": "f36",
+            "4": "f35"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-opto",
+            "part": {
+              "kind": "optocoupler"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-led-in",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-led-out",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-collector",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "opto-emitter",
+            "a": {
+              "part": {
+                "kind": "optocoupler"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.002,
+              "max": 0.02
+            },
+            "tooLow": "led-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e28",
+            "2": "e30",
+            "1b": "f28",
+            "2b": "f30"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["isolation"]
+}

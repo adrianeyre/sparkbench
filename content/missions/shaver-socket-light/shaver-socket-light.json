@@ -1,0 +1,153 @@
+{
+  "id": "shaver-socket-light",
+  "order": 1025,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-shaver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-shaver", "part": { "kind": "shaver-socket" } },
+              {
+                "type": "sameNet",
+                "reason": "no-shaver",
+                "a": { "part": { "kind": "shaver-socket" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-shaver",
+                "a": { "part": { "kind": "shaver-socket" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "shaver-earth",
+            "a": { "part": { "kind": "shaver-socket" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-mirror",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-shaver", "part": { "kind": "shaver-socket" } },
+              {
+                "type": "sameNet",
+                "reason": "no-shaver",
+                "a": { "part": { "kind": "shaver-socket" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-shaver",
+                "a": { "part": { "kind": "shaver-socket" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "shaver-earth",
+            "a": { "part": { "kind": "shaver-socket" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-mirror",
+            "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+            "b": { "part": { "kind": "shaver-socket" }, "pin": "S1" }
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "mirror-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.3 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "half-voltage",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-shaver", "part": { "kind": "shaver-socket" } },
+              {
+                "type": "sameNet",
+                "reason": "no-shaver",
+                "a": { "part": { "kind": "shaver-socket" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-shaver",
+                "a": { "part": { "kind": "shaver-socket" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "shaver-earth",
+            "a": { "part": { "kind": "shaver-socket" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-mirror",
+            "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+            "b": { "part": { "kind": "shaver-socket" }, "pin": "S1" }
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "still-lit",
+            "part": { "kind": "lamp-holder" },
+            "band": { "max": 0.03 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["isolated", "cut-out"],
+  "requires": []
+}

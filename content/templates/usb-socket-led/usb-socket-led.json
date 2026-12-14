@@ -1,0 +1,88 @@
+{
+  "id": "usb-socket-led",
+  "order": 642,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "socket",
+          "definitionId": "usb-wall-socket",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "e26" },
+              "2": { "type": "hole", "holeId": "e30" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 220 }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "b30" },
+              "cathode": { "type": "hole", "holeId": "b31" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "colour": "green" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "usb5v" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a26" },
+          "bendPoints": [],
+          "colour": "#665566"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a31" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "usbGnd" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        }
+      ]
+    }
+  }
+}

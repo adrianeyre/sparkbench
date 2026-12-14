@@ -1,0 +1,373 @@
+{
+  "id": "tea5767-fm-radio",
+  "order": 605,
+  "topic": "sound-and-music",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <TEA5767N.h>\n\n// A TEA5767 FM radio on I2C at 0x60. The button on D2 searches for the next station.\nTEA5767N radio;\n\nvoid show() {\n  Serial.print(radio.readFrequencyInMHz(), 1);\n  Serial.print(\" MHz, signal \");\n  Serial.print(radio.getSignalLevel());\n  Serial.println(radio.isStereo() ? \", stereo\" : \", mono\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  radio.selectFrequency(88.6);\n  delay(100);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    radio.setSearchUp();\n    radio.setSearchMidStopLevel();\n    if (radio.searchNext()) {\n      Serial.println(\"End of the band: back to the start\");\n      radio.selectFrequency(87.5);\n    }\n    delay(100);\n    show();\n    while (digitalRead(2) == LOW) delay(10);\n  }\n}\n"
+        },
+        {
+          "id": "radio",
+          "definitionId": "tea5767-radio",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f20"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "btn-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-e23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sda-e24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i38"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "scl-e25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

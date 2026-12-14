@@ -1,0 +1,91 @@
+{
+  "id": "rc-low-pass-filter",
+  "order": 9,
+  "topic": "capacitors",
+  "requires": [],
+  "deeper": ["roll-off"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "generator",
+          "definitionId": "function-generator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "waveform": "square", "frequency": 5, "amplitude": 2.5, "offset": 2.5 }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a30" },
+              "2": { "type": "hole", "holeId": "a34" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 100000 }
+        },
+        {
+          "id": "capacitor",
+          "definitionId": "ceramic-capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c34" },
+              "2": { "type": "hole", "holeId": "c33" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "capacitance": 1e-7 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b30",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b30" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp25" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b33",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b33" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn27" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

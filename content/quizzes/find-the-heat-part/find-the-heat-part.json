@@ -1,0 +1,216 @@
+{
+  "id": "find-the-heat-part",
+  "type": "find-the-part",
+  "order": 156,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "peltier",
+          "definitionId": "peltier-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "pad",
+          "definitionId": "usb-heating-pad",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a25"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "thermistor",
+          "definitionId": "thermistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f39"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "element",
+          "definitionId": "heating-element",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 178,
+              "y": 0,
+              "z": 42
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-d25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "element-neutral",
+          "from": {
+            "type": "pin",
+            "componentId": "element",
+            "pinId": "neutral"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "peltier-module",
+      "answer": "peltier"
+    },
+    {
+      "id": "usb-heating-pad",
+      "answer": "pad"
+    },
+    {
+      "id": "thermistor",
+      "answer": "thermistor"
+    },
+    {
+      "id": "heating-element",
+      "answer": "element"
+    }
+  ]
+}

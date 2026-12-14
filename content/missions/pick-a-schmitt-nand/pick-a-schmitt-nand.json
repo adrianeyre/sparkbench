@@ -1,0 +1,437 @@
+{
+  "id": "pick-a-schmitt-nand",
+  "order": 211,
+  "topic": "logic-and-digital",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "enable-switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "on": true
+          }
+        },
+        {
+          "id": "enable-pull-down",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h35"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "enable-d24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "enable-e33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g39"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-i41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-chip",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-gate",
+            "part": {
+              "family": "schmitt-nand-gates"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "schmitt-nand-74hc132",
+          "boardId": "bb",
+          "pins": {
+            "1": "e24",
+            "2": "e25",
+            "3": "e26",
+            "4": "e27",
+            "5": "e28",
+            "6": "e29",
+            "7": "e30",
+            "8": "f30",
+            "9": "f29",
+            "10": "f28",
+            "11": "f27",
+            "12": "f26",
+            "13": "f25",
+            "14": "f24"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c25",
+          "to": "h34"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c26",
+          "to": "g31"
+        }
+      ]
+    },
+    {
+      "id": "add-timing",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-gate",
+            "part": {
+              "family": "schmitt-nand-gates"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "led"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 1.5
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-on",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "max": 0.002
+                  },
+                  "window": 1.5
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-off",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "min": 0.0005
+                  },
+                  "window": 1.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f36",
+            "2": "f40"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "f34",
+            "negative": "f35"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "j41",
+            "2": "j37"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j32",
+            "cathode": "j31"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i34",
+          "to": "i40"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h31",
+          "to": "g36"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "g32",
+          "to": "g37"
+        }
+      ]
+    }
+  ],
+  "deeper": ["enable"]
+}

@@ -1,0 +1,626 @@
+{
+  "id": "rectify-from-a-generator",
+  "order": 262,
+  "topic": "leds-and-diodes",
+  "requires": ["missions/bar-graph-lights"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "function-generator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "waveform": "sine",
+            "frequency": 50,
+            "amplitude": 9,
+            "offset": 0
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "dc-d28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-bridge",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-generator",
+            "part": {
+              "kind": "function-generator"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-bridge",
+            "part": {
+              "family": "bridge-rectifiers"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "ac-not-joined",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac1"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac2"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "dc-not-to-resistor",
+            "a": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "bridge-rectifier-4a",
+          "boardId": "bb",
+          "pins": {
+            "positive": "f28",
+            "ac1": "f30",
+            "ac2": "f32",
+            "negative": "f34"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e28",
+          "to": "h28"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c32",
+          "to": "h34"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-generator",
+            "part": {
+              "kind": "function-generator"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-bridge",
+            "part": {
+              "family": "bridge-rectifiers"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "ac-not-joined",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac1"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac2"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "dc-not-to-resistor",
+            "a": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "led-not-in-place",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "positive"
+            },
+            "to": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "keep-running",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0
+            },
+            "window": 0.2
+          },
+          {
+            "type": "not",
+            "reason": "led-dark",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "led-dark",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "max": 0.0005
+              },
+              "window": 0.2
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a33",
+            "cathode": "a32"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e29",
+          "to": "e32"
+        }
+      ]
+    },
+    {
+      "id": "add-capacitor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-generator",
+            "part": {
+              "kind": "function-generator"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-bridge",
+            "part": {
+              "family": "bridge-rectifiers"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "ac-not-joined",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac1"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac2"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ac-not-joined",
+                    "a": {
+                      "part": {
+                        "family": "bridge-rectifiers"
+                      },
+                      "pin": "ac1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "dc-not-to-resistor",
+            "a": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "led-not-in-place",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "positive"
+            },
+            "to": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "family": "polarised-capacitors"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "capacitor-not-in-place",
+            "parts": [
+              {
+                "family": "polarised-capacitors"
+              }
+            ],
+            "from": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "positive"
+            },
+            "to": {
+              "part": {
+                "family": "bridge-rectifiers"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "voltage",
+            "reason": "not-smooth",
+            "part": {
+              "family": "polarised-capacitors"
+            },
+            "band": {
+              "min": 5
+            },
+            "window": 0.1,
+            "tooLow": "not-smooth"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "electrolytic-capacitor-63v",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a28",
+            "negative": "a29"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["ripple"]
+}

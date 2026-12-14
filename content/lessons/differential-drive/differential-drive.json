@@ -1,0 +1,309 @@
+{
+  "id": "differential-drive",
+  "order": 1,
+  "topic": "robots",
+  "requires": [],
+  "deeper": ["odometry"],
+  "related": [
+    "missions/drive-forward",
+    "missions/spin-on-the-spot",
+    "missions/drive-a-square",
+    "missions/avoid-the-wall"
+  ],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 7,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": { "type": "hole", "holeId": "g44" },
+              "3V3": { "type": "hole", "holeId": "g43" },
+              "A0": { "type": "hole", "holeId": "g41" },
+              "A1": { "type": "hole", "holeId": "g40" },
+              "A2": { "type": "hole", "holeId": "g39" },
+              "A3": { "type": "hole", "holeId": "g38" },
+              "A4": { "type": "hole", "holeId": "g37" },
+              "A5": { "type": "hole", "holeId": "g36" },
+              "5V": { "type": "hole", "holeId": "g33" },
+              "GND": { "type": "hole", "holeId": "g31" },
+              "VIN": { "type": "hole", "holeId": "g30" },
+              "D12": { "type": "hole", "holeId": "c44" },
+              "D11": { "type": "hole", "holeId": "c43" },
+              "D10": { "type": "hole", "holeId": "c42" },
+              "D9": { "type": "hole", "holeId": "c41" },
+              "D8": { "type": "hole", "holeId": "c40" },
+              "D7": { "type": "hole", "holeId": "c39" },
+              "D6": { "type": "hole", "holeId": "c38" },
+              "D5": { "type": "hole", "holeId": "c37" },
+              "D4": { "type": "hole", "holeId": "c36" },
+              "D3": { "type": "hole", "holeId": "c35" },
+              "D2": { "type": "hole", "holeId": "c34" },
+              "GND2": { "type": "hole", "holeId": "c33" },
+              "D0": { "type": "hole", "holeId": "c31" },
+              "D1": { "type": "hole", "holeId": "c30" }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// L293D inputs: 1A and 2A drive the left motor, 3A and 4A the right.\nconst int LEFT_A = 4;\nconst int LEFT_B = 7;\nconst int RIGHT_A = 8;\nconst int RIGHT_B = 2;\nconst int ENABLE_LEFT = 5;\nconst int ENABLE_RIGHT = 6;\n\nServo head;\n\n// 1 turns a wheel forwards, -1 backwards and 0 stops it.\nvoid drive(int left, int right) {\n  digitalWrite(LEFT_A, left > 0 ? HIGH : LOW);\n  digitalWrite(LEFT_B, left < 0 ? HIGH : LOW);\n  digitalWrite(RIGHT_A, right > 0 ? HIGH : LOW);\n  digitalWrite(RIGHT_B, right < 0 ? HIGH : LOW);\n}\n\nvoid setup() {\n  pinMode(LEFT_A, OUTPUT);\n  pinMode(LEFT_B, OUTPUT);\n  pinMode(RIGHT_A, OUTPUT);\n  pinMode(RIGHT_B, OUTPUT);\n  pinMode(ENABLE_LEFT, OUTPUT);\n  pinMode(ENABLE_RIGHT, OUTPUT);\n  digitalWrite(ENABLE_LEFT, HIGH);\n  digitalWrite(ENABLE_RIGHT, HIGH);\n  head.attach(9);\n  head.write(90);\n}\n\nvoid loop() {\n  // Both wheels forwards: straight ahead.\n  drive(1, 1);\n  delay(1500);\n  // Only the left wheel: pivot round the right wheel.\n  drive(1, 0);\n  delay(1500);\n  // Equal and opposite: spin on the spot.\n  drive(-1, 1);\n  delay(1500);\n  // Both stopped.\n  drive(0, 0);\n  delay(1500);\n}\n"
+        },
+        {
+          "id": "driver",
+          "definitionId": "motor-driver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "e20" },
+              "2": { "type": "hole", "holeId": "e21" },
+              "3": { "type": "hole", "holeId": "e22" },
+              "4": { "type": "hole", "holeId": "e23" },
+              "5": { "type": "hole", "holeId": "e24" },
+              "6": { "type": "hole", "holeId": "e25" },
+              "7": { "type": "hole", "holeId": "e26" },
+              "8": { "type": "hole", "holeId": "e27" },
+              "9": { "type": "hole", "holeId": "f27" },
+              "10": { "type": "hole", "holeId": "f26" },
+              "11": { "type": "hole", "holeId": "f25" },
+              "12": { "type": "hole", "holeId": "f24" },
+              "13": { "type": "hole", "holeId": "f23" },
+              "14": { "type": "hole", "holeId": "f22" },
+              "15": { "type": "hole", "holeId": "f21" },
+              "16": { "type": "hole", "holeId": "f20" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "robot",
+          "definitionId": "robot-chassis",
+          "placement": { "type": "bench", "position": { "x": 167, "y": 36, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "enable-left-a20",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a20" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a37" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "left-a-a21",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a21" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a36" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-b23",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b23" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn19" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn25" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "left-b-b26",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b26" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a39" },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-c27",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c27" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp22" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j30",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j30" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tp24" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "enable-right-g27",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "g27" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a38" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "right-a-i26",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "i26" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a40" },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "right-b-i21",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "i21" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a34" },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "logic-j20",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j20" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "i33" },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "robot-leftPlus",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "leftPlus" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "c22" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "robot-leftMinus",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "leftMinus" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a25" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "robot-rightPlus",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "rightPlus" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h25" },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "robot-rightMinus",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "rightMinus" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h22" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "robot-servoSignal",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "servoSignal" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a41" },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "robot-servoPower",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "servoPower" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "robot-servoGround",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "servoGround" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn48" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "robot-sonarVcc",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "sonarVcc" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "j33" },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "robot-sonarTrig",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "sonarTrig" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a42" },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "robot-sonarEcho",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "sonarEcho" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a43" },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "robot-sonarGnd",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "sonarGnd" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn46" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "robot-bumpLeftCom",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "bumpLeftCom" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a35" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "robot-bumpLeftNo",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "bumpLeftNo" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "robot-bumpRightCom",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "bumpRightCom" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a44" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "robot-bumpRightNo",
+          "from": { "type": "pin", "componentId": "robot", "pinId": "bumpRightNo" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn45" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp49" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp49" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn49" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn49" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

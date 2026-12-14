@@ -1,0 +1,417 @@
+{
+  "name": "mosfet-gate-drive",
+  "description": "On-resistance by gate drive (#271): the IRLZ44N, IRF540N, AO3400, 2N7000 and BS170 low-side and the IRF9540 high-side, each with its series resistance, body diode, gate resistance and capacitance, at 2.5 V to 10 V of gate drive from 12 V",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VDD",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 12
+      },
+      {
+        "id": "VG5",
+        "kind": "voltageSource",
+        "nodes": ["g5", "0"],
+        "voltage": 5
+      },
+      {
+        "id": "VG33",
+        "kind": "voltageSource",
+        "nodes": ["g33", "0"],
+        "voltage": 3.3
+      },
+      {
+        "id": "VG25",
+        "kind": "voltageSource",
+        "nodes": ["g25", "0"],
+        "voltage": 2.5
+      },
+      {
+        "id": "VG10",
+        "kind": "voltageSource",
+        "nodes": ["g10", "0"],
+        "voltage": 10
+      },
+      {
+        "id": "VG2",
+        "kind": "voltageSource",
+        "nodes": ["g2", "0"],
+        "voltage": 2
+      },
+      {
+        "id": "RL1",
+        "kind": "resistor",
+        "nodes": ["vdd", "d1"],
+        "resistance": 2
+      },
+      {
+        "id": "RL2",
+        "kind": "resistor",
+        "nodes": ["vdd", "d2"],
+        "resistance": 2
+      },
+      {
+        "id": "RL3",
+        "kind": "resistor",
+        "nodes": ["vdd", "d3"],
+        "resistance": 2
+      },
+      {
+        "id": "RL4",
+        "kind": "resistor",
+        "nodes": ["vdd", "d4"],
+        "resistance": 10
+      },
+      {
+        "id": "RL5",
+        "kind": "resistor",
+        "nodes": ["vdd", "d5"],
+        "resistance": 100
+      },
+      {
+        "id": "RL6",
+        "kind": "resistor",
+        "nodes": ["vdd", "d6"],
+        "resistance": 100
+      },
+      {
+        "id": "RL7",
+        "kind": "resistor",
+        "nodes": ["d7", "0"],
+        "resistance": 12
+      },
+      {
+        "id": "Q1/m",
+        "component": "Q1",
+        "kind": "mosfet",
+        "nodes": ["Q1#m.die", "Q1#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 1.5,
+        "transconductance": 28.6,
+        "channelLengthModulation": 0
+      },
+      {
+        "id": "Q1/m#rd",
+        "component": "Q1",
+        "kind": "resistor",
+        "nodes": ["d1", "Q1#m.die"],
+        "resistance": 0.015
+      },
+      {
+        "id": "Q1/m#body",
+        "component": "Q1",
+        "kind": "diode",
+        "nodes": ["0", "Q1#m.die"],
+        "saturationCurrent": 1e-11,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q1/m#rg",
+        "component": "Q1",
+        "kind": "resistor",
+        "nodes": ["g5", "Q1#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q1/m#cg",
+        "component": "Q1",
+        "kind": "capacitor",
+        "nodes": ["Q1#m.gate", "0"],
+        "capacitance": 1.7e-9
+      },
+      {
+        "id": "Q1/m#drift",
+        "component": "Q1",
+        "kind": "resistor",
+        "nodes": ["Q1#m.gate", "d1"],
+        "resistance": 1176470588.235294
+      },
+      {
+        "id": "Q2/m",
+        "component": "Q2",
+        "kind": "mosfet",
+        "nodes": ["Q2#m.die", "Q2#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 3,
+        "transconductance": 5.95,
+        "channelLengthModulation": 0
+      },
+      {
+        "id": "Q2/m#rd",
+        "component": "Q2",
+        "kind": "resistor",
+        "nodes": ["d2", "Q2#m.die"],
+        "resistance": 0.02
+      },
+      {
+        "id": "Q2/m#body",
+        "component": "Q2",
+        "kind": "diode",
+        "nodes": ["0", "Q2#m.die"],
+        "saturationCurrent": 1e-11,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q2/m#rg",
+        "component": "Q2",
+        "kind": "resistor",
+        "nodes": ["g5", "Q2#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q2/m#cg",
+        "component": "Q2",
+        "kind": "capacitor",
+        "nodes": ["Q2#m.gate", "0"],
+        "capacitance": 1.96e-9
+      },
+      {
+        "id": "Q2/m#drift",
+        "component": "Q2",
+        "kind": "resistor",
+        "nodes": ["Q2#m.gate", "d2"],
+        "resistance": 1020408163.2653062
+      },
+      {
+        "id": "Q3/m",
+        "component": "Q3",
+        "kind": "mosfet",
+        "nodes": ["Q3#m.die", "Q3#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 3,
+        "transconductance": 5.95,
+        "channelLengthModulation": 0
+      },
+      {
+        "id": "Q3/m#rd",
+        "component": "Q3",
+        "kind": "resistor",
+        "nodes": ["d3", "Q3#m.die"],
+        "resistance": 0.02
+      },
+      {
+        "id": "Q3/m#body",
+        "component": "Q3",
+        "kind": "diode",
+        "nodes": ["0", "Q3#m.die"],
+        "saturationCurrent": 1e-11,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q3/m#rg",
+        "component": "Q3",
+        "kind": "resistor",
+        "nodes": ["g33", "Q3#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q3/m#cg",
+        "component": "Q3",
+        "kind": "capacitor",
+        "nodes": ["Q3#m.gate", "0"],
+        "capacitance": 1.96e-9
+      },
+      {
+        "id": "Q3/m#drift",
+        "component": "Q3",
+        "kind": "resistor",
+        "nodes": ["Q3#m.gate", "d3"],
+        "resistance": 1020408163.2653062
+      },
+      {
+        "id": "Q4/m",
+        "component": "Q4",
+        "kind": "mosfet",
+        "nodes": ["Q4#m.die", "Q4#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 1.05,
+        "transconductance": 24,
+        "channelLengthModulation": 0
+      },
+      {
+        "id": "Q4/m#rd",
+        "component": "Q4",
+        "kind": "resistor",
+        "nodes": ["d4", "Q4#m.die"],
+        "resistance": 0.02
+      },
+      {
+        "id": "Q4/m#body",
+        "component": "Q4",
+        "kind": "diode",
+        "nodes": ["0", "Q4#m.die"],
+        "saturationCurrent": 1e-11,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q4/m#rg",
+        "component": "Q4",
+        "kind": "resistor",
+        "nodes": ["g25", "Q4#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q4/m#cg",
+        "component": "Q4",
+        "kind": "capacitor",
+        "nodes": ["Q4#m.gate", "0"],
+        "capacitance": 6.3e-10
+      },
+      {
+        "id": "Q4/m#drift",
+        "component": "Q4",
+        "kind": "resistor",
+        "nodes": ["Q4#m.gate", "d4"],
+        "resistance": 3174603174.6031747
+      },
+      {
+        "id": "Q5/m",
+        "component": "Q5",
+        "kind": "mosfet",
+        "nodes": ["Q5#m.die", "Q5#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 2.1,
+        "transconductance": 0.27,
+        "channelLengthModulation": 0.02
+      },
+      {
+        "id": "Q5/m#rd",
+        "component": "Q5",
+        "kind": "resistor",
+        "nodes": ["d5", "Q5#m.die"],
+        "resistance": 0.75
+      },
+      {
+        "id": "Q5/m#body",
+        "component": "Q5",
+        "kind": "diode",
+        "nodes": ["0", "Q5#m.die"],
+        "saturationCurrent": 1e-12,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q5/m#rg",
+        "component": "Q5",
+        "kind": "resistor",
+        "nodes": ["g5", "Q5#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q5/m#cg",
+        "component": "Q5",
+        "kind": "capacitor",
+        "nodes": ["Q5#m.gate", "0"],
+        "capacitance": 2e-11
+      },
+      {
+        "id": "Q5/m#drift",
+        "component": "Q5",
+        "kind": "resistor",
+        "nodes": ["Q5#m.gate", "d5"],
+        "resistance": 100000000000
+      },
+      {
+        "id": "Q6/m",
+        "component": "Q6",
+        "kind": "mosfet",
+        "nodes": ["Q6#m.die", "Q6#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 2.1,
+        "transconductance": 0.27,
+        "channelLengthModulation": 0.02
+      },
+      {
+        "id": "Q6/m#rd",
+        "component": "Q6",
+        "kind": "resistor",
+        "nodes": ["d6", "Q6#m.die"],
+        "resistance": 0.75
+      },
+      {
+        "id": "Q6/m#body",
+        "component": "Q6",
+        "kind": "diode",
+        "nodes": ["0", "Q6#m.die"],
+        "saturationCurrent": 1e-12,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q6/m#rg",
+        "component": "Q6",
+        "kind": "resistor",
+        "nodes": ["g10", "Q6#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q6/m#cg",
+        "component": "Q6",
+        "kind": "capacitor",
+        "nodes": ["Q6#m.gate", "0"],
+        "capacitance": 2.4e-11
+      },
+      {
+        "id": "Q6/m#drift",
+        "component": "Q6",
+        "kind": "resistor",
+        "nodes": ["Q6#m.gate", "d6"],
+        "resistance": 83333333333.33333
+      },
+      {
+        "id": "Q7/m",
+        "component": "Q7",
+        "kind": "mosfet",
+        "nodes": ["Q7#m.die", "Q7#m.gate", "vdd"],
+        "polarity": "pmos",
+        "thresholdVoltage": 3,
+        "transconductance": 1.43,
+        "channelLengthModulation": 0
+      },
+      {
+        "id": "Q7/m#rd",
+        "component": "Q7",
+        "kind": "resistor",
+        "nodes": ["d7", "Q7#m.die"],
+        "resistance": 0.1
+      },
+      {
+        "id": "Q7/m#body",
+        "component": "Q7",
+        "kind": "diode",
+        "nodes": ["Q7#m.die", "vdd"],
+        "saturationCurrent": 1e-11,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q7/m#rg",
+        "component": "Q7",
+        "kind": "resistor",
+        "nodes": ["g2", "Q7#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q7/m#cg",
+        "component": "Q7",
+        "kind": "capacitor",
+        "nodes": ["Q7#m.gate", "vdd"],
+        "capacitance": 1.4e-9
+      },
+      {
+        "id": "Q7/m#drift",
+        "component": "Q7",
+        "kind": "resistor",
+        "nodes": ["Q7#m.gate", "d7"],
+        "resistance": 1428571428.5714285
+      }
+    ]
+  },
+  "op": true
+}

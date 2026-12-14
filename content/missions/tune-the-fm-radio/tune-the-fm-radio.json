@@ -1,0 +1,541 @@
+{
+  "id": "tune-the-fm-radio",
+  "order": 348,
+  "topic": "sound-and-music",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "c21"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "from machine import I2C, Pin\nfrom TEA5767 import Radio\nimport time\n\n# A TEA5767 FM radio on I2C0 (SDA GP4, SCL GP5), tuned to 88.6 MHz.\n# The button on GP14 searches up the band.\nradio = Radio(I2C(0, sda=Pin(4), scl=Pin(5)), freq=88.6)\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\n\ndef show():\n    time.sleep(0.1)\n    radio.read()\n    print(radio.frequency, 'MHz, signal', radio.signal_adc_level)\n\nshow()\nwhile True:\n    if button.value() == 0:\n        radio.search(True, dir=1, adc=7)\n        show()\n        while button.value() == 0:\n            time.sleep(0.01)\n    time.sleep(0.02)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "radio",
+          "definitionId": "tea5767-radio",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "j48"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "j47"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "j46"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j45"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "btn-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sda-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f47"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "scl-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h46"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "v3-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f48"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-radio",
+            "part": {
+              "kind": "tea5767-radio"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "radio-not-wired",
+            "a": {
+              "part": {
+                "kind": "tea5767-radio"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "radio-not-wired",
+            "a": {
+              "part": {
+                "kind": "tea5767-radio"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "button-not-wired",
+            "a": {
+              "part": {
+                "kind": "push-button"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP14"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e17",
+            "2": "e19",
+            "1b": "f17",
+            "2b": "f19"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-radio",
+            "part": {
+              "kind": "tea5767-radio"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "radio-not-wired",
+            "a": {
+              "part": {
+                "kind": "tea5767-radio"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "radio-not-wired",
+            "a": {
+              "part": {
+                "kind": "tea5767-radio"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "button-not-wired",
+            "a": {
+              "part": {
+                "kind": "push-button"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP14"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-station",
+            "text": "93.2"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["fm", "search"],
+  "programs": {
+    "pico": {
+      "python": "from machine import I2C, Pin\nfrom TEA5767 import Radio\nimport time\n\n# A TEA5767 FM radio on I2C0 (SDA GP4, SCL GP5), tuned to 88.6 MHz.\n# The button on GP14 searches up the band.\nradio = Radio(I2C(0, sda=Pin(4), scl=Pin(5)), freq=88.6)\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\n\ndef show():\n    time.sleep(0.1)\n    radio.read()\n    print(radio.frequency, 'MHz, signal', radio.signal_adc_level)\n\nshow()\nwhile True:\n    if button.value() == 0:\n        radio.search(True, dir=1, adc=7)\n        show()\n        while button.value() == 0:\n            time.sleep(0.01)\n    time.sleep(0.02)\n",
+      "c": "#include <Wire.h>\n#include <TEA5767N.h>\n\n// A TEA5767 FM radio on I2C (SDA GP4, SCL GP5), tuned to 88.6 MHz.\n// The button on GP14 searches up the band.\nTEA5767N radio;\n\nvoid show() {\n  delay(100);\n  Serial.print(radio.readFrequencyInMHz(), 1);\n  Serial.print(\" MHz, signal \");\n  Serial.println(radio.getSignalLevel());\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(14, INPUT_PULLUP);\n  radio.selectFrequency(88.6);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(14) == LOW) {\n    radio.setSearchUp();\n    radio.searchNext();\n    show();\n    while (digitalRead(14) == LOW) delay(10);\n  }\n}\n"
+    }
+  }
+}

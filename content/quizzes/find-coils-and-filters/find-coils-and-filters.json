@@ -1,0 +1,396 @@
+{
+  "id": "find-coils-and-filters",
+  "type": "find-the-part",
+  "order": 30,
+  "topic": "capacitors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "diode",
+          "definitionId": "rectifier-diode-3a",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "e38"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "e34"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "coil",
+          "definitionId": "inductor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "inductance": 0.01
+          }
+        },
+        {
+          "id": "big-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.00022
+          }
+        },
+        {
+          "id": "regulator",
+          "definitionId": "regulator-7805",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "input": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "ground": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "output": {
+                "type": "hole",
+                "holeId": "f28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "small-cap",
+          "definitionId": "ceramic-capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 1e-7
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "i33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "blue"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "raw-d27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "in-e30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "in-d30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "out-i28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "la-g32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "inductor",
+      "answer": "coil"
+    },
+    {
+      "id": "regulator-7805",
+      "answer": "regulator"
+    },
+    {
+      "id": "ceramic-capacitor",
+      "answer": "small-cap"
+    },
+    {
+      "id": "rectifier-diode-3a",
+      "answer": "diode"
+    },
+    {
+      "id": "capacitor",
+      "answer": "big-cap"
+    },
+    {
+      "id": "led",
+      "answer": "led"
+    }
+  ]
+}

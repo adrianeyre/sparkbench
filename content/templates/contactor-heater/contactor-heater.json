@@ -1,0 +1,88 @@
+{
+  "id": "contactor-heater",
+  "order": 644,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "switch",
+          "definitionId": "one-way-switch",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "contactor",
+          "definitionId": "contactor",
+          "placement": { "type": "bench", "position": { "x": 19.34, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "coilVoltage": "230" }
+        },
+        {
+          "id": "heater",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 67.34, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 3000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "switch", "pinId": "COM" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "switch", "pinId": "COM" },
+          "to": { "type": "pin", "componentId": "contactor", "pinId": "l1" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "contactor", "pinId": "A2" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "contactor", "pinId": "A2" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "switch", "pinId": "L1" },
+          "to": { "type": "pin", "componentId": "contactor", "pinId": "A1" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "contactor", "pinId": "t1" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        }
+      ]
+    }
+  }
+}

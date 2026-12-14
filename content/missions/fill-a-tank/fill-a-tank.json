@@ -1,0 +1,137 @@
+{
+  "id": "fill-a-tank",
+  "order": 1008,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "float",
+          "definitionId": "float-switch",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pump",
+          "definitionId": "fan-motor",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "speed": "3" }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-pump",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-float",
+            "a": { "supply": "+" },
+            "b": { "part": { "kind": "float-switch" }, "pin": "COM" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "float-to-pump",
+            "a": { "part": { "kind": "float-switch" }, "pin": "NC" },
+            "b": { "part": { "kind": "fan-motor" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-neutral",
+            "a": { "part": { "kind": "fan-motor" }, "pin": "N" },
+            "b": { "supply": "-" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "start-filling",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-float",
+            "a": { "supply": "+" },
+            "b": { "part": { "kind": "float-switch" }, "pin": "COM" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "float-to-pump",
+            "a": { "part": { "kind": "float-switch" }, "pin": "NC" },
+            "b": { "part": { "kind": "fan-motor" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-neutral",
+            "a": { "part": { "kind": "fan-motor" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "pump-stopped",
+            "part": { "kind": "fan-motor" },
+            "band": { "min": 0.5 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "tank-full",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-float",
+            "a": { "supply": "+" },
+            "b": { "part": { "kind": "float-switch" }, "pin": "COM" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "float-to-pump",
+            "a": { "part": { "kind": "float-switch" }, "pin": "NC" },
+            "b": { "part": { "kind": "fan-motor" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-neutral",
+            "a": { "part": { "kind": "fan-motor" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "pump-still-running",
+            "part": { "kind": "fan-motor" },
+            "band": { "max": 0.01 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-levels"],
+  "requires": ["missions/build-a-doorbell"]
+}

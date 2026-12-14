@@ -1,0 +1,215 @@
+{
+  "id": "uno-blink",
+  "order": 105,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n",
+          "valueChips": [
+            {
+              "id": "on-time",
+              "kind": "number",
+              "label": "onTime",
+              "match": {
+                "before": "delay(",
+                "occurrence": 1
+              },
+              "unit": "milliseconds",
+              "min": 50,
+              "max": 2000,
+              "step": 50,
+              "componentId": "led"
+            },
+            {
+              "id": "off-time",
+              "kind": "number",
+              "label": "offTime",
+              "match": {
+                "before": "delay(",
+                "occurrence": 2
+              },
+              "unit": "milliseconds",
+              "min": 50,
+              "max": 2000,
+              "step": 50,
+              "componentId": "led"
+            }
+          ]
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e10",
+            "2": "e14"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a14",
+            "cathode": "a15"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "wire-board",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "uno-board"
+          },
+          "pin": "D13"
+        },
+        "to": {
+          "part": {
+            "kind": "uno-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a10",
+          "definitionId": "uno-board",
+          "pin": "D13"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b15",
+          "definitionId": "uno-board",
+          "pin": "GND"
+        }
+      ]
+    },
+    {
+      "id": "run-blink",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "keep-running",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": -1000000000
+            },
+            "window": 1.3
+          },
+          {
+            "type": "not",
+            "reason": "led-never-on",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "led-never-on",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "max": 0.002
+              },
+              "window": 1.3
+            }
+          },
+          {
+            "type": "not",
+            "reason": "led-never-off",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "led-never-off",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "min": 0.0002
+              },
+              "window": 1.3
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["sockets"]
+}

@@ -1,0 +1,672 @@
+{
+  "id": "menu-on-an-lcd-keypad-shield",
+  "order": 175,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/robot-arm-on-a-motor-shield"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        },
+        {
+          "id": "shield",
+          "kind": "lcd-keypad-shield",
+          "position": {
+            "x": 142,
+            "y": 13.1,
+            "z": 24
+          },
+          "rotation": 0,
+          "stackedOn": "uno"
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <LiquidCrystal.h>\n\n// The LCD keypad shield: RS 8, E 9, D4 to D7 on 4 to 7; the buttons on A0.\nLiquidCrystal lcd(8, 9, 4, 5, 6, 7);\nconst char* items[] = {\"Lamp ON \", \"Lamp OFF\"};\nint choice = 0;\n\nint readButton() {\n  int a0 = analogRead(A0);\n  if (a0 < 60) return 0;    // RIGHT\n  if (a0 < 200) return 1;   // UP\n  if (a0 < 400) return 2;   // DOWN\n  if (a0 < 600) return 3;   // LEFT\n  if (a0 < 800) return 4;   // SELECT\n  return -1;                // none\n}\n\nvoid show() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"> \");\n  lcd.print(items[choice]);\n}\n\nvoid setup() {\n  pinMode(2, OUTPUT);\n  lcd.begin(16, 2);\n  lcd.print(\"Menu\");\n  show();\n}\n\nvoid loop() {\n  int b = readButton();\n  if (b == 1) choice = 0;\n  if (b == 2) choice = 1;\n  if (b == 4) digitalWrite(2, choice == 0 ? HIGH : LOW);\n  show();\n  delay(100);\n}\n"
+        },
+        {
+          "id": "shield-lcd",
+          "definitionId": "lcd-1602",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "vss": {
+                "type": "hole",
+                "holeId": "lcd-vss"
+              },
+              "vdd": {
+                "type": "hole",
+                "holeId": "lcd-vdd"
+              },
+              "v0": {
+                "type": "hole",
+                "holeId": "lcd-v0"
+              },
+              "rs": {
+                "type": "hole",
+                "holeId": "lcd-rs"
+              },
+              "rw": {
+                "type": "hole",
+                "holeId": "lcd-rw"
+              },
+              "e": {
+                "type": "hole",
+                "holeId": "lcd-e"
+              },
+              "d0": {
+                "type": "hole",
+                "holeId": "lcd-d0"
+              },
+              "d1": {
+                "type": "hole",
+                "holeId": "lcd-d1"
+              },
+              "d2": {
+                "type": "hole",
+                "holeId": "lcd-d2"
+              },
+              "d3": {
+                "type": "hole",
+                "holeId": "lcd-d3"
+              },
+              "d4": {
+                "type": "hole",
+                "holeId": "lcd-d4"
+              },
+              "d5": {
+                "type": "hole",
+                "holeId": "lcd-d5"
+              },
+              "d6": {
+                "type": "hole",
+                "holeId": "lcd-d6"
+              },
+              "d7": {
+                "type": "hole",
+                "holeId": "lcd-d7"
+              },
+              "a": {
+                "type": "hole",
+                "holeId": "lcd-a"
+              },
+              "k": {
+                "type": "hole",
+                "holeId": "lcd-k"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "blue"
+          }
+        },
+        {
+          "id": "shield-contrast",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "contrast-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "contrast-2"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "contrast-wiper"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000,
+            "wiper": 0.85
+          }
+        },
+        {
+          "id": "shield-r-pull",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "r-pull-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "r-pull-2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 2000
+          }
+        },
+        {
+          "id": "shield-r-1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "r-1-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "r-1-2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "shield-r-2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "r-2-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "r-2-2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 620
+          }
+        },
+        {
+          "id": "shield-r-3",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "r-3-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "r-3-2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "shield-r-4",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "r-4-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "r-4-2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 3300
+          }
+        },
+        {
+          "id": "shield-key-right",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "key-right-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "key-right-2"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "key-right-1b"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "key-right-2b"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shield-key-up",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "key-up-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "key-up-2"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "key-up-1b"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "key-up-2b"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shield-key-down",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "key-down-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "key-down-2"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "key-down-1b"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "key-down-2b"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shield-key-left",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "key-left-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "key-left-2"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "key-left-1b"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "key-left-2b"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shield-key-select",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "key-select-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "key-select-2"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "key-select-1b"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "key-select-2b"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-GND",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-VIN",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "uno-D2",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lamp",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "lamp-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d34",
+            "2": "d30"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a30",
+            "cathode": "a31"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-menu",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lamp",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "lamp-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "lcd-blank",
+            "text": "Menu",
+            "part": {
+              "kind": "lcd-1602"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "choose-off",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lamp",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "lamp-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "menu-stuck",
+            "text": "Lamp OFF",
+            "part": {
+              "kind": "lcd-1602"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["ladder", "one-at-a-time"]
+}

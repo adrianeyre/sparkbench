@@ -1,0 +1,204 @@
+{
+  "id": "sensor-shield-servo",
+  "order": 446,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        },
+        {
+          "id": "shield",
+          "kind": "sensor-shield",
+          "position": {
+            "x": 142,
+            "y": 13.1,
+            "z": 24
+          },
+          "rotation": 0,
+          "stackedOn": "uno"
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// A servo plugged into the sensor shield's column for pin 9 (S, V, G).\nServo arm;\n\nvoid setup() {\n  arm.attach(9);\n}\n\nvoid loop() {\n  arm.write(20);\n  delay(800);\n  arm.write(160);\n  delay(800);\n}\n"
+        },
+        {
+          "id": "arm",
+          "definitionId": "servo",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "vplus": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-GND",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-VIN",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "shield-w1",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D9-s"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w2",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D9-v"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        }
+      ]
+    }
+  }
+}

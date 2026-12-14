@@ -1,0 +1,156 @@
+{
+  "id": "stairs-switching",
+  "order": 1002,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "top",
+          "definitionId": "two-way-switch",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "bottom",
+          "definitionId": "two-way-switch",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "top", "pinId": "COM" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "bottom", "pinId": "COM" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-the-strappers",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "strappers",
+            "parts": [{ "kind": "two-way-switch" }, { "kind": "two-way-switch" }],
+            "from": { "supply": "+" },
+            "to": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "strappers",
+            "parts": [{ "kind": "two-way-switch" }, { "kind": "two-way-switch" }],
+            "from": { "supply": "+" },
+            "to": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "flip-the-top",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "strappers",
+            "parts": [{ "kind": "two-way-switch" }, { "kind": "two-way-switch" }],
+            "from": { "supply": "+" },
+            "to": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-still-lit",
+            "part": { "kind": "lamp-holder" },
+            "band": { "max": 0.01 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "flip-the-bottom",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "strappers",
+            "parts": [{ "kind": "two-way-switch" }, { "kind": "two-way-switch" }],
+            "from": { "supply": "+" },
+            "to": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark-again",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["conversion-wiring"],
+  "requires": ["missions/light-a-mains-lamp"]
+}

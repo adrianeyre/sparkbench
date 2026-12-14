@@ -1,0 +1,403 @@
+{
+  "id": "kitchen-scale-with-tare",
+  "order": 118,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <HX711.h>\n\n// The HX711 on D3 (DT) and D2 (SCK); a tare button from D4 to GND.\nHX711 scale;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(4, INPUT_PULLUP);\n  scale.begin(3, 2);\n  scale.set_scale(429.5);  // counts per gram for this 5 kg load cell\n  scale.tare();            // whatever is on it now reads 0\n  Serial.println(\"Scale ready.\");\n}\n\nvoid loop() {\n  if (digitalRead(4) == LOW) {\n    scale.tare();\n    Serial.println(\"Tared.\");\n  }\n  Serial.print(scale.get_units(5), 0);\n  Serial.println(\" g\");\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-amp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "dt"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "hx711-module",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "e10",
+            "dt": "e11",
+            "sck": "e12",
+            "vcc": "e13",
+            "ep": "f9",
+            "em": "f10",
+            "am": "f11",
+            "ap": "f12",
+            "bm": "f13",
+            "bp": "f14"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a10",
+          "definitionId": "uno-board",
+          "pin": "GND"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a11",
+          "definitionId": "uno-board",
+          "pin": "D3"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a12",
+          "definitionId": "uno-board",
+          "pin": "D2"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a13",
+          "definitionId": "uno-board",
+          "pin": "5V"
+        }
+      ]
+    },
+    {
+      "id": "add-cell",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "cell-not-wired",
+            "a": {
+              "part": {
+                "kind": "load-cell"
+              },
+              "pin": "ep"
+            },
+            "b": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "ep"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cell-not-wired",
+            "a": {
+              "part": {
+                "kind": "load-cell"
+              },
+              "pin": "em"
+            },
+            "b": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "em"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cell-not-wired",
+            "a": {
+              "part": {
+                "kind": "load-cell"
+              },
+              "pin": "am"
+            },
+            "b": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "am"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cell-not-wired",
+            "a": {
+              "part": {
+                "kind": "load-cell"
+              },
+              "pin": "ap"
+            },
+            "b": {
+              "part": {
+                "kind": "hx711-module"
+              },
+              "pin": "ap"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "benchComponent",
+          "definitionId": "load-cell",
+          "x": 78.74,
+          "z": -40.64,
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j9",
+          "definitionId": "load-cell",
+          "pin": "ep"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j10",
+          "definitionId": "load-cell",
+          "pin": "em"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j11",
+          "definitionId": "load-cell",
+          "pin": "am"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j12",
+          "definitionId": "load-cell",
+          "pin": "ap"
+        }
+      ]
+    },
+    {
+      "id": "weigh",
+      "check": {
+        "type": "serialContains",
+        "reason": "no-weight",
+        "text": "500 g"
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "any",
+        "reason": "button-not-wired",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "uno-board"
+                  },
+                  "pin": "D4"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "uno-board"
+                  },
+                  "pin": "GND_2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "uno-board"
+                  },
+                  "pin": "D4"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "uno-board"
+                  },
+                  "pin": "GND_2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e20",
+            "2": "e22",
+            "1b": "f20",
+            "2b": "f22"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j20",
+          "definitionId": "uno-board",
+          "pin": "D4"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a22",
+          "definitionId": "uno-board",
+          "pin": "GND_2"
+        }
+      ]
+    },
+    {
+      "id": "tare",
+      "check": {
+        "type": "serialContains",
+        "reason": "not-tared",
+        "text": "Tared."
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["bridge", "tare"]
+}

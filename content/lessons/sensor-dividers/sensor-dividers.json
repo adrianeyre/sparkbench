@@ -1,0 +1,91 @@
+{
+  "id": "sensor-dividers",
+  "order": 5,
+  "topic": "sensors",
+  "requires": [],
+  "deeper": ["choosing-the-fixed-resistor"],
+  "related": ["missions/build-a-night-light"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "flex",
+          "definitionId": "flex-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c32" },
+              "2": { "type": "hole", "holeId": "c30" }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a30" },
+              "2": { "type": "hole", "holeId": "a34" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 47000 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b34",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b34" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn28" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-b32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp26" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

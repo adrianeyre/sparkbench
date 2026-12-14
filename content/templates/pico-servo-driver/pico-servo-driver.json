@@ -1,0 +1,510 @@
+{
+  "id": "pico-servo-driver",
+  "order": 526,
+  "topic": "motors-and-movement",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c51"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c52"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c53"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c54"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h52"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h53"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h54"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import I2C\nfrom servo import Servos\nimport time\n\n# The PCA9685 on I2C(0): GP4 is SDA, GP5 is SCL.\nservos = Servos(I2C(0), address=0x40)\n\nwhile True:\n    print(\"Wheel forwards\")\n    servos.position(0, us=2000)\n    time.sleep(1)\n    print(\"Wheel backwards\")\n    servos.position(0, us=1000)\n    time.sleep(1)\n    print(\"Stop\")\n    servos.position(0, us=1500)\n    time.sleep(1)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "pwm",
+          "definitionId": "pca9685-driver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "oe": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "vplus": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "pwm0": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "pwm1": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "pwm2": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "pwm3": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "pwm4": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "pwm5": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "pwm6": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "pwm7": {
+                "type": "hole",
+                "holeId": "a18"
+              },
+              "pwm8": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "pwm9": {
+                "type": "hole",
+                "holeId": "a16"
+              },
+              "pwm10": {
+                "type": "hole",
+                "holeId": "a15"
+              },
+              "pwm11": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "pwm12": {
+                "type": "hole",
+                "holeId": "a13"
+              },
+              "pwm13": {
+                "type": "hole",
+                "holeId": "a12"
+              },
+              "pwm14": {
+                "type": "hole",
+                "holeId": "a11"
+              },
+              "pwm15": {
+                "type": "hole",
+                "holeId": "a10"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "wheel",
+          "definitionId": "continuous-servo",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "vplus": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "h25"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-g27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "scl-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "logic-e28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-g26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wheel-e25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f25"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

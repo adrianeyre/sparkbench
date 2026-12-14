@@ -1,0 +1,569 @@
+{
+  "id": "mood-ring",
+  "order": 143,
+  "topic": "screens-and-displays",
+  "requires": ["missions/weather-e-paper"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "usb-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin, ADC\nimport neopixel\nimport time\n\n# A mood ring: the knob sets the mood, from calm blue to fiery red.\nring = neopixel.NeoPixel(Pin(2), 12)\nknob = ADC(26)\n\nwhile True:\n    mood = knob.read_u16() >> 8\n    # Low colour values keep the current down: 12 LEDs add up.\n    ring.fill((mood // 4, 8, (255 - mood) // 4))\n    ring.write()\n    time.sleep(0.05)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp6"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp15"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "data-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v3-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "knob-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g20"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-ring",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-ring",
+            "part": {
+              "kind": "led-ring-12"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ring-not-powered",
+            "a": {
+              "part": {
+                "kind": "led-ring-12"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ring-not-powered",
+            "a": {
+              "part": {
+                "kind": "led-ring-12"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a45",
+            "2": "a49"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "j18",
+            "negative": "j19"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led-ring-12",
+          "boardId": "bb",
+          "pins": {
+            "din": "a15",
+            "vcc": "a16",
+            "gnd": "a17",
+            "dout": "a18"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d15",
+          "to": "d49"
+        }
+      ]
+    },
+    {
+      "id": "add-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-ring",
+            "part": {
+              "kind": "led-ring-12"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ring-not-powered",
+            "a": {
+              "part": {
+                "kind": "led-ring-12"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ring-not-powered",
+            "a": {
+              "part": {
+                "kind": "led-ring-12"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-wired",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP26"
+            }
+          },
+          {
+            "type": "ledsLit",
+            "reason": "ring-dark",
+            "count": 12,
+            "part": {
+              "kind": "led-ring-12"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "f21",
+            "2": "f19",
+            "wiper": "f20"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["power", "data-chain"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, ADC\nimport neopixel\nimport time\n\n# A mood ring: the knob sets the mood, from calm blue to fiery red.\nring = neopixel.NeoPixel(Pin(2), 12)\nknob = ADC(26)\n\nwhile True:\n    mood = knob.read_u16() >> 8\n    # Low colour values keep the current down: 12 LEDs add up.\n    ring.fill((mood // 4, 8, (255 - mood) // 4))\n    ring.write()\n    time.sleep(0.05)\n",
+      "c": "#include <Adafruit_NeoPixel.h>\n\n// A mood ring: the knob sets the mood, from calm blue to fiery red.\nAdafruit_NeoPixel ring(12, 2, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  ring.begin();\n}\n\nvoid loop() {\n  int mood = analogRead(26) / 4;\n  // Low colour values keep the current down: 12 LEDs add up.\n  ring.fill(ring.Color(mood / 4, 8, (255 - mood) / 4));\n  ring.show();\n  delay(50);\n}\n"
+    }
+  }
+}

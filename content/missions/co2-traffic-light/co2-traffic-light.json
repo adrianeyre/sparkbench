@@ -1,0 +1,793 @@
+{
+  "id": "co2-traffic-light",
+  "order": 189,
+  "topic": "sensors",
+  "requires": ["missions/pump-room"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c16"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g16"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g17"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <SensirionI2CScd4x.h>\n\n// A CO2 traffic light: an SCD40 on I2C, and an MH-Z19's PWM on pin 2.\n// Green below 800 ppm, amber to 1200, red above.\nSensirionI2CScd4x scd4x;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  scd4x.begin(Wire);\n  scd4x.stopPeriodicMeasurement();\n  scd4x.startPeriodicMeasurement();\n  pinMode(2, INPUT);\n  pinMode(11, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  delay(1000);\n  // The MH-Z19's PWM: HIGH for 2 ms + 1 ms for every 5 ppm, every 1004 ms.\n  unsigned long high = pulseIn(2, HIGH, 1100000);\n  if (high > 0) {\n    Serial.print(\"MH-Z19: \");\n    Serial.print((high / 1000 - 2) * 5);\n    Serial.println(\" ppm\");\n  }\n  bool ready = false;\n  scd4x.getDataReadyFlag(ready);\n  if (!ready) {\n    return;\n  }\n  uint16_t co2 = 0;\n  float t = 0;\n  float h = 0;\n  scd4x.readMeasurement(co2, t, h);\n  Serial.print(\"SCD40: \");\n  Serial.print(co2);\n  Serial.println(\" ppm\");\n  digitalWrite(11, co2 < 800);\n  digitalWrite(12, co2 >= 800 && co2 <= 1200);\n  digitalWrite(13, co2 > 1200);\n  if (co2 > 1200) {\n    Serial.println(\"Open a window!\");\n  }\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j42"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "amber-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a45"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "amber",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "yellow"
+          }
+        },
+        {
+          "id": "green-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i48"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i44"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "green",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f44"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f45"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "red-a16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "scl-a24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g38"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "v5-b27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn35"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "amber-j16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "green-h17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h48"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "pwm-i26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "led-a-f42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e46"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "amber-a-c43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c49"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-scd40",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-scd40",
+            "part": {
+              "kind": "scd40"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scd40-not-wired",
+            "a": {
+              "part": {
+                "kind": "scd40"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scd40-not-wired",
+            "a": {
+              "part": {
+                "kind": "scd40"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scd40-not-wired",
+            "a": {
+              "part": {
+                "kind": "scd40"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-red",
+            "text": "Open a window!"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "scd40",
+          "boardId": "bb",
+          "pins": {
+            "vin": "f36",
+            "gnd": "f37",
+            "scl": "f38",
+            "sda": "f39"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-mhz19",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-scd40",
+            "part": {
+              "kind": "scd40"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scd40-not-wired",
+            "a": {
+              "part": {
+                "kind": "scd40"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scd40-not-wired",
+            "a": {
+              "part": {
+                "kind": "scd40"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scd40-not-wired",
+            "a": {
+              "part": {
+                "kind": "scd40"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-mhz19",
+            "part": {
+              "kind": "mh-z19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mhz19-not-wired",
+            "a": {
+              "part": {
+                "kind": "mh-z19"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mhz19-not-wired",
+            "a": {
+              "part": {
+                "kind": "mh-z19"
+              },
+              "pin": "pwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-mhz19",
+            "text": "MH-Z19: 400 ppm"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mh-z19",
+          "boardId": "bb",
+          "pins": {
+            "vin": "j36",
+            "gnd": "j35",
+            "tx": "j34",
+            "rx": "j33",
+            "pwm": "j32",
+            "hd": "j31"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["two-ways", "pwm"]
+}

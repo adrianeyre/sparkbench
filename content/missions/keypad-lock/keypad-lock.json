@@ -1,0 +1,452 @@
+{
+  "id": "keypad-lock",
+  "order": 117,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "nano",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "e36"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "e37"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "e38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "e39"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "e40"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "e41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "e43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "e44"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "i41"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "i43"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "i44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Keypad.h>\n#include <Servo.h>\n\n// The secret code. Type it, then press # to open, or * to lock again.\nchar code[4] = {'2', '5', '8', '0'};\n\nconst byte ROWS = 4;\nconst byte COLS = 3;\nchar keys[ROWS][COLS] = {\n  {'1', '2', '3'},\n  {'4', '5', '6'},\n  {'7', '8', '9'},\n  {'*', '0', '#'}\n};\nbyte rowPins[ROWS] = {9, 8, 7, 6};\nbyte colPins[COLS] = {5, 4, 3};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\nServo latch;\nchar typed[4];\nint count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  latch.attach(10);\n  latch.write(0);\n  Serial.println(\"Locked. Type the code, then #.\");\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key == NO_KEY) {\n    return;\n  }\n  if (key == '*') {\n    count = 0;\n    latch.write(0);\n    Serial.println(\"Locked.\");\n  } else if (key == '#') {\n    bool right = count == 4;\n    for (int i = 0; i < count; i++) {\n      if (typed[i] != code[i]) {\n        right = false;\n      }\n    }\n    if (right) {\n      latch.write(90);\n      Serial.println(\"Open!\");\n    } else {\n      Serial.println(\"Wrong code.\");\n    }\n    count = 0;\n  } else if (count < 4) {\n    typed[count] = key;\n    count++;\n    Serial.print('*');\n  }\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-keypad",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "keypad-rows",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "r1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "keypad-rows",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "r2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "keypad-rows",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "r3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "keypad-rows",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "r4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "keypad-columns",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "c1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "keypad-columns",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "c2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "keypad-columns",
+            "a": {
+              "part": {
+                "kind": "keypad-3x4"
+              },
+              "pin": "c3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "benchComponent",
+          "definitionId": "keypad-3x4",
+          "x": 33.02,
+          "z": 93.98,
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j33",
+          "definitionId": "keypad-3x4",
+          "pin": "r1"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j34",
+          "definitionId": "keypad-3x4",
+          "pin": "r2"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j35",
+          "definitionId": "keypad-3x4",
+          "pin": "r3"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j36",
+          "definitionId": "keypad-3x4",
+          "pin": "r4"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j37",
+          "definitionId": "keypad-3x4",
+          "pin": "c1"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j38",
+          "definitionId": "keypad-3x4",
+          "pin": "c2"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j39",
+          "definitionId": "keypad-3x4",
+          "pin": "c3"
+        }
+      ]
+    },
+    {
+      "id": "add-servo",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "servo-not-wired",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-wired",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-wired",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "servo",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "g55",
+            "vplus": "g56",
+            "signal": "g57"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "f55",
+          "to": "a43"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "f56",
+          "to": "a41"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "f57",
+          "to": "i32"
+        }
+      ]
+    },
+    {
+      "id": "wrong-code",
+      "check": {
+        "type": "serialContains",
+        "reason": "no-answer",
+        "text": "Wrong code.",
+        "part": {
+          "kind": "microcontroller"
+        }
+      },
+      "ghost": []
+    },
+    {
+      "id": "right-code",
+      "check": {
+        "type": "serialContains",
+        "reason": "not-open",
+        "text": "Open!",
+        "part": {
+          "kind": "microcontroller"
+        }
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["scanning", "ghosting"]
+}

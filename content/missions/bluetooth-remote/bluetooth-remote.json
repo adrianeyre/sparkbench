@@ -1,0 +1,813 @@
+{
+  "id": "bluetooth-remote",
+  "order": 341,
+  "topic": "communication-and-wireless",
+  "requires": ["missions/remote-volume-bar"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "remote",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c20"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// The remote: its HC-05 is the master, paired to the name ROBOT.\n// It sends 1 while the button is held and 0 while it isn't.\nconst int BUTTON = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    Serial.print('1');\n  } else {\n    Serial.print('0');\n  }\n  delay(100);\n}\n"
+        },
+        {
+          "id": "bluetooth-a",
+          "definitionId": "hc05",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "state": {
+                "type": "hole",
+                "holeId": "j40"
+              },
+              "rxd": {
+                "type": "hole",
+                "holeId": "j39"
+              },
+              "txd": {
+                "type": "hole",
+                "holeId": "j38"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j37"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "en": {
+                "type": "hole",
+                "holeId": "j35"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "role": "master",
+            "pairName": "ROBOT"
+          }
+        },
+        {
+          "id": "divider-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f43"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f39"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "divider-bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 2000
+          }
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e16"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e18"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f16"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f18"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "robot",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The robot: whatever its HC-05 hears arrives on Serial.\nconst int LAMP = 4;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LAMP, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    char c = Serial.read();\n    if (c == '1') digitalWrite(LAMP, HIGH);\n    if (c == '0') digitalWrite(LAMP, LOW);\n  }\n}\n"
+        },
+        {
+          "id": "lamp-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b48"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b44"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a18"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "press-c16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn16"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "a-5v-h23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp16"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "a-tx-a20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i43"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "a-rxd-h39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "lamp-a-d17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e44"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "robot-5V",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "5V"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e42"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "robot-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "robot-VIN",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "robot-D4",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "D4"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e48"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "robot-D0",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "D0"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-module",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "hc05"
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "module-not-powered",
+            "a": {
+              "part": {
+                "kind": "hc05"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "module-not-on-rx",
+            "a": {
+              "part": {
+                "kind": "hc05"
+              },
+              "pin": "txd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D0"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "hc05",
+          "boardId": "bb",
+          "pins": {
+            "state": "a38",
+            "rxd": "a39",
+            "txd": "a40",
+            "gnd": "a41",
+            "vcc": "a42",
+            "en": "a43"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "hc05"
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "module-not-powered",
+            "a": {
+              "part": {
+                "kind": "hc05"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "module-not-on-rx",
+            "a": {
+              "part": {
+                "kind": "hc05"
+              },
+              "pin": "txd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D0"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-off",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "min": 1.5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "let-go",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "hc05"
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "module-not-powered",
+            "a": {
+              "part": {
+                "kind": "hc05"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "module-not-on-rx",
+            "a": {
+              "part": {
+                "kind": "hc05"
+              },
+              "pin": "txd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D0"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-still-on",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "max": 1.5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["master-and-slave", "the-divider"]
+}

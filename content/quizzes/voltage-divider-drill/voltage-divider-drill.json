@@ -1,0 +1,857 @@
+{
+  "id": "voltage-divider-drill",
+  "type": "predict-output",
+  "order": 17,
+  "topic": "resistors",
+  "requires": [],
+  "questions": [
+    {
+      "id": "ten-over-twenty",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "top",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 10000
+              }
+            },
+            {
+              "id": "bottom",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 20000
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "netVoltage",
+        "at": {
+          "part": {
+            "kind": "resistor",
+            "settings": {
+              "resistance": {
+                "min": 19980,
+                "max": 20019.999999999996
+              }
+            }
+          },
+          "pin": "1"
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "small-at-the-bottom",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 12
+              }
+            },
+            {
+              "id": "top",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 3300
+              }
+            },
+            {
+              "id": "bottom",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "netVoltage",
+        "at": {
+          "part": {
+            "kind": "resistor",
+            "settings": {
+              "resistance": {
+                "min": 999,
+                "max": 1000.9999999999999
+              }
+            }
+          },
+          "pin": "1"
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "five-volt-split",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 5
+              }
+            },
+            {
+              "id": "top",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "bottom",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1500
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "voltage",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 1498.5,
+              "max": 1501.4999999999998
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "six-volt-split",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 6
+              }
+            },
+            {
+              "id": "top",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 2200
+              }
+            },
+            {
+              "id": "bottom",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 3300
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "voltage",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 2197.8,
+              "max": 2202.2
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "three-in-a-row",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "r1",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a26"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "r2",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "b30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "b34"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 2000
+              }
+            },
+            {
+              "id": "r3",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a38"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 6000
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b26",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b26"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp21"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-b38",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b38"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn31"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "voltage",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 1998,
+              "max": 2001.9999999999998
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    }
+  ]
+}

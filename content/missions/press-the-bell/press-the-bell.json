@@ -1,0 +1,236 @@
+{
+  "id": "press-the-bell",
+  "order": 12,
+  "topic": "basics",
+  "requires": ["missions/complete-the-loop"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp24"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-e36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-buzzer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-buzzer",
+            "part": {
+              "kind": "active-buzzer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "buzzer-minus",
+            "a": {
+              "part": {
+                "kind": "active-buzzer"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "active-buzzer",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a33",
+            "negative": "a36"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d31",
+          "to": "d33"
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-buzzer",
+            "part": {
+              "kind": "active-buzzer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "buzzer-minus",
+            "a": {
+              "part": {
+                "kind": "active-buzzer"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "button-not-in-series",
+            "parts": [
+              {
+                "kind": "push-button"
+              },
+              {
+                "kind": "active-buzzer"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "buzzer-current",
+            "part": {
+              "kind": "active-buzzer"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "tooLow": "not-pressed"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e29",
+            "2": "e31",
+            "1b": "f29",
+            "2b": "f31"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["momentary"]
+}

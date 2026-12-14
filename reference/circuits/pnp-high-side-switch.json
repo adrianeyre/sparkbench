@@ -1,0 +1,46 @@
+{
+  "name": "pnp-high-side-switch",
+  "description": "PNP high-side switch: emitter at 9 V, 10 kΩ base resistor to 0 V, red LED and 470 Ω from the collector to 0 V",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "B1",
+        "kind": "voltageSource",
+        "nodes": ["bat", "0"],
+        "voltage": 9,
+        "seriesResistance": 1
+      },
+      {
+        "id": "RB",
+        "kind": "resistor",
+        "nodes": ["b", "0"],
+        "resistance": 10000
+      },
+      {
+        "id": "Q1/q",
+        "kind": "bjt",
+        "nodes": ["c", "b", "bat"],
+        "polarity": "pnp",
+        "saturationCurrent": 1.41e-15,
+        "forwardBeta": 180,
+        "reverseBeta": 4.977
+      },
+      {
+        "id": "RC",
+        "kind": "resistor",
+        "nodes": ["c", "a"],
+        "resistance": 470
+      },
+      {
+        "id": "D1/d",
+        "kind": "diode",
+        "nodes": ["a", "0"],
+        "saturationCurrent": 3.350183788066714e-17,
+        "emissionCoefficient": 2,
+        "seriesResistance": 2
+      }
+    ]
+  },
+  "op": true
+}

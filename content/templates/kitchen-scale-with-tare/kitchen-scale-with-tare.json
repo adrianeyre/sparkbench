@@ -1,0 +1,286 @@
+{
+  "id": "kitchen-scale-with-tare",
+  "order": 428,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <HX711.h>\n\n// The HX711 on D3 (DT) and D2 (SCK); a tare button from D4 to GND.\nHX711 scale;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(4, INPUT_PULLUP);\n  scale.begin(3, 2);\n  scale.set_scale(429.5);  // counts per gram for this 5 kg load cell\n  scale.tare();            // whatever is on it now reads 0\n  Serial.println(\"Scale ready.\");\n}\n\nvoid loop() {\n  if (digitalRead(4) == LOW) {\n    scale.tare();\n    Serial.println(\"Tared.\");\n  }\n  Serial.print(scale.get_units(5), 0);\n  Serial.println(\" g\");\n}\n"
+        },
+        {
+          "id": "amp",
+          "definitionId": "hx711-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "dt": {
+                "type": "hole",
+                "holeId": "e11"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "e12"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "e13"
+              },
+              "ep": {
+                "type": "hole",
+                "holeId": "f9"
+              },
+              "em": {
+                "type": "hole",
+                "holeId": "f10"
+              },
+              "am": {
+                "type": "hole",
+                "holeId": "f11"
+              },
+              "ap": {
+                "type": "hole",
+                "holeId": "f12"
+              },
+              "bm": {
+                "type": "hole",
+                "holeId": "f13"
+              },
+              "bp": {
+                "type": "hole",
+                "holeId": "f14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "cell",
+          "definitionId": "load-cell",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 78.74,
+              "y": 0,
+              "z": -40.64
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f20"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a11"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D3"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "wire-3",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a12"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D2"
+          },
+          "bendPoints": [],
+          "colour": "#16a34a"
+        },
+        {
+          "id": "wire-4",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a13"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "5V"
+          },
+          "bendPoints": [],
+          "colour": "#f59e0b"
+        },
+        {
+          "id": "wire-5",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j9"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "ep"
+          },
+          "bendPoints": [],
+          "colour": "#7c3aed"
+        },
+        {
+          "id": "wire-6",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "em"
+          },
+          "bendPoints": [],
+          "colour": "#0891b2"
+        },
+        {
+          "id": "wire-7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j11"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "am"
+          },
+          "bendPoints": [],
+          "colour": "#db2777"
+        },
+        {
+          "id": "wire-8",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j12"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "ap"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-9",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D4"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "wire-10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND_2"
+          },
+          "bendPoints": [],
+          "colour": "#16a34a"
+        }
+      ]
+    }
+  }
+}

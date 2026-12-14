@@ -1,0 +1,406 @@
+{
+  "id": "move-to-stripboard",
+  "order": 402,
+  "topic": "basics",
+  "requires": ["missions/measure-from-a-ground"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "mini",
+          "kind": "mini-breadboard",
+          "position": {
+            "x": -75,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        },
+        {
+          "id": "sb",
+          "kind": "stripboard",
+          "position": {
+            "x": 45,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "prototype-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "mini",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b2"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b6"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "prototype-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "mini",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "d6"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "d7"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "snap",
+          "definitionId": "battery-snap-9v",
+          "placement": {
+            "type": "board",
+            "boardId": "sb",
+            "pins": {
+              "positive": {
+                "type": "pad",
+                "padId": "b2"
+              },
+              "negative": {
+                "type": "pad",
+                "padId": "a2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "battery": true
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "prototype-return",
+          "from": {
+            "type": "hole",
+            "boardId": "mini",
+            "holeId": "e7"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "mini",
+            "holeId": "e1"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "prototype-plus",
+          "from": {
+            "type": "pad",
+            "boardId": "sb",
+            "padId": "b1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "mini",
+            "holeId": "a2"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "prototype-minus",
+          "from": {
+            "type": "pad",
+            "boardId": "sb",
+            "padId": "a1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "mini",
+            "holeId": "a1"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        }
+      ],
+      "joints": [
+        {
+          "id": "joint-1",
+          "componentId": "snap",
+          "pinId": "positive"
+        },
+        {
+          "id": "joint-2",
+          "componentId": "snap",
+          "pinId": "negative"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "place",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "any",
+            "reason": "needs-prototype",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-prototype",
+                "part": {
+                  "kind": "led",
+                  "board": "mini-breadboard"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-prototype",
+                "part": {
+                  "kind": "led",
+                  "board": "half-size-breadboard"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor",
+              "board": "stripboard"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led",
+              "board": "stripboard"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "sb",
+          "pins": {
+            "1": "d6",
+            "2": "d10"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "sb",
+          "pins": {
+            "anode": "d12",
+            "cathode": "e12"
+          },
+          "rotation": 90
+        },
+        {
+          "type": "wire",
+          "boardId": "sb",
+          "from": "b4",
+          "to": "d4"
+        },
+        {
+          "type": "wire",
+          "boardId": "sb",
+          "from": "e14",
+          "to": "a14"
+        }
+      ]
+    },
+    {
+      "id": "solder",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "any",
+            "reason": "needs-prototype",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-prototype",
+                "part": {
+                  "kind": "led",
+                  "board": "mini-breadboard"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-prototype",
+                "part": {
+                  "kind": "led",
+                  "board": "half-size-breadboard"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor",
+              "board": "stripboard"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led",
+              "board": "stripboard"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-soldered",
+            "a": {
+              "part": {
+                "kind": "battery-snap-9v"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "led",
+                "board": "stripboard"
+              },
+              "pin": "cathode"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "cut",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "any",
+            "reason": "needs-prototype",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-prototype",
+                "part": {
+                  "kind": "led",
+                  "board": "mini-breadboard"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-prototype",
+                "part": {
+                  "kind": "led",
+                  "board": "half-size-breadboard"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor",
+              "board": "stripboard"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led",
+              "board": "stripboard"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-soldered",
+            "a": {
+              "part": {
+                "kind": "battery-snap-9v"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "led",
+                "board": "stripboard"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "not",
+            "reason": "resistor-shorted",
+            "check": {
+              "type": "sameNet",
+              "reason": "resistor-shorted",
+              "a": {
+                "part": {
+                  "kind": "resistor",
+                  "board": "stripboard"
+                },
+                "pin": "1"
+              },
+              "b": {
+                "part": {
+                  "kind": "resistor",
+                  "board": "stripboard"
+                },
+                "pin": "2"
+              }
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-dark",
+            "part": {
+              "kind": "led",
+              "board": "stripboard"
+            },
+            "band": {
+              "min": 0.005
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-stripboard", "board-sizes"]
+}

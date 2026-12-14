@@ -1,0 +1,274 @@
+{
+  "id": "pick-a-thermistor",
+  "order": 220,
+  "topic": "sensors",
+  "requires": ["missions/pick-a-light-sensor"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 4700
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-thermistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-thermistor",
+            "part": {
+              "family": "ntc-thermistors"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "thermistor-not-at-top",
+            "a": {
+              "part": {
+                "family": "ntc-thermistors"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "thermistor-not-to-minus",
+            "a": {
+              "part": {
+                "family": "ntc-thermistors"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "mid-voltage",
+            "at": {
+              "part": {
+                "family": "ntc-thermistors"
+              },
+              "pin": "1"
+            },
+            "band": {
+              "min": 0.3,
+              "max": 4.8
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ntc-thermistor-4k7",
+          "boardId": "bb",
+          "pins": {
+            "1": "c34",
+            "2": "c32"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "warm-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-thermistor",
+            "part": {
+              "family": "ntc-thermistors"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "thermistor-not-at-top",
+            "a": {
+              "part": {
+                "family": "ntc-thermistors"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "thermistor-not-to-minus",
+            "a": {
+              "part": {
+                "family": "ntc-thermistors"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "mid-warm",
+            "at": {
+              "part": {
+                "family": "ntc-thermistors"
+              },
+              "pin": "1"
+            },
+            "band": {
+              "max": 0.9
+            },
+            "tooHigh": "still-cool"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["beta-value"]
+}

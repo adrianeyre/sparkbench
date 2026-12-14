@@ -1,0 +1,423 @@
+{
+  "id": "heating-pad-thermostat",
+  "order": 272,
+  "topic": "sensors",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "usb-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g50"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g49"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g48"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// The thermistor is the top of a divider with 10 k: warmer reads higher.\n// D9 switches the pad through a TIP120.\nconst int PAD = 9;\nconst float TARGET = 30.0;\n\nfloat temperature() {\n  // About 512 at 25 C, and about 11 more for each degree warmer.\n  int reading = analogRead(A0);\n  return 25.0 + (reading - 512) / 11.0;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PAD, OUTPUT);\n}\n\nvoid loop() {\n  float t = temperature();\n  digitalWrite(PAD, t < TARGET ? HIGH : LOW);\n  Serial.print(t);\n  Serial.println(t < TARGET ? \" C  heating\" : \" C  warm enough\");\n  delay(500);\n}\n"
+        },
+        {
+          "id": "pad",
+          "definitionId": "usb-heating-pad",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "thermistor",
+          "definitionId": "thermistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "sense-bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i47"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i51"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h18"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h14"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "switch",
+          "definitionId": "darlington-npn",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "base": {
+                "type": "hole",
+                "holeId": "f14"
+              },
+              "collector": {
+                "type": "hole",
+                "holeId": "f15"
+              },
+              "emitter": {
+                "type": "hole",
+                "holeId": "f16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-d14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "low-e15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i15"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sense-h47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "logic-i39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i33"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-j16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn13"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j51",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j51"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn42"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "drive-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f18"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  }
+}

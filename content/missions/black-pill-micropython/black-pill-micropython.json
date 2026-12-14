@@ -1,0 +1,318 @@
+{
+  "id": "black-pill-micropython",
+  "order": 125,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pill",
+          "definitionId": "black-pill-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "PB12": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "PB13": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "PB14": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "PB15": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "PA8": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "PA9": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "PA10": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "PA11": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "PA12": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "PA15": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "PB3": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "PB4": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "PB5": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "PB6": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "PB7": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "PB8": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "PB9": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "VB": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "PC13": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "PC14": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "PC15": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "R": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "PA0": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "PA1": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "PA2": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "PA3": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "PA4": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "PA5": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "PA6": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "PA7": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "PB0": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "PB1": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "PB2": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "PB10": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "3V3_2": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "5V_2": {
+                "type": "hole",
+                "holeId": "g39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "# MicroPython on the Black Pill-style board: pins are named by port.\nfrom machine import Pin\nimport time\n\nled = Pin(\"B9\", Pin.OUT)\nwhile True:\n    led.value(1)\n    time.sleep(0.5)\n    led.value(0)\n    time.sleep(0.5)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "black-pill-board"
+          },
+          "pin": "PB9"
+        },
+        "to": {
+          "part": {
+            "kind": "black-pill-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e45",
+            "2": "e49"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a49",
+            "cathode": "a50"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a45",
+          "to": "a36"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b50",
+          "to": "a38"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "keep-running",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": -1000000000
+            },
+            "window": 1.3
+          },
+          {
+            "type": "not",
+            "reason": "led-never-on",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "led-never-on",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "max": 0.002
+              },
+              "window": 1.3
+            }
+          },
+          {
+            "type": "not",
+            "reason": "led-never-off",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "led-never-off",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "min": 0.0002
+              },
+              "window": 1.3
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["names"]
+}

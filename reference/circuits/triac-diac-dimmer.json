@@ -1,0 +1,341 @@
+{
+  "name": "triac-diac-dimmer",
+  "description": "BT136 TRIAC and DB3 DIAC phase-angle lamp dimmer (#272) on a 325 V peak, 50 Hz sine: an 880 Ω lamp, 150 kΩ and 100 nF; it fires both ways part way through each half-cycle",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VM",
+        "kind": "voltageSource",
+        "nodes": ["l", "0"],
+        "voltage": 0,
+        "sine": {
+          "amplitude": 325,
+          "frequency": 50
+        }
+      },
+      {
+        "id": "LAMP",
+        "kind": "resistor",
+        "nodes": ["l", "m2"],
+        "resistance": 880
+      },
+      {
+        "id": "RP",
+        "kind": "resistor",
+        "nodes": ["m2", "c"],
+        "resistance": 150000
+      },
+      {
+        "id": "CT",
+        "kind": "capacitor",
+        "nodes": ["c", "0"],
+        "capacitance": 1e-7
+      },
+      {
+        "id": "T/ra",
+        "component": "T",
+        "nodes": ["m2", "T#t2"],
+        "kind": "resistor",
+        "resistance": 0.1
+      },
+      {
+        "id": "T/taqp",
+        "component": "T",
+        "kind": "bjt",
+        "nodes": ["T#tga", "T#tan", "T#t2"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 3,
+        "reverseBeta": 0.01
+      },
+      {
+        "id": "T/taqn",
+        "component": "T",
+        "kind": "bjt",
+        "nodes": ["T#tan", "T#tga", "0"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "T/targk",
+        "component": "T",
+        "nodes": ["T#tga", "0"],
+        "kind": "resistor",
+        "resistance": 120
+      },
+      {
+        "id": "T/tacgk",
+        "component": "T",
+        "nodes": ["T#tga", "0"],
+        "kind": "capacitor",
+        "capacitance": 1e-9
+      },
+      {
+        "id": "T/tacan",
+        "component": "T",
+        "nodes": ["T#t2", "T#tan"],
+        "kind": "capacitor",
+        "capacitance": 1e-9
+      },
+      {
+        "id": "T/tbqp",
+        "component": "T",
+        "kind": "bjt",
+        "nodes": ["T#tgb", "T#tbn", "0"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 3,
+        "reverseBeta": 0.01
+      },
+      {
+        "id": "T/tbqn",
+        "component": "T",
+        "kind": "bjt",
+        "nodes": ["T#tbn", "T#tgb", "T#t2"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "T/tbrgk",
+        "component": "T",
+        "nodes": ["T#tgb", "T#t2"],
+        "kind": "resistor",
+        "resistance": 120
+      },
+      {
+        "id": "T/tbcgk",
+        "component": "T",
+        "nodes": ["T#tgb", "T#t2"],
+        "kind": "capacitor",
+        "capacitance": 1e-9
+      },
+      {
+        "id": "T/tbcan",
+        "component": "T",
+        "nodes": ["0", "T#tbn"],
+        "kind": "capacitor",
+        "capacitance": 1e-9
+      },
+      {
+        "id": "T/tdg",
+        "component": "T",
+        "nodes": ["g", "T#tga"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 10
+      },
+      {
+        "id": "T/tqg",
+        "component": "T",
+        "kind": "bjt",
+        "nodes": ["T#tbn", "0", "g"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/r",
+        "component": "D",
+        "nodes": ["c", "D#a1"],
+        "kind": "resistor",
+        "resistance": 1
+      },
+      {
+        "id": "D/dfd",
+        "component": "D",
+        "nodes": ["D#a1", "D#df1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "D/dfz",
+        "component": "D",
+        "nodes": ["D#df2", "D#df1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 10,
+        "breakdownVoltage": 24
+      },
+      {
+        "id": "D/dfsqp",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#dfsq", "D#dfsn", "D#df2"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 0.5,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/dfsqn",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#dfsn", "D#dfsq", "g"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/dfsrgk",
+        "component": "D",
+        "nodes": ["D#dfsq", "g"],
+        "kind": "resistor",
+        "resistance": 20000
+      },
+      {
+        "id": "D/dfscgk",
+        "component": "D",
+        "nodes": ["D#dfsq", "g"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/dfscan",
+        "component": "D",
+        "nodes": ["D#df2", "D#dfsn"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/dfszt",
+        "component": "D",
+        "nodes": ["D#dfsq", "D#dfsn"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0,
+        "breakdownVoltage": 6.2
+      },
+      {
+        "id": "D/drd",
+        "component": "D",
+        "nodes": ["g", "D#dr1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "D/drz",
+        "component": "D",
+        "nodes": ["D#dr2", "D#dr1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 10,
+        "breakdownVoltage": 24
+      },
+      {
+        "id": "D/drsqp",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#drsq", "D#drsn", "D#dr2"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 0.5,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/drsqn",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#drsn", "D#drsq", "D#a1"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/drsrgk",
+        "component": "D",
+        "nodes": ["D#drsq", "D#a1"],
+        "kind": "resistor",
+        "resistance": 20000
+      },
+      {
+        "id": "D/drscgk",
+        "component": "D",
+        "nodes": ["D#drsq", "D#a1"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/drscan",
+        "component": "D",
+        "nodes": ["D#dr2", "D#drsn"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/drszt",
+        "component": "D",
+        "nodes": ["D#drsq", "D#drsn"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0,
+        "breakdownVoltage": 6.2
+      },
+      {
+        "id": "junction-leak:D#df2",
+        "kind": "resistor",
+        "nodes": ["D#df2", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#dfsn",
+        "kind": "resistor",
+        "nodes": ["D#dfsn", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#dfsq",
+        "kind": "resistor",
+        "nodes": ["D#dfsq", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#dr2",
+        "kind": "resistor",
+        "nodes": ["D#dr2", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#drsn",
+        "kind": "resistor",
+        "nodes": ["D#drsn", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:T#tan",
+        "kind": "resistor",
+        "nodes": ["T#tan", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:T#tbn",
+        "kind": "resistor",
+        "nodes": ["T#tbn", "0"],
+        "resistance": 1000000000
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.06,
+    "sampleInterval": 0.0001,
+    "nodes": ["l", "m2", "c"]
+  },
+  "voltageFloor": 0.5,
+  "spiceReltol": 0.0001
+}

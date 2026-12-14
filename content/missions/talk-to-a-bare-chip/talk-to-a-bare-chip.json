@@ -1,0 +1,822 @@
+{
+  "id": "talk-to-a-bare-chip",
+  "order": 406,
+  "topic": "communication-and-wireless",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "chip",
+          "definitionId": "atmega328p-chip",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e16"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e17"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e18"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e19"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "e21"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "e28"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "e29"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "17": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "18": {
+                "type": "hole",
+                "holeId": "f26"
+              },
+              "19": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "20": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "21": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "22": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "23": {
+                "type": "hole",
+                "holeId": "f21"
+              },
+              "24": {
+                "type": "hole",
+                "holeId": "f20"
+              },
+              "25": {
+                "type": "hole",
+                "holeId": "f19"
+              },
+              "26": {
+                "type": "hole",
+                "holeId": "f18"
+              },
+              "27": {
+                "type": "hole",
+                "holeId": "f17"
+              },
+              "28": {
+                "type": "hole",
+                "holeId": "f16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "int count = 0;\n\nvoid setup() {\n  Serial.begin(9600);  // the USB-serial module must use the same baud rate\n}\n\nvoid loop() {\n  Serial.print(\"Count: \");\n  Serial.println(count);\n  count++;\n  delay(500);\n}\n"
+        },
+        {
+          "id": "chip-pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a48"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "reset-b16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rx-b17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "tx-d18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h39"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "usb-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g24"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "usb-h24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h34"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "usb-f42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e48"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-j22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn41"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-usb-serial",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "any",
+            "reason": "needs-module",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-module",
+                "part": {
+                  "kind": "ch340-usb-serial"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-module",
+                "part": {
+                  "kind": "ft232-usb-serial"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "rxd-not-to-tx",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "rxd-not-to-tx",
+                "a": {
+                  "part": {
+                    "kind": "ch340-usb-serial"
+                  },
+                  "pin": "rxd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "3"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "rxd-not-to-tx",
+                "a": {
+                  "part": {
+                    "kind": "ft232-usb-serial"
+                  },
+                  "pin": "rxd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "3"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "txd-not-to-rx",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "txd-not-to-rx",
+                "a": {
+                  "part": {
+                    "kind": "ch340-usb-serial"
+                  },
+                  "pin": "txd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "txd-not-to-rx",
+                "a": {
+                  "part": {
+                    "kind": "ft232-usb-serial"
+                  },
+                  "pin": "txd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "module-gnd",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "module-gnd",
+                "a": {
+                  "part": {
+                    "kind": "ch340-usb-serial"
+                  },
+                  "pin": "gnd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "8"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "module-gnd",
+                "a": {
+                  "part": {
+                    "kind": "ft232-usb-serial"
+                  },
+                  "pin": "gnd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "8"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-count",
+            "text": "Count"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ch340-usb-serial",
+          "boardId": "bb",
+          "pins": {
+            "5v": "j42",
+            "vcc": "j43",
+            "3v3": "j44",
+            "txd": "j45",
+            "rxd": "j46",
+            "gnd": "j47"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "g39",
+          "to": "g46"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "g34",
+          "to": "h42"
+        }
+      ]
+    },
+    {
+      "id": "add-max232",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "any",
+            "reason": "needs-module",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-module",
+                "part": {
+                  "kind": "ch340-usb-serial"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-module",
+                "part": {
+                  "kind": "ft232-usb-serial"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "rxd-not-to-tx",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "rxd-not-to-tx",
+                "a": {
+                  "part": {
+                    "kind": "ch340-usb-serial"
+                  },
+                  "pin": "rxd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "3"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "rxd-not-to-tx",
+                "a": {
+                  "part": {
+                    "kind": "ft232-usb-serial"
+                  },
+                  "pin": "rxd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "3"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "txd-not-to-rx",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "txd-not-to-rx",
+                "a": {
+                  "part": {
+                    "kind": "ch340-usb-serial"
+                  },
+                  "pin": "txd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "txd-not-to-rx",
+                "a": {
+                  "part": {
+                    "kind": "ft232-usb-serial"
+                  },
+                  "pin": "txd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "module-gnd",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "module-gnd",
+                "a": {
+                  "part": {
+                    "kind": "ch340-usb-serial"
+                  },
+                  "pin": "gnd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "8"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "module-gnd",
+                "a": {
+                  "part": {
+                    "kind": "ft232-usb-serial"
+                  },
+                  "pin": "gnd"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "8"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-max232",
+            "part": {
+              "kind": "max232"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "t1in-not-to-tx",
+            "a": {
+              "part": {
+                "kind": "max232"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "part": {
+                "kind": "atmega328p-chip"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "max232-gnd",
+            "a": {
+              "part": {
+                "kind": "max232"
+              },
+              "pin": "15"
+            },
+            "b": {
+              "part": {
+                "kind": "atmega328p-chip"
+              },
+              "pin": "8"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitors",
+            "part": {
+              "kind": "capacitor"
+            },
+            "count": 4
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-cap-1",
+            "a": {
+              "part": {
+                "kind": "max232"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "max232",
+          "boardId": "bb",
+          "pins": {
+            "1": "e34",
+            "2": "e35",
+            "3": "e36",
+            "4": "e37",
+            "5": "e38",
+            "6": "e39",
+            "7": "e40",
+            "8": "e41",
+            "9": "f41",
+            "10": "f40",
+            "11": "f39",
+            "12": "f38",
+            "13": "f37",
+            "14": "f36",
+            "15": "f35",
+            "16": "f34"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a34",
+            "negative": "a33"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a37",
+            "negative": "a38"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "j33",
+            "negative": "j34"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a43",
+            "negative": "a42"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d35",
+          "to": "g33"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c36",
+          "to": "c33"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c39",
+          "to": "c42"
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-cross", "charge-pump", "stand-in"]
+}

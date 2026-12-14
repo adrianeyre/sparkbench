@@ -1,0 +1,114 @@
+{
+  "name": "scr-latch-triangle",
+  "description": "C106 SCR (#272) on a 12 V to 0 V and back, 5 Hz triangle through 470 Ω: it blocks with no gate current, latches when 5 V drives the gate through 10 kΩ, stays on after the gate drive ends, and turns off as the falling supply takes its current below the holding current",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VA",
+        "kind": "voltageSource",
+        "nodes": ["va", "0"],
+        "voltage": 12,
+        "waveform": {
+          "shape": "triangle",
+          "frequency": 5,
+          "amplitude": -6,
+          "offset": 6
+        }
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["va", "a"],
+        "resistance": 470
+      },
+      {
+        "id": "VG",
+        "kind": "voltageSource",
+        "nodes": ["gin", "0"],
+        "voltage": 0,
+        "waveform": {
+          "shape": "square",
+          "frequency": 5,
+          "amplitude": -2.5,
+          "offset": 2.5,
+          "duty": 0.6
+        }
+      },
+      {
+        "id": "RG",
+        "kind": "resistor",
+        "nodes": ["gin", "g"],
+        "resistance": 10000
+      },
+      {
+        "id": "S/ra",
+        "component": "S",
+        "nodes": ["a", "S#a"],
+        "kind": "resistor",
+        "resistance": 0.25
+      },
+      {
+        "id": "S/rg",
+        "component": "S",
+        "nodes": ["g", "S#g"],
+        "kind": "resistor",
+        "resistance": 10
+      },
+      {
+        "id": "S/sqp",
+        "component": "S",
+        "kind": "bjt",
+        "nodes": ["S#g", "S#sn", "S#a"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 0.15,
+        "reverseBeta": 0.01
+      },
+      {
+        "id": "S/sqn",
+        "component": "S",
+        "kind": "bjt",
+        "nodes": ["S#sn", "S#g", "0"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "S/srgk",
+        "component": "S",
+        "nodes": ["S#g", "0"],
+        "kind": "resistor",
+        "resistance": 10000
+      },
+      {
+        "id": "S/scgk",
+        "component": "S",
+        "nodes": ["S#g", "0"],
+        "kind": "capacitor",
+        "capacitance": 1e-9
+      },
+      {
+        "id": "S/scan",
+        "component": "S",
+        "nodes": ["S#a", "S#sn"],
+        "kind": "capacitor",
+        "capacitance": 1e-9
+      },
+      {
+        "id": "junction-leak:S#sn",
+        "kind": "resistor",
+        "nodes": ["S#sn", "0"],
+        "resistance": 1000000000
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.4,
+    "sampleInterval": 0.001,
+    "nodes": ["a", "va"]
+  },
+  "voltageFloor": 0.02,
+  "spiceReltol": 0.0001
+}

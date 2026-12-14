@@ -1,0 +1,37 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 7,
+  "circuit": {
+    "boards": [
+      { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+    ],
+    "components": [
+      {
+        "id": "pico",
+        "definitionId": "pico-board",
+        "placement": {
+          "type": "board",
+          "boardId": "bb",
+          "pins": {
+            "GP0": { "type": "hole", "holeId": "d10" },
+            "GP1": { "type": "hole", "holeId": "d11" },
+            "VBUS": { "type": "hole", "holeId": "i10" }
+          }
+        },
+        "rotation": 0,
+        "settings": {},
+        "program": "from machine import Pin\nimport time\n\nled = Pin(25, Pin.OUT)\nwhile True:\n    led.toggle()\n    time.sleep(0.25)\n",
+        "programLanguage": "python"
+      },
+      {
+        "id": "pico-c",
+        "definitionId": "pico-board",
+        "placement": { "type": "bench", "position": { "x": 0, "y": 0, "z": 80 } },
+        "rotation": 0,
+        "settings": {},
+        "programLanguage": "c"
+      }
+    ],
+    "wires": []
+  }
+}

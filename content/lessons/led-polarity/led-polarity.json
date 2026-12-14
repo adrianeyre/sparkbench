@@ -1,0 +1,200 @@
+{
+  "id": "led-polarity",
+  "order": 1,
+  "topic": "leds-and-diodes",
+  "requires": [],
+  "deeper": ["diodes"],
+  "related": ["missions/light-an-led", "quizzes/find-the-part"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "forward-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "forward-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "backward-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "backward-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "forward-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j10"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "forward-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn12"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "backward-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "backward-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

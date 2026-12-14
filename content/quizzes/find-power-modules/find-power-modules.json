@@ -1,0 +1,546 @@
+{
+  "id": "find-power-modules",
+  "type": "find-the-part",
+  "order": 143,
+  "topic": "power-supplies-and-batteries",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "mb102-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "tp1": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "tp2": {
+                "type": "hole",
+                "holeId": "tp2"
+              },
+              "tn1": {
+                "type": "hole",
+                "holeId": "tn1"
+              },
+              "tn2": {
+                "type": "hole",
+                "holeId": "tn2"
+              },
+              "bn1": {
+                "type": "hole",
+                "holeId": "bn1"
+              },
+              "bn2": {
+                "type": "hole",
+                "holeId": "bn2"
+              },
+              "bp1": {
+                "type": "hole",
+                "holeId": "bp1"
+              },
+              "bp2": {
+                "type": "hole",
+                "holeId": "bp2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "charger",
+          "definitionId": "tp4056-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 112,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "cell",
+          "definitionId": "cell-18650",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 90,
+          "settings": {
+            "voltage": 3.7
+          }
+        },
+        {
+          "id": "boost",
+          "definitionId": "mt3608-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 167,
+              "y": 0,
+              "z": 6
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "boost-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "boost-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "buck",
+          "definitionId": "lm2596-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 233,
+              "y": 0,
+              "z": 9
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "buck-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "buck-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "amplifier",
+          "definitionId": "pam8403-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 309,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "charger-inp",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "inp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "charger-inn",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "inn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "charger-bp",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "bp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "charger-bn",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "bn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "boost-vinp",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "vinp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "boost-vinn",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "vinn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "boost-voutp",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "voutp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "boost-voutn",
+          "from": {
+            "type": "pin",
+            "componentId": "boost",
+            "pinId": "voutn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "buck-inp",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "inp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "buck-inn",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "inn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "buck-outp",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "outp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f34"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "buck-outn",
+          "from": {
+            "type": "pin",
+            "componentId": "buck",
+            "pinId": "outn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "amplifier-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "amplifier",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "amplifier-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "amplifier",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn45"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "amplifier-l",
+          "from": {
+            "type": "pin",
+            "componentId": "amplifier",
+            "pinId": "l"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn45"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "amplifier-r",
+          "from": {
+            "type": "pin",
+            "componentId": "amplifier",
+            "pinId": "r"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn43"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "mt3608-module",
+      "answer": "boost"
+    },
+    {
+      "id": "mb102-module",
+      "answer": "supply"
+    },
+    {
+      "id": "pam8403-module",
+      "answer": "amplifier"
+    },
+    {
+      "id": "tp4056-module",
+      "answer": "charger"
+    },
+    {
+      "id": "lm2596-module",
+      "answer": "buck"
+    }
+  ]
+}

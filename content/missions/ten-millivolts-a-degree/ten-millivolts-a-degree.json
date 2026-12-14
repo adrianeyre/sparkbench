@@ -1,0 +1,545 @@
+{
+  "id": "ten-millivolts-a-degree",
+  "order": 320,
+  "topic": "sensors",
+  "requires": ["missions/two-probes-one-wire"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The LM35 on A0 puts out 10 mV for every degree Celsius.\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  float volts = analogRead(A0) * 5.0 / 1023.0;\n  float celsius = volts * 100.0;\n  Serial.print(celsius, 1);\n  Serial.println(\" C\");\n  digitalWrite(13, celsius > 30 ? HIGH : LOW);  // too hot: LED on\n  delay(500);\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f38"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j38"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j37"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "d13-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "temp-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c38"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-lm35",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lm35",
+            "part": {
+              "kind": "lm35"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vs-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "vs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "out-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "out-voltage",
+            "at": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "out"
+            },
+            "band": {
+              "min": 0.2,
+              "max": 0.3
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "lm35",
+          "boardId": "bb",
+          "pins": {
+            "vs": "a37",
+            "out": "a38",
+            "gnd": "a39"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "heat-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lm35",
+            "part": {
+              "kind": "lm35"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vs-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "vs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "out-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "lm35"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-reading",
+            "text": " C"
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-lit",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.003,
+              "max": 0.03
+            },
+            "tooLow": "still-cool"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-no-library", "better-resolution"],
+  "programs": {
+    "board": {
+      "c": "// The LM35 on A0 puts out 10 mV for every degree Celsius.\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  float volts = analogRead(A0) * 5.0 / 1023.0;\n  float celsius = volts * 100.0;\n  Serial.print(celsius, 1);\n  Serial.println(\" C\");\n  digitalWrite(13, celsius > 30 ? HIGH : LOW);  // too hot: LED on\n  delay(500);\n}\n"
+    }
+  }
+}

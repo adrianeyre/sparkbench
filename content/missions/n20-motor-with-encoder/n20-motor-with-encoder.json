@@ -1,0 +1,700 @@
+{
+  "id": "n20-motor-with-encoder",
+  "order": 273,
+  "topic": "motors-and-movement",
+  "requires": ["missions/servo-driver-board"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "d23"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// The TB6612FNG's A channel drives the N20: AIN1, AIN2, PWMA; STBY high wakes it.\nconst int AIN1 = 7;\nconst int AIN2 = 8;\nconst int PWMA = 5;\nconst int STBY = 9;\n\n// Encoder channel A on D2: 3 pulses a motor turn, 300 a turn of the shaft (100:1).\nvolatile long pulses = 0;\nvoid countPulse() { pulses++; }\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(AIN1, OUTPUT);\n  pinMode(AIN2, OUTPUT);\n  pinMode(PWMA, OUTPUT);\n  pinMode(STBY, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(2), countPulse, RISING);\n  digitalWrite(STBY, HIGH);\n  digitalWrite(AIN1, HIGH);\n  digitalWrite(AIN2, LOW);\n  analogWrite(PWMA, 90);  // about a third of full speed\n}\n\nvoid loop() {\n  delay(200);\n  noInterrupts();\n  long n = pulses;\n  pulses = 0;\n  interrupts();\n  // n pulses in 0.2 s: n / 300 turns of the shaft.\n  Serial.print(\"Shaft rpm: \");\n  Serial.println(n * 60 / 300 * 5);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn9"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "enc-a-b19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "logic-e21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i26"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "logic-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j42"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp19"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-i41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "stby-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "ain2-b33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "ain1-c32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "pwma-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-driver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "kind": "tb6612fng-driver"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "ain1-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "ain1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pwma-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "pwma"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "stby-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "stby"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vm-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "vm"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tb6612fng-driver",
+          "boardId": "bb",
+          "pins": {
+            "pwma": "c41",
+            "ain2": "c42",
+            "ain1": "c43",
+            "stby": "c44",
+            "bin1": "c45",
+            "bin2": "c46",
+            "pwmb": "c47",
+            "gnd3": "c48",
+            "vm": "g41",
+            "vcc": "g42",
+            "gnd": "g43",
+            "ao1": "g44",
+            "ao2": "g45",
+            "bo2": "g46",
+            "bo1": "g47",
+            "gnd2": "g48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e17",
+          "to": "i44"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e22",
+          "to": "i45"
+        }
+      ]
+    },
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "kind": "tb6612fng-driver"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "ain1-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "ain1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pwma-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "pwma"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "stby-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "stby"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vm-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "vm"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "n20-encoder-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-ao1",
+            "a": {
+              "part": {
+                "kind": "n20-encoder-motor"
+              },
+              "pin": "m1"
+            },
+            "b": {
+              "part": {
+                "kind": "tb6612fng-driver"
+              },
+              "pin": "ao1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "encoder-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "n20-encoder-motor"
+              },
+              "pin": "c1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "n20-encoder-motor"
+            },
+            "band": {
+              "min": 0.01
+            },
+            "tooLow": "motor-still"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "n20-encoder-motor",
+          "boardId": "bb",
+          "pins": {
+            "m1": "a17",
+            "gnd": "a18",
+            "c1": "a19",
+            "c2": "a20",
+            "vcc": "a21",
+            "m2": "a22"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["standby-pin", "why-an-encoder"]
+}

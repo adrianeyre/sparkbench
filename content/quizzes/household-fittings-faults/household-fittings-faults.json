@@ -1,0 +1,590 @@
+{
+  "id": "household-fittings-faults",
+  "type": "spot-the-fault",
+  "order": 1011,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "rose-lamp-on-neutral",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "rose",
+              "definitionId": "ceiling-rose",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "dimmer",
+              "definitionId": "dimmer",
+              "placement": { "type": "bench", "position": { "x": 21.88, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "level": 100 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": 77.5, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "rose", "pinId": "L1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "rose", "pinId": "N1" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "rose", "pinId": "E1" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "rose", "pinId": "L2" },
+              "to": { "type": "pin", "componentId": "dimmer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "rose", "pinId": "N2" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "rose", "pinId": "SL1" },
+              "to": { "type": "pin", "componentId": "dimmer", "pinId": "Lout" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w7",
+              "from": { "type": "pin", "componentId": "rose", "pinId": "N3" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w7" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "rose", "pinId": "SL2" } }
+    },
+    {
+      "id": "spur-fuse-too-small",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "spur",
+              "definitionId": "fused-spur",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+              "rotation": 0,
+              "settings": { "fuse": 3 }
+            },
+            {
+              "id": "rail",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 2000, "kind": "heater", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "spur", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "spur", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "spur", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "spur", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "rail", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "spur", "pinId": "Nout" },
+              "to": { "type": "pin", "componentId": "rail", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "spur", "pinId": "Eout" },
+              "to": { "type": "pin", "componentId": "rail", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "spur" },
+      "fix": { "type": "setting", "setting": "fuse", "value": 13 }
+    },
+    {
+      "id": "usb-led-on-ground",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "socket",
+              "definitionId": "usb-wall-socket",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": { "type": "hole", "holeId": "e26" },
+                  "2": { "type": "hole", "holeId": "e30" }
+                }
+              },
+              "rotation": 0,
+              "settings": { "resistance": 220 }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": { "type": "hole", "holeId": "b30" },
+                  "cathode": { "type": "hole", "holeId": "b31" }
+                }
+              },
+              "rotation": 0,
+              "settings": { "colour": "green" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "socket", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "socket", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "socket", "pinId": "usbGnd" },
+              "to": { "type": "hole", "boardId": "bb", "holeId": "a26" },
+              "bendPoints": [],
+              "colour": "#665566"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "hole", "boardId": "bb", "holeId": "a31" },
+              "to": { "type": "pin", "componentId": "socket", "pinId": "usbGnd" },
+              "bendPoints": [],
+              "colour": "#f0f0f0"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "socket", "pinId": "usb5v" } }
+    },
+    {
+      "id": "contactor-24v-coil",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "contactor",
+              "definitionId": "contactor",
+              "placement": { "type": "bench", "position": { "x": -36.28, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "coilVoltage": "24" }
+            },
+            {
+              "id": "heater",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 11.72, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 2000, "kind": "heater", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "contactor", "pinId": "A1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "contactor", "pinId": "A1" },
+              "to": { "type": "pin", "componentId": "contactor", "pinId": "l1" },
+              "bendPoints": [],
+              "colour": "#889988"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "contactor", "pinId": "A2" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "contactor", "pinId": "A2" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "contactor", "pinId": "t1" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "contactor" },
+      "fix": { "type": "setting", "setting": "coilVoltage", "value": "230" }
+    },
+    {
+      "id": "shaver-lamp-to-earth",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "shaver",
+              "definitionId": "shaver-socket",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+              "rotation": 0,
+              "settings": { "voltage": "230" }
+            },
+            {
+              "id": "mirror",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "led" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "shaver", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "shaver", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "shaver", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "shaver", "pinId": "S1" },
+              "to": { "type": "pin", "componentId": "mirror", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "shaver", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mirror", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w5" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "shaver", "pinId": "S2" } }
+    },
+    {
+      "id": "smoke-alarm-shorted",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "hall",
+              "definitionId": "smoke-alarm",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "landing",
+              "definitionId": "smoke-alarm",
+              "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "hall", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "hall", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "landing", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "hall", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "hall", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "landing", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "hall", "pinId": "IC" },
+              "to": { "type": "pin", "componentId": "landing", "pinId": "IC" },
+              "bendPoints": [],
+              "colour": "#889988"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "hall", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "hall", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w6" },
+      "fix": { "type": "removeWire" }
+    },
+    {
+      "id": "immersion-set-too-low",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "immersion",
+              "definitionId": "immersion-heater",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 3000, "setTemperature": 10, "warmUpTime": 10 }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "immersion", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "immersion", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "immersion", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "immersion" },
+      "fix": { "type": "setting", "setting": "setTemperature", "value": 60 }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "mosfet-gate-charge",
+  "description": "The IRLZ44N (1.7 nF gate capacitance behind its 1 Ω gate resistance) switching a 12 Ω load from 12 V, its gate driven by a 0–5 V, 10 kHz square wave through 1 kΩ (#271)",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VDD",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 12
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["vdd", "d"],
+        "resistance": 12
+      },
+      {
+        "id": "VG",
+        "kind": "voltageSource",
+        "nodes": ["gin", "0"],
+        "voltage": 5,
+        "waveform": {
+          "shape": "square",
+          "frequency": 10000,
+          "amplitude": 2.5,
+          "offset": 2.5
+        }
+      },
+      {
+        "id": "RG",
+        "kind": "resistor",
+        "nodes": ["gin", "g"],
+        "resistance": 1000
+      },
+      {
+        "id": "Q/m",
+        "component": "Q",
+        "kind": "mosfet",
+        "nodes": ["Q#m.die", "Q#m.gate", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 1.5,
+        "transconductance": 28.6,
+        "channelLengthModulation": 0
+      },
+      {
+        "id": "Q/m#rd",
+        "component": "Q",
+        "kind": "resistor",
+        "nodes": ["d", "Q#m.die"],
+        "resistance": 0.015
+      },
+      {
+        "id": "Q/m#body",
+        "component": "Q",
+        "kind": "diode",
+        "nodes": ["0", "Q#m.die"],
+        "saturationCurrent": 1e-11,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q/m#rg",
+        "component": "Q",
+        "kind": "resistor",
+        "nodes": ["g", "Q#m.gate"],
+        "resistance": 1
+      },
+      {
+        "id": "Q/m#cg",
+        "component": "Q",
+        "kind": "capacitor",
+        "nodes": ["Q#m.gate", "0"],
+        "capacitance": 1.7e-9
+      },
+      {
+        "id": "Q/m#drift",
+        "component": "Q",
+        "kind": "resistor",
+        "nodes": ["Q#m.gate", "d"],
+        "resistance": 1176470588.235294
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.0003,
+    "sampleInterval": 0.000001,
+    "nodes": ["g", "d"]
+  },
+  "voltageFloor": 0.25
+}

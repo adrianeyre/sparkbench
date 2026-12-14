@@ -1,0 +1,52 @@
+{
+  "name": "ladder-network",
+  "description": "12 V into three 1 kΩ series / 2 kΩ shunt ladder sections",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 12
+      },
+      {
+        "id": "Ra",
+        "kind": "resistor",
+        "nodes": ["in", "n1"],
+        "resistance": 1000
+      },
+      {
+        "id": "Rb",
+        "kind": "resistor",
+        "nodes": ["n1", "0"],
+        "resistance": 2000
+      },
+      {
+        "id": "Rc",
+        "kind": "resistor",
+        "nodes": ["n1", "n2"],
+        "resistance": 1000
+      },
+      {
+        "id": "Rd",
+        "kind": "resistor",
+        "nodes": ["n2", "0"],
+        "resistance": 2000
+      },
+      {
+        "id": "Re",
+        "kind": "resistor",
+        "nodes": ["n2", "n3"],
+        "resistance": 1000
+      },
+      {
+        "id": "Rf",
+        "kind": "resistor",
+        "nodes": ["n3", "0"],
+        "resistance": 2000
+      }
+    ]
+  },
+  "op": true
+}

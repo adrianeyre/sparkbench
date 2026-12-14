@@ -1,0 +1,742 @@
+{
+  "id": "tilt-switch-faults",
+  "type": "spot-the-fault",
+  "order": 43,
+  "topic": "switches-and-buttons",
+  "requires": [],
+  "questions": [
+    {
+      "id": "tilt-loose",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "tilt",
+              "definitionId": "tilt-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 680
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "green"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn28"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-j30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-h32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "tilt"
+      },
+      "fix": {
+        "type": "movePins",
+        "pins": {
+          "2": "f32"
+        }
+      }
+    },
+    {
+      "id": "tilt-tiny-resistor",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "tilt",
+              "definitionId": "tilt-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 10
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "green"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn28"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-j30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-h32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "resistor"
+      },
+      "fix": {
+        "type": "setting",
+        "setting": "resistance",
+        "value": 680
+      }
+    },
+    {
+      "id": "tilt-led-unplugged",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "tilt",
+              "definitionId": "tilt-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 680
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "green"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn28"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-j30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-h32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "minus-c31"
+      },
+      "fix": {
+        "type": "moveWire",
+        "from": "c31"
+      }
+    },
+    {
+      "id": "tilt-short",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "tilt",
+              "definitionId": "tilt-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 680
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "green"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn28"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-j30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-h32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "wire-tp24",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp24"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn24"
+              },
+              "bendPoints": [],
+              "colour": "#f0a020"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "wire-tp24"
+      },
+      "fix": {
+        "type": "removeWire"
+      }
+    }
+  ]
+}

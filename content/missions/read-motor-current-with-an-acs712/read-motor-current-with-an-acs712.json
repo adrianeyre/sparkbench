@@ -1,0 +1,508 @@
+{
+  "id": "read-motor-current-with-an-acs712",
+  "order": 235,
+  "topic": "sensors",
+  "requires": ["missions/meter-an-led-with-an-ina219"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The ACS712 on A0 measures the motor's current: 185 mV per amp around half the supply.\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogRead(A0);\n  float out = sum / 20.0 * 5.0 / 1023.0;\n  float milliamps = (out - 2.5) / 0.185 * 1000.0;\n  Serial.print(milliamps, 0);\n  Serial.println(\" mA\");\n  delay(100);\n}\n"
+        },
+        {
+          "id": "current",
+          "definitionId": "acs712-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 113,
+              "y": 0,
+              "z": 13
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "current-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "current-out",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "out"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "current-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "current-ipp",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "ipp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "current-ipm",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "ipm"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d23"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-ipm",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "acs712-module"
+              },
+              "pin": "ipm"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "out-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "acs712-module"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a23",
+            "negative": "a26"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-on-ipm",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "acs712-module"
+              },
+              "pin": "ipm"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "out-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "acs712-module"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-reading",
+            "text": " mA"
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-turns",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "tooLow": "motor-not-fed"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["half-supply"]
+}

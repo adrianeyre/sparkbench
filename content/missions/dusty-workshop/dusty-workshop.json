@@ -1,0 +1,467 @@
+{
+  "id": "dusty-workshop",
+  "order": 190,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "mega-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <PMS.h>\n\n// A workshop dust monitor: a GP2Y1010 (LED on pin 2, Vo on A0), and a\n// PMS5003 on Serial1 (its TX to RX1, pin 19).\nPMS pms(Serial1);\nPMS::DATA data;\nunsigned long lastFlash = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);\n  pinMode(2, OUTPUT);\n  digitalWrite(2, HIGH);\n}\n\nvoid loop() {\n  if (pms.read(data)) {\n    Serial.print(\"PMS5003 PM2.5: \");\n    Serial.print(data.PM_AE_UG_2_5);\n    Serial.println(\" ug/m3\");\n  }\n  if (millis() - lastFlash > 500) {\n    lastFlash = millis();\n    // Flash the GP2Y1010's LED and read Vo 0.28 ms later.\n    digitalWrite(2, LOW);\n    delayMicroseconds(280);\n    int raw = analogRead(A0);\n    delayMicroseconds(40);\n    digitalWrite(2, HIGH);\n    float dust = (raw * 5.0 / 1023 - 0.9) / 5.0;\n    if (dust < 0) {\n      dust = 0;\n    }\n    Serial.print(\"GP2Y1010 Dust: \");\n    Serial.print(dust * 1000, 0);\n    Serial.println(\" ug/m3\");\n  }\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn6"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "board-5V",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "5V"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "board-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "board-VIN",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "board-A0",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "A0"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b37"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "board-D2",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "board-D18",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "board-D19",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-gp2y1010",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-gp2y1010",
+            "part": {
+              "kind": "gp2y1010"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gp2y1010-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y1010"
+              },
+              "pin": "led"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gp2y1010-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y1010"
+              },
+              "pin": "vo"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gp2y1010-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y1010"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-dust",
+            "text": "GP2Y1010 Dust: 3"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "gp2y1010",
+          "boardId": "bb",
+          "pins": {
+            "vled": "d33",
+            "ledgnd": "d34",
+            "led": "d35",
+            "sgnd": "d36",
+            "vo": "d37",
+            "vcc": "d38"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b27",
+          "to": "b33"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c33",
+          "to": "c38"
+        }
+      ]
+    },
+    {
+      "id": "add-pms5003",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-gp2y1010",
+            "part": {
+              "kind": "gp2y1010"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gp2y1010-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y1010"
+              },
+              "pin": "led"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gp2y1010-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y1010"
+              },
+              "pin": "vo"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gp2y1010-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y1010"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-pms5003",
+            "part": {
+              "kind": "pms5003"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pms5003-not-wired",
+            "a": {
+              "part": {
+                "kind": "pms5003"
+              },
+              "pin": "tx"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pms5003-not-wired",
+            "a": {
+              "part": {
+                "kind": "pms5003"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-pms",
+            "text": "PMS5003 PM2.5"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "pms5003",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a27",
+            "gnd": "a28",
+            "set": "a29",
+            "rx": "a30",
+            "tx": "a31",
+            "reset": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["two-sensors", "second-port"]
+}

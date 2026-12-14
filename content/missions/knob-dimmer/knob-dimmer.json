@@ -1,0 +1,418 @@
+{
+  "id": "knob-dimmer",
+  "order": 107,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "node",
+          "definitionId": "nodemcu-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "A0": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "RSV": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "RSV_2": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "SD3": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "SD2": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "SD1": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "CMD": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "SD0": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "CLK": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "EN": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "3V3_2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "RX": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "TX": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "3V3_3": {
+                "type": "hole",
+                "holeId": "h44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(D5, OUTPUT);\n}\n\nvoid loop() {\n  int knob = analogRead(A0);\n  analogWrite(D5, knob / 4);\n  delay(20);\n}\n",
+          "valueChips": [
+            {
+              "id": "divider",
+              "kind": "number",
+              "label": "brightnessDivider",
+              "match": {
+                "before": "knob / "
+              },
+              "min": 4,
+              "max": 32,
+              "componentId": "led"
+            },
+            {
+              "id": "pause",
+              "kind": "number",
+              "label": "pause",
+              "match": {
+                "before": "delay("
+              },
+              "unit": "milliseconds",
+              "min": 5,
+              "max": 500,
+              "step": 5
+            }
+          ]
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "knob-not-wired",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "nodemcu-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "knob-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "nodemcu-board"
+                      },
+                      "pin": "3V3"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "nodemcu-board"
+                      },
+                      "pin": "GND"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "nodemcu-board"
+                      },
+                      "pin": "3V3"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "nodemcu-board"
+                      },
+                      "pin": "GND"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "c10",
+            "2": "c12",
+            "wiper": "c11"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b10",
+          "to": "b39"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b11",
+          "to": "b30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b12",
+          "to": "b40"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "nodemcu-board"
+          },
+          "pin": "D5"
+        },
+        "to": {
+          "part": {
+            "kind": "nodemcu-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f15",
+            "2": "f19"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j19",
+            "cathode": "j20"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j37",
+          "to": "j15"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i20",
+          "to": "j36"
+        }
+      ]
+    },
+    {
+      "id": "turn-up",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "turn-it-up",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "min": 0.002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    },
+    {
+      "id": "turn-down",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "turn-it-down",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "max": 0.0002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["pwm"]
+}

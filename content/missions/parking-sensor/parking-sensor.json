@@ -1,0 +1,338 @@
+{
+  "id": "parking-sensor",
+  "order": 59,
+  "topic": "sensors",
+  "requires": ["missions/bend-detector"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "ir",
+          "definitionId": "ir-obstacle-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "out": {
+                "type": "hole",
+                "holeId": "f30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-e27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp19"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "near-e30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "led-not-to-out",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "ir-obstacle-sensor"
+              },
+              "pin": "out"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-on-when-far",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a33",
+            "cathode": "a32"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d30",
+          "to": "d32"
+        }
+      ]
+    },
+    {
+      "id": "add-buzzer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-buzzer",
+            "part": {
+              "kind": "active-buzzer"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "buzzer-not-to-out",
+            "parts": [
+              {
+                "kind": "active-buzzer"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "ir-obstacle-sensor"
+              },
+              "pin": "out"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "tooLow": "wall-far"
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "buzzer-current",
+            "part": {
+              "kind": "active-buzzer"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "tooLow": "wall-far"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "active-buzzer",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a27",
+            "negative": "a30"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["active-low"]
+}

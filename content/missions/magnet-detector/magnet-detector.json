@@ -1,0 +1,328 @@
+{
+  "id": "magnet-detector",
+  "order": 55,
+  "topic": "sensors",
+  "requires": ["missions/doormat-sensor"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-e30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "field-e32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "hall-sensor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "hall-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "hall-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "out-high",
+            "at": {
+              "part": {
+                "kind": "hall-sensor"
+              },
+              "pin": "out"
+            },
+            "band": {
+              "max": 0.5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "hall-sensor",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a30",
+            "gnd": "a31",
+            "out": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "hall-sensor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "hall-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "hall-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "led-not-on-out",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "hall-sensor"
+              },
+              "pin": "out"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.025
+            },
+            "tooLow": "magnet-far"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "f30",
+            "cathode": "f31"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["hall-effect"]
+}

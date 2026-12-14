@@ -1,0 +1,864 @@
+{
+  "id": "tv-remote-lamp",
+  "order": 94,
+  "topic": "communication-and-wireless",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <IRremote.hpp>\n\n// The IR receiver's OUT is on pin 2; the RGB LED's legs on pins 9, 10 and 11.\n// Keys: 1 red, 2 green, 3 blue, 0 white, power off.\nconst int RED = 9;\nconst int GREEN = 10;\nconst int BLUE = 11;\n\nvoid show(int r, int g, int b) {\n  digitalWrite(RED, r);\n  digitalWrite(GREEN, g);\n  digitalWrite(BLUE, b);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RED, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n  IrReceiver.begin(2, ENABLE_LED_FEEDBACK);\n  Serial.println(\"Ready for the remote\");\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {\n    IrReceiver.printIRResultShort(&Serial);\n    // A held key sends repeat codes: only a new press changes the colour.\n    if (!(IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT)) {\n      int key = IrReceiver.decodedIRData.command;\n      if (key == 0x0C) show(HIGH, LOW, LOW);\n      if (key == 0x18) show(LOW, HIGH, LOW);\n      if (key == 0x5E) show(LOW, LOW, HIGH);\n      if (key == 0x16) show(HIGH, HIGH, HIGH);\n      if (key == 0x45) show(LOW, LOW, LOW);\n    }\n    IrReceiver.resume();\n  }\n}\n"
+        },
+        {
+          "id": "remote",
+          "definitionId": "ir-remote",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 129,
+              "y": 0,
+              "z": 1
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "red-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "green-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f39"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f43"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "blue-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b43"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b39"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "rgb",
+          "definitionId": "rgb-led-cc",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "red": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "common": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "green": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "blue": {
+                "type": "hole",
+                "holeId": "a39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "d11-i22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "d10-h23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h39"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "d9-i24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e40"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "ir-h31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h36"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "green-e38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g43"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-receiver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-receiver",
+            "part": {
+              "kind": "ir-receiver"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-remote",
+            "part": {
+              "kind": "ir-remote"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-out-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-gnd-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-not-red",
+            "at": {
+              "part": {
+                "kind": "rgb-led-cc"
+              },
+              "pin": "red"
+            },
+            "band": {
+              "min": 1.5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ir-receiver",
+          "boardId": "bb",
+          "pins": {
+            "out": "j36",
+            "gnd": "j37",
+            "vcc": "j38"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "pick-blue",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-receiver",
+            "part": {
+              "kind": "ir-receiver"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-remote",
+            "part": {
+              "kind": "ir-remote"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-out-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-gnd-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-not-blue",
+            "at": {
+              "part": {
+                "kind": "rgb-led-cc"
+              },
+              "pin": "blue"
+            },
+            "band": {
+              "min": 1.5
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "still-red",
+            "at": {
+              "part": {
+                "kind": "rgb-led-cc"
+              },
+              "pin": "red"
+            },
+            "band": {
+              "max": 0.5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "see-the-code",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-receiver",
+            "part": {
+              "kind": "ir-receiver"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-remote",
+            "part": {
+              "kind": "ir-remote"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-out-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-gnd-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "decodedByte",
+            "reason": "no-code-seen",
+            "byte": 24,
+            "protocol": "nec"
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "lamp-off",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-receiver",
+            "part": {
+              "kind": "ir-receiver"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-remote",
+            "part": {
+              "kind": "ir-remote"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-out-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-gnd-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "ir-receiver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-still-on",
+            "at": {
+              "part": {
+                "kind": "rgb-led-cc"
+              },
+              "pin": "blue"
+            },
+            "band": {
+              "max": 0.5
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-still-on",
+            "at": {
+              "part": {
+                "kind": "rgb-led-cc"
+              },
+              "pin": "red"
+            },
+            "band": {
+              "max": 0.5
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-still-on",
+            "at": {
+              "part": {
+                "kind": "rgb-led-cc"
+              },
+              "pin": "green"
+            },
+            "band": {
+              "max": 0.5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["a-coded-flash", "repeat-codes", "reading-the-bus"]
+}

@@ -1,0 +1,516 @@
+{
+  "id": "buzz-with-a-ujt",
+  "order": 386,
+  "topic": "thyristors-and-power-switching",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "charge-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 47000
+          }
+        },
+        {
+          "id": "timing-capacitor",
+          "definitionId": "ceramic-capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c25"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 1e-7
+          }
+        },
+        {
+          "id": "b2-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "speaker",
+          "definitionId": "speaker",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a25"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "e-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "e-c28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "b2-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-c35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-ujt",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-ujt",
+            "part": {
+              "kind": "2n2646-ujt"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-capacitor",
+            "a": {
+              "part": {
+                "kind": "2n2646-ujt"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "part": {
+                "kind": "ceramic-capacitor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "b2-not-to-resistor",
+            "a": {
+              "part": {
+                "kind": "2n2646-ujt"
+              },
+              "pin": "b2"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 465.3,
+                    "max": 474.7
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "b1-not-to-speaker",
+            "a": {
+              "part": {
+                "kind": "2n2646-ujt"
+              },
+              "pin": "b1"
+            },
+            "b": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "voltage",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "ceramic-capacitor"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.03
+              },
+              {
+                "type": "not",
+                "reason": "never-fires",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "never-fires",
+                  "part": {
+                    "kind": "ceramic-capacitor"
+                  },
+                  "band": {
+                    "max": 4.5
+                  },
+                  "window": 0.03
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-fires",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "never-fires",
+                  "part": {
+                    "kind": "ceramic-capacitor"
+                  },
+                  "band": {
+                    "min": 3
+                  },
+                  "window": 0.03
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "2n2646-ujt",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "e28",
+            "b1": "e29",
+            "b2": "e30"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "lower-note",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-ujt",
+            "part": {
+              "kind": "2n2646-ujt"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-capacitor",
+            "a": {
+              "part": {
+                "kind": "2n2646-ujt"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "part": {
+                "kind": "ceramic-capacitor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "b2-not-to-resistor",
+            "a": {
+              "part": {
+                "kind": "2n2646-ujt"
+              },
+              "pin": "b2"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 465.3,
+                    "max": 474.7
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "b1-not-to-speaker",
+            "a": {
+              "part": {
+                "kind": "2n2646-ujt"
+              },
+              "pin": "b1"
+            },
+            "b": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "capacitor-not-220n",
+            "part": {
+              "kind": "ceramic-capacitor",
+              "settings": {
+                "capacitance": {
+                  "min": 2.1e-7,
+                  "max": 2.3e-7
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "voltage",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "ceramic-capacitor"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.03
+              },
+              {
+                "type": "not",
+                "reason": "never-fires",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "never-fires",
+                  "part": {
+                    "kind": "ceramic-capacitor"
+                  },
+                  "band": {
+                    "max": 4.5
+                  },
+                  "window": 0.03
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-fires",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "never-fires",
+                  "part": {
+                    "kind": "ceramic-capacitor"
+                  },
+                  "band": {
+                    "min": 3
+                  },
+                  "window": 0.03
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["intrinsic-standoff"]
+}

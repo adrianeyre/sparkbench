@@ -1,0 +1,310 @@
+{
+  "id": "pocket-torch",
+  "order": 16,
+  "topic": "basics",
+  "requires": ["missions/usb-desk-lamp"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "coin-cell",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp24"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-c33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-resistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "resistor-not-to-led",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "resistor-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "resistor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "led"
+                  },
+                  "pin": "anode"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "resistor-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "resistor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "led"
+                  },
+                  "pin": "anode"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d36",
+            "2": "d32"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c31",
+          "to": "c36"
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "resistor-not-to-led",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "resistor-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "resistor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "led"
+                  },
+                  "pin": "anode"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "resistor-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "resistor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "led"
+                  },
+                  "pin": "anode"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "torch-loop",
+            "parts": [
+              {
+                "kind": "push-button"
+              },
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "torch-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.004,
+              "max": 0.03
+            },
+            "tooLow": "torch-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e29",
+            "2": "e31",
+            "1b": "f29",
+            "2b": "f31"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["internal-resistance"]
+}

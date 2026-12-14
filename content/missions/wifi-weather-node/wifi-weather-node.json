@@ -1,0 +1,270 @@
+{
+  "id": "wifi-weather-node",
+  "order": 114,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "node",
+          "definitionId": "nodemcu-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "A0": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "RSV": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "RSV_2": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "SD3": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "SD2": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "SD1": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "CMD": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "SD0": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "CLK": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "EN": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "3V3_2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "RX": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "TX": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "3V3_3": {
+                "type": "hole",
+                "holeId": "h44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <ESP8266WiFi.h>\n#include <ESP8266HTTPClient.h>\n#include <DHT.h>\n\n// Joins the pretend network, then sends the temperature every two seconds.\nDHT dht(D2, DHT22);\nHTTPClient http;\n\nvoid setup() {\n  Serial.begin(115200);\n  dht.begin();\n  WiFi.begin(\"Sparkbench\", \"password\");\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(250);\n  }\n  Serial.println(\"On the network\");\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  if (isnan(t)) {\n    Serial.println(\"No reading: check the DATA wire.\");\n  } else {\n    String body = \"t=\" + String(t, 1);\n    http.begin(\"http://sparkbench.local/weather\");\n    int code = http.POST(body);\n    http.end();\n    Serial.print(\"Sent \");\n    Serial.print(body);\n    Serial.print(\", answer \");\n    Serial.println(code);\n  }\n  delay(2000);\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "nodemcu-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "nodemcu-board"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "nodemcu-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dht22",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a10",
+            "data": "a11",
+            "nc": "a12",
+            "gnd": "a13"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b10",
+          "to": "b40"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b11",
+          "to": "j32"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b13",
+          "to": "b39"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "networkPosted",
+        "reason": "nothing-sent",
+        "path": "/weather"
+      },
+      "ghost": []
+    },
+    {
+      "id": "warm-it",
+      "check": {
+        "type": "networkPosted",
+        "reason": "not-warmer",
+        "path": "/weather",
+        "body": "t=30.0"
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["post"]
+}

@@ -1,0 +1,339 @@
+{
+  "id": "solar-and-backup-faults",
+  "type": "spot-the-fault",
+  "order": 1010,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "solar-lamp-unplugged",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "panel",
+              "definitionId": "solar-panel",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 100 }
+            },
+            {
+              "id": "inverter",
+              "definitionId": "inverter",
+              "placement": { "type": "bench", "position": { "x": -74.38, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "voltage": "24", "supply": "230V50Hz" }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 25, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "panel", "pinId": "positive" },
+              "to": { "type": "pin", "componentId": "inverter", "pinId": "dcPositive" },
+              "bendPoints": [],
+              "colour": "#f0f0f0"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "panel", "pinId": "negative" },
+              "to": { "type": "pin", "componentId": "inverter", "pinId": "dcNegative" },
+              "bendPoints": [],
+              "colour": "#889988"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "inverter", "pinId": "live" },
+              "to": { "type": "hole", "boardId": "bb", "holeId": "j60" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "inverter", "pinId": "neutral" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "toPin": { "componentId": "lamp", "pinId": "L" } }
+    },
+    {
+      "id": "roof-inverter-48",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "panel",
+              "definitionId": "solar-panel",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 300 }
+            },
+            {
+              "id": "inverter",
+              "definitionId": "inverter",
+              "placement": { "type": "bench", "position": { "x": -74.38, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "voltage": "48", "supply": "230V50Hz" }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 100, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "panel", "pinId": "positive" },
+              "to": { "type": "pin", "componentId": "inverter", "pinId": "dcPositive" },
+              "bendPoints": [],
+              "colour": "#f0f0f0"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "panel", "pinId": "negative" },
+              "to": { "type": "pin", "componentId": "inverter", "pinId": "dcNegative" },
+              "bendPoints": [],
+              "colour": "#889988"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "inverter", "pinId": "live" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "inverter", "pinId": "neutral" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "inverter" },
+      "fix": { "type": "setting", "setting": "voltage", "value": "24" }
+    },
+    {
+      "id": "backup-inverter-unplugged",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "backup",
+              "definitionId": "battery-backup",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "voltage": "24" }
+            },
+            {
+              "id": "inverter",
+              "definitionId": "inverter",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "voltage": "24", "supply": "230V50Hz" }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": 74.96, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "backup", "pinId": "live" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "backup", "pinId": "neutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "backup", "pinId": "positive" },
+              "to": { "type": "hole", "boardId": "bb", "holeId": "j60" },
+              "bendPoints": [],
+              "colour": "#665566"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "backup", "pinId": "negative" },
+              "to": { "type": "pin", "componentId": "inverter", "pinId": "dcNegative" },
+              "bendPoints": [],
+              "colour": "#f0f0f0"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "inverter", "pinId": "live" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "inverter", "pinId": "neutral" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "toPin": { "componentId": "inverter", "pinId": "dcPositive" } }
+    },
+    {
+      "id": "changeover-off",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": false }
+            },
+            {
+              "id": "generator",
+              "definitionId": "generator",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "running": true }
+            },
+            {
+              "id": "changeover",
+              "definitionId": "changeover-switch",
+              "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "position": "off" }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": 82.58, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "changeover", "pinId": "mainsLive" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "changeover", "pinId": "mainsNeutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "generator", "pinId": "live" },
+              "to": { "type": "pin", "componentId": "changeover", "pinId": "generatorLive" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "generator", "pinId": "neutral" },
+              "to": { "type": "pin", "componentId": "changeover", "pinId": "generatorNeutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "changeover", "pinId": "loadLive" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "changeover", "pinId": "loadNeutral" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "changeover" },
+      "fix": { "type": "setting", "setting": "position", "value": "generator" }
+    }
+  ]
+}

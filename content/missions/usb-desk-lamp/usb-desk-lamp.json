@@ -1,0 +1,275 @@
+{
+  "id": "usb-desk-lamp",
+  "order": 15,
+  "topic": "basics",
+  "requires": ["missions/side-by-side-leds"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "usb-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-e32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-white-led",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["white"]
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "series",
+            "reason": "led-not-after-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "led",
+                "settings": {
+                  "colour": {
+                    "oneOf": ["white"]
+                  }
+                }
+              },
+              "pin": "anode"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "f31",
+            "cathode": "f30"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e30",
+          "to": "h30"
+        }
+      ]
+    },
+    {
+      "id": "add-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-white-led",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["white"]
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "series",
+            "reason": "led-not-after-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "led",
+                "settings": {
+                  "colour": {
+                    "oneOf": ["white"]
+                  }
+                }
+              },
+              "pin": "anode"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-switch",
+            "part": {
+              "kind": "toggle-switch"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "lamp-loop",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              },
+              {
+                "kind": "toggle-switch"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.004,
+              "max": 0.02
+            },
+            "tooLow": "lamp-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "toggle-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "a30",
+            "2": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["usb-volts"]
+}

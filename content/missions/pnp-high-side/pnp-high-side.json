@@ -1,0 +1,474 @@
+{
+  "id": "pnp-high-side",
+  "order": 49,
+  "topic": "transistors",
+  "requires": ["missions/small-current-big-current"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "press-d27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-a-d28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-c30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "base-e31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "out-e32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e33"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-pnp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pnp",
+            "part": {
+              "kind": "pnp-transistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "pnp-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-to-divider",
+            "a": {
+              "part": {
+                "kind": "pnp-transistor"
+              },
+              "pin": "base"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "collector-not-to-led",
+            "a": {
+              "part": {
+                "kind": "pnp-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 400,
+                    "max": 500
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-on-too-soon",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "pnp-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "a30",
+            "base": "a31",
+            "collector": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pnp",
+            "part": {
+              "kind": "pnp-transistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "pnp-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-to-divider",
+            "a": {
+              "part": {
+                "kind": "pnp-transistor"
+              },
+              "pin": "base"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "collector-not-to-led",
+            "a": {
+              "part": {
+                "kind": "pnp-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 400,
+                    "max": 500
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.025
+            },
+            "tooLow": "led-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e27",
+            "2": "e29",
+            "1b": "f27",
+            "2b": "f29"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["high-side"]
+}

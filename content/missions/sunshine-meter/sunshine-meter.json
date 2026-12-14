@@ -1,0 +1,960 @@
+{
+  "id": "sunshine-meter",
+  "order": 180,
+  "topic": "sensors",
+  "requires": ["missions/lidar-parking-sensor"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g17"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_TSL2561_U.h>\n#include <Adafruit_VEML7700.h>\n\n// Two light sensors and a UV sensor: how bright is it, and do we need sun cream?\nAdafruit_TSL2561_Unified tsl = Adafruit_TSL2561_Unified(TSL2561_ADDR_FLOAT, 1);\nAdafruit_VEML7700 veml = Adafruit_VEML7700();\nbool haveTsl = false;\nbool haveVeml = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (!haveTsl) {\n    haveTsl = tsl.begin();\n    if (haveTsl) tsl.enableAutoRange(true);\n  }\n  if (!haveVeml) haveVeml = veml.begin();\n  if (haveTsl) {\n    sensors_event_t event;\n    tsl.getEvent(&event);\n    Serial.print(\"TSL2561: \");\n    Serial.print(event.light, 0);\n    Serial.println(\" lux\");\n  }\n  if (haveVeml) {\n    Serial.print(\"VEML7700: \");\n    Serial.print(veml.readLux(VEML_LUX_AUTO), 0);\n    Serial.println(\" lux\");\n  }\n  // The GUVA-S12SD gives 0.1 V for each step of the UV index.\n  float uv = analogRead(A0) * 5.0 / 1023.0 / 0.1;\n  Serial.print(\"UV index: \");\n  Serial.println(uv, 0);\n  digitalWrite(13, uv >= 6);\n  delay(500);\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f47"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f43"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j43"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "suncream-b17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h47"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v3-a18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "uv-b20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sda-b24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "scl-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "v5-b28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h33"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "minus-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-tsl2561",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tsl2561",
+            "part": {
+              "kind": "tsl2561"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-tsl2561",
+            "text": "TSL2561:"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tsl2561",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a43",
+            "gnd": "a44",
+            "scl": "a45",
+            "sda": "a46",
+            "addr": "a47",
+            "int": "a48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b35",
+          "to": "b46"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b36",
+          "to": "b45"
+        }
+      ]
+    },
+    {
+      "id": "add-veml7700",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tsl2561",
+            "part": {
+              "kind": "tsl2561"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-veml7700",
+            "part": {
+              "kind": "veml7700"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-veml7700",
+            "text": "VEML7700:"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "veml7700",
+          "boardId": "bb",
+          "pins": {
+            "vin": "c39",
+            "v3": "c38",
+            "gnd": "c37",
+            "scl": "c36",
+            "sda": "c35"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i33",
+          "to": "a39"
+        }
+      ]
+    },
+    {
+      "id": "add-uv",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tsl2561",
+            "part": {
+              "kind": "tsl2561"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tsl2561-not-wired",
+            "a": {
+              "part": {
+                "kind": "tsl2561"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-veml7700",
+            "part": {
+              "kind": "veml7700"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "veml7700-not-wired",
+            "a": {
+              "part": {
+                "kind": "veml7700"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-uv",
+            "part": {
+              "kind": "guva-s12sd"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "uv-not-wired",
+            "a": {
+              "part": {
+                "kind": "guva-s12sd"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "uv-not-wired",
+            "a": {
+              "part": {
+                "kind": "guva-s12sd"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "uv-not-wired",
+            "a": {
+              "part": {
+                "kind": "guva-s12sd"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "no-suncream",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "min": 1.5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "guva-s12sd",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "j34",
+            "vcc": "j33",
+            "out": "j32"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["addresses", "uv-index"]
+}

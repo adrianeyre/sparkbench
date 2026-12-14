@@ -1,0 +1,483 @@
+{
+  "id": "five-volts-meets-three",
+  "order": 112,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.write('1');\n  delay(500);\n  Serial.write('0');\n  delay(500);\n}\n"
+        },
+        {
+          "id": "esp",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i41"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i43"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  Serial.begin(9600);\n  pinMode(4, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int c = Serial.read();\n    if (c == '1') {\n      digitalWrite(4, HIGH);\n    }\n    if (c == '0') {\n      digitalWrite(4, LOW);\n    }\n  }\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-shifter",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "high-side",
+            "a": {
+              "part": {
+                "kind": "level-shifter"
+              },
+              "pin": "hv"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "high-side",
+            "a": {
+              "part": {
+                "kind": "level-shifter"
+              },
+              "pin": "gnd2"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "high-side",
+            "a": {
+              "part": {
+                "kind": "level-shifter"
+              },
+              "pin": "hv1"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D1"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "level-shifter",
+          "boardId": "bb",
+          "pins": {
+            "hv1": "e10",
+            "hv2": "e11",
+            "hv": "e12",
+            "gnd2": "e13",
+            "hv3": "e14",
+            "hv4": "e15",
+            "lv1": "f10",
+            "lv2": "f11",
+            "lv": "f12",
+            "gnd": "f13",
+            "lv3": "f14",
+            "lv4": "f15"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a12",
+          "definitionId": "uno-board",
+          "pin": "5V"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a13",
+          "definitionId": "uno-board",
+          "pin": "GND"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a10",
+          "definitionId": "uno-board",
+          "pin": "D1"
+        }
+      ]
+    },
+    {
+      "id": "low-side",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "low-side",
+            "a": {
+              "part": {
+                "kind": "level-shifter"
+              },
+              "pin": "lv"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "low-side",
+            "a": {
+              "part": {
+                "kind": "level-shifter"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "low-side",
+            "a": {
+              "part": {
+                "kind": "level-shifter"
+              },
+              "pin": "lv1"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "RX0"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j12",
+          "to": "j44"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j13",
+          "to": "j43"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j10",
+          "to": "j33"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "esp32-board"
+          },
+          "pin": "D4"
+        },
+        "to": {
+          "part": {
+            "kind": "esp32-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f50",
+            "2": "f54"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j54",
+            "cathode": "j55"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j40",
+          "to": "j50"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i55",
+          "to": "b42"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "led"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 1.3
+              },
+              {
+                "type": "not",
+                "reason": "led-never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "led-never-on",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "max": 0.002
+                  },
+                  "window": 1.3
+                }
+              },
+              {
+                "type": "not",
+                "reason": "led-never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "led-never-off",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "min": 0.0002
+                  },
+                  "window": 1.3
+                }
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "reason": "board-damaged",
+            "check": {
+              "type": "damaged",
+              "reason": "board-damaged",
+              "part": {
+                "kind": "esp32-board"
+              }
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["one-transistor"]
+}

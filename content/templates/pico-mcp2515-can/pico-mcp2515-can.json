@@ -1,0 +1,812 @@
+{
+  "id": "pico-mcp2515-can",
+  "order": 380,
+  "topic": "logic-and-digital",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "sender",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c11"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c12"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c13"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c14"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c15"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c16"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h11"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h12"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h13"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h14"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h15"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h16"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h17"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h18"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import SPI, Pin, ADC\nfrom mcp2515 import CAN, CAN_SPEED, CAN_CLOCK, ERROR, CANFrame\nimport time\n\n# An MCP2515 on SPI0 (SCK GP18, MOSI GP19, MISO GP16) with CS on GP17.\ncan = CAN(SPI(0), Pin(17, Pin.OUT))\ncan.reset()\ncan.setBitrate(CAN_SPEED.CAN_500KBPS, CAN_CLOCK.MCP_8MHZ)\ncan.setNormalMode()\ndial = ADC(26)\n\nwhile True:\n    level = dial.read_u16() >> 6\n    frame = CANFrame(can_id=0x100, data=bytes([level >> 8, level & 0xFF]))\n    if can.sendMessage(frame) == ERROR.ERROR_OK:\n        print('Sent', level)\n    else:\n        print('Not acknowledged')\n    time.sleep(0.2)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "cana",
+          "definitionId": "mcp2515-can",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 110,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pot",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "h48"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "receiver",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "f46"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "f45"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "f44"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "f43"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "f41"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "f39"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "f38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "f37"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "f35"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "f32"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "b46"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "b45"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "b44"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "b43"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "b42"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "b41"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "b40"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "b39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "b38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "b37"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "b36"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "b33"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "b32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <mcp_can.h>\n#include <SPI.h>\n\n// The other CAN node: its MCP2515's INT pulls D2 LOW when a frame is in.\nMCP_CAN CAN0(10);\nlong unsigned int rxId;\nunsigned char len = 0;\nunsigned char rxBuf[8];\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT);\n  pinMode(5, OUTPUT);\n  CAN0.begin(MCP_ANY, CAN_500KBPS, MCP_8MHZ);\n  CAN0.setMode(MCP_NORMAL);\n}\n\nvoid loop() {\n  if (!digitalRead(2)) {\n    CAN0.readMsgBuf(&rxId, &len, rxBuf);\n    if (rxId == 0x100 && len == 2) {\n      int level = (rxBuf[0] << 8) | rxBuf[1];\n      Serial.print(\"Dial: \");\n      Serial.println(level);\n      analogWrite(5, level / 4);\n    }\n  }\n}\n"
+        },
+        {
+          "id": "canb",
+          "definitionId": "mcp2515-can",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 184,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d54"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d50"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a50"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a51"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn10"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c51",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c51"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn45"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v33-j15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g47"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "dial-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g48"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "led-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a54"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "cana-sck",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "sck"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "cana-si",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "si"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "cana-so",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "so"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "cana-cs",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "cs"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "cana-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "cana-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j11"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "canb-int",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "int"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "canb-sck",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "sck"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g46"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "canb-si",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "si"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "canb-so",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "so"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "canb-cs",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "cs"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "canb-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "canb-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "cana-canh-canb",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "canh"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "canh"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "cana-canl-canb",
+          "from": {
+            "type": "pin",
+            "componentId": "cana",
+            "pinId": "canl"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "canb",
+            "pinId": "canl"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

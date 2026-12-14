@@ -1,0 +1,335 @@
+{
+  "id": "a-tired-coin-cell",
+  "order": 91,
+  "topic": "circuit-laws",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "coin-cell",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "first-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 68
+          }
+        },
+        {
+          "id": "second-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 68
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-first-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "led-not-in-chain",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 61.2,
+                    "max": 74.80000000000001
+                  }
+                }
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "one-led-volts",
+            "at": {
+              "supply": "+"
+            },
+            "band": {
+              "min": 2.75
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a30",
+            "cathode": "a31"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-second-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "led-not-in-chain",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 61.2,
+                    "max": 74.80000000000001
+                  }
+                }
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-second-led",
+            "part": {
+              "kind": "led"
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "second-not-in-chain",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 61.2,
+                    "max": 74.80000000000001
+                  }
+                }
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "two-leds-volts",
+            "at": {
+              "supply": "+"
+            },
+            "band": {
+              "max": 2.75
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "f30",
+            "cathode": "f31"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["inside-the-cell"]
+}

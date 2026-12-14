@@ -1,0 +1,217 @@
+{
+  "id": "spin-a-motor",
+  "order": 93,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a31",
+            "negative": "a34"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e31",
+          "to": "i31"
+        }
+      ]
+    },
+    {
+      "id": "add-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-switch",
+            "part": {
+              "kind": "toggle-switch"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "switch-not-in-series",
+            "parts": [
+              {
+                "kind": "toggle-switch"
+              },
+              {
+                "kind": "dc-motor"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.01
+            },
+            "tooLow": "motor-still"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "toggle-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "f33",
+            "2": "f31"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["swap-the-legs"]
+}

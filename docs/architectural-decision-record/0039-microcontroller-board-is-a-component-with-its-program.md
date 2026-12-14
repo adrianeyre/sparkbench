@@ -1,0 +1,18 @@
+# The microcontroller board is a Component that carries its program
+
+The microcontroller board (#99) is a generic, unbranded Nano-style board that plugs into a breadboard across the centre gap, as real small boards do: its near header goes in row d and its far header six Holes away in row h, D13 at one end. So it is modelled as a Component definition (`microcontroller`), not as a new kind of Board. Placing, moving, rotating, deleting, lights, ratings, Faults, the drawer and the Library all work as for any other Component, and the GLOSSARY's "microcontroller board" is still a Board in the everyday sense: something other parts connect to.
+
+Its electrical model is built from the closed primitive set (ADR-0005) and the event-driven digital block (ADR-0014). The 5V and 3V3 Pins are low-resistance voltage sources between them and GND. One digital block with `logic: 'microcontroller'` has every I/O Pin as an input and a Norton output per Pin. Each output goes through its own 24 Ω Pin resistor, so the current through that resistor is the Pin's current, and an over-current Fault (rating 40 mA) can name the Pin. The on-board LED "L" on D13 and the power LED are diodes with lights, like any LED. `INPUT_PULLUP` is an output level that drives the supply through a 35 kΩ resistance. `analogWrite` on a PWM Pin (3, 5, 6, 9, 10, 11) is a real square wave at 490 Hz (976 Hz on 5 and 6), timed from the moment the board powers up. When a program uses `analogWrite`, the solver samples more often, so the waveform isn't lost between samples.
+
+The program is text stored on the Component (`Component.program`). It is part of the Circuit, so it is saved, exported, shared and undone with the Circuit. Changing it is a `setProgram` command: a structural change that ends the Run, with a burst of typing merged into one undo step by interaction id (ADR-0007). A Component without a program runs its definition's default (Blink). This needed save format version 4: a component may have `program`, a definition must declare `program` for one to be allowed, it is capped at 20 000 characters, and the share-link pack adds it as the last column of a component row. Version 3 files open unchanged.
+
+The C-subset interpreter (#98, ADR-0008) runs inside the digital block in the solver worker. It compiles once at power-up and then runs on simulated time: `delay` schedules a wake on the event queue and an instruction budget per slice keeps a `loop()` with no `delay` from blocking the worker. Serial output and runtime errors leave the worker as messages on the Run's snapshots, capped at 16 KB per flush (the oldest text is dropped), and the UI keeps at most 500 lines.
+
+The editor (#100) is CodeMirror 6 in its own lazy chunk, loaded only when a microcontroller board is selected. CodeMirror keeps no history of its own: Undo and Redo are the app's, so the keys and the Undo button always agree. Before a Run, a check compiles each board's program and stops the Run at the first compile error, selecting that board.
+
+## Consequences
+
+- A microcontroller board can't host other Components. Nothing needs it to, and a Shield-style board would be a separate decision.
+- The interpreter's timing is approximate: each statement costs a fixed simulated time, not real AVR cycles. Programs that depend on exact cycle counts behave differently from hardware.
+- Older versions of Sparkbench can't open a version 4 file that has a program in it.
+- A `measure` check with a `window` (ADR-0017) now passes only once the Run has covered the whole window after `settle`. Before, a window could shrink to the few samples so far, so a blinking LED passed Mission 10's "hold the button" Step in its first lit second.

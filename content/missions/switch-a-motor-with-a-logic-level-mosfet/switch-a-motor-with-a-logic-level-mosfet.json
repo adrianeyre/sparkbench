@@ -1,0 +1,893 @@
+{
+  "id": "switch-a-motor-with-a-logic-level-mosfet",
+  "order": 379,
+  "topic": "transistors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "on": false
+          }
+        },
+        {
+          "id": "pull-down",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 100000
+          }
+        },
+        {
+          "id": "motor",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor-diode",
+          "definitionId": "diode-1n4004",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "c28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-d28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp18"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "motor-low-b31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "motor-low-e32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "in-i30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h33"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-g35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-mosfet",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mosfet",
+            "part": {
+              "family": "n-channel-mosfets"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "mosfet-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n7000-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n7000-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n7000-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "bs170-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "bs170-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "bs170-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irlz44n-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irlz44n-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irlz44n-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irf540n-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irf540n-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irf540n-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "ao3400-breakout"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "ao3400-breakout"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "ao3400-breakout"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "irlz44n-mosfet",
+          "boardId": "bb",
+          "pins": {
+            "gate": "j33",
+            "drain": "j34",
+            "source": "j35"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "switch-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mosfet",
+            "part": {
+              "family": "n-channel-mosfets"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "mosfet-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n7000-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n7000-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n7000-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "bs170-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "bs170-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "bs170-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irlz44n-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irlz44n-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irlz44n-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irf540n-mosfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irf540n-mosfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "irf540n-mosfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "ao3400-breakout"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "ao3400-breakout"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "dc-motor"
+                      },
+                      "pin": "negative"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "mosfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "ao3400-breakout"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 99000,
+                            "max": 101000
+                          }
+                        }
+                      },
+                      "pin": "1"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.02
+            },
+            "tooLow": "motor-still"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["logic-level", "pull-down"]
+}

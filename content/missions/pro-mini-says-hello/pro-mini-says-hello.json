@@ -1,0 +1,195 @@
+{
+  "id": "pro-mini-says-hello",
+  "order": 121,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "mini",
+          "definitionId": "pro-mini-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -33.02,
+              "y": 0,
+              "z": -86.36
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The Pro Mini-style board has no USB: Serial goes out on its TXO pin.\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(\"Hello from the Pro Mini\");\n  delay(1000);\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-adapter",
+      "check": {
+        "type": "exists",
+        "reason": "needs-adapter",
+        "part": {
+          "kind": "usb-serial-adapter"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "usb-serial-adapter",
+          "boardId": "bb",
+          "pins": {
+            "dtr": "e10",
+            "rxd": "e11",
+            "txd": "e12",
+            "vcc": "e13",
+            "cts": "e14",
+            "gnd": "e15"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "adapter-no-power",
+            "a": {
+              "part": {
+                "kind": "usb-serial-adapter"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pro-mini-board"
+              },
+              "pin": "VCC"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adapter-no-power",
+            "a": {
+              "part": {
+                "kind": "usb-serial-adapter"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pro-mini-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a13",
+          "definitionId": "pro-mini-board",
+          "pin": "VCC"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a15",
+          "definitionId": "pro-mini-board",
+          "pin": "GND"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "not-crossed",
+            "a": {
+              "part": {
+                "kind": "usb-serial-adapter"
+              },
+              "pin": "txd"
+            },
+            "b": {
+              "part": {
+                "kind": "pro-mini-board"
+              },
+              "pin": "RXI"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-crossed",
+            "a": {
+              "part": {
+                "kind": "usb-serial-adapter"
+              },
+              "pin": "rxd"
+            },
+            "b": {
+              "part": {
+                "kind": "pro-mini-board"
+              },
+              "pin": "TXO"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a12",
+          "definitionId": "pro-mini-board",
+          "pin": "RXI"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a11",
+          "definitionId": "pro-mini-board",
+          "pin": "TXO"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "check": {
+        "type": "serialContains",
+        "reason": "no-hello",
+        "text": "Hello from the Pro Mini",
+        "part": {
+          "kind": "usb-serial-adapter"
+        }
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-no-usb"]
+}

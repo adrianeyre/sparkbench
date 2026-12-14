@@ -1,0 +1,216 @@
+{
+  "id": "wire-a-plug",
+  "order": 1003,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "socket",
+          "definitionId": "socket",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "plug",
+          "definitionId": "plug",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": { "fuse": 13 }
+        },
+        {
+          "id": "kettle",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 2000, "kind": "kettle", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "live-and-neutral",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "neutral-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "N" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "earth",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "neutral-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "N" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "earth-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "E" },
+            "b": { "part": { "kind": "appliance" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "plug-it-in",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "neutral-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "N" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "earth-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "E" },
+            "b": { "part": { "kind": "appliance" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-live",
+            "a": { "part": { "kind": "plug" }, "pin": "pinL" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-neutral",
+            "a": { "part": { "kind": "plug" }, "pin": "pinN" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-earth",
+            "a": { "part": { "kind": "plug" }, "pin": "pinE" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "boil",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "neutral-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "N" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "earth-to-kettle",
+            "a": { "part": { "kind": "plug" }, "pin": "E" },
+            "b": { "part": { "kind": "appliance" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-live",
+            "a": { "part": { "kind": "plug" }, "pin": "pinL" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-neutral",
+            "a": { "part": { "kind": "plug" }, "pin": "pinN" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-earth",
+            "a": { "part": { "kind": "plug" }, "pin": "pinE" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "kettle-off",
+            "part": { "kind": "appliance" },
+            "band": { "min": 8, "max": 9.5 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["cord-grip"],
+  "requires": ["missions/stairs-switching"]
+}

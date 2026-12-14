@@ -1,0 +1,435 @@
+{
+  "id": "blue-pill-night-light",
+  "order": 110,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pill",
+          "definitionId": "blue-pill-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "PB12": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "PB13": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "PB14": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "PB15": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "PA8": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "PA9": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "PA10": {
+                "type": "hole",
+                "holeId": "e36"
+              },
+              "PA11": {
+                "type": "hole",
+                "holeId": "e37"
+              },
+              "PA12": {
+                "type": "hole",
+                "holeId": "e38"
+              },
+              "PA15": {
+                "type": "hole",
+                "holeId": "e39"
+              },
+              "PB3": {
+                "type": "hole",
+                "holeId": "e40"
+              },
+              "PB4": {
+                "type": "hole",
+                "holeId": "e41"
+              },
+              "PB5": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "PB6": {
+                "type": "hole",
+                "holeId": "e43"
+              },
+              "PB7": {
+                "type": "hole",
+                "holeId": "e44"
+              },
+              "PB8": {
+                "type": "hole",
+                "holeId": "e45"
+              },
+              "PB9": {
+                "type": "hole",
+                "holeId": "e46"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "e47"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "e48"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "e49"
+              },
+              "VB": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "PC13": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "PC14": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "PC15": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "PA0": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "PA1": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "PA2": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "PA3": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "PA4": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "PA5": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "PA6": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "PA7": {
+                "type": "hole",
+                "holeId": "i41"
+              },
+              "PB0": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "PB1": {
+                "type": "hole",
+                "holeId": "i43"
+              },
+              "PB10": {
+                "type": "hole",
+                "holeId": "i44"
+              },
+              "PB11": {
+                "type": "hole",
+                "holeId": "i45"
+              },
+              "R": {
+                "type": "hole",
+                "holeId": "i46"
+              },
+              "3V3_2": {
+                "type": "hole",
+                "holeId": "i47"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i48"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "i49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(PB0, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(PA0);\n  if (light < 1500) {\n    digitalWrite(PB0, HIGH);\n  } else {\n    digitalWrite(PB0, LOW);\n  }\n  delay(50);\n}\n",
+          "valueChips": [
+            {
+              "id": "threshold",
+              "kind": "number",
+              "label": "lightThreshold",
+              "match": {
+                "before": "light < "
+              },
+              "min": 100,
+              "max": 4000,
+              "step": 50,
+              "componentId": "ldr"
+            }
+          ]
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ldr"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "blue-pill-board"
+              },
+              "pin": "PA0"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "sensor-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "sensor-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "ldr"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "blue-pill-board"
+                  },
+                  "pin": "3V3"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "sensor-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "ldr"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "blue-pill-board"
+                  },
+                  "pin": "3V3_2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "blue-pill-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ldr",
+          "boardId": "bb",
+          "pins": {
+            "1": "e10",
+            "2": "e12"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a12",
+            "2": "a16"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b10",
+          "to": "f47"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b12",
+          "to": "f34"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b16",
+          "to": "f48"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor",
+            "settings": {
+              "resistance": {
+                "max": 1000
+              }
+            }
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "blue-pill-board"
+          },
+          "pin": "PB0"
+        },
+        "to": {
+          "part": {
+            "kind": "blue-pill-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f20",
+            "2": "f24"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j24",
+            "cathode": "j25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j20",
+          "to": "j42"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i25",
+          "to": "a48"
+        }
+      ]
+    },
+    {
+      "id": "make-it-dark",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "make-it-dark",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "min": 0.002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    },
+    {
+      "id": "make-it-bright",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "make-it-bright",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "max": 0.0002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["divider"]
+}

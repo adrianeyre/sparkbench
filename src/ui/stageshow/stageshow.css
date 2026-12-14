@@ -1,0 +1,202 @@
+/*
+ * Stageshow kit for Sparkbench: the stage, the cursor, placeholder ink and the
+ * rolling digits. A Svelte port of part of Benji Taylor's Stageshow kit (MIT;
+ * see ./LICENSE.md), with its tokens mapped onto Sparkbench's theme tokens
+ * (tokens.css), so an illustration follows Workshop bench, Dark lab and
+ * Blueprint like the rest of the app. No colour literals here: tokens only.
+ *
+ * The class names are Stageshow's own (.ss-fit, .ss-stage, .ss-cursor, .ss-bar,
+ * .ss-roll), so the skill's film and rehearsal tools can measure these stages.
+ */
+
+.ss-fit {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.ss-stage {
+  --ss-surface: var(--color-surface);
+  --ss-canvas: var(--color-surface-2);
+  --ss-ink-1: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --ss-ink-2: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --ss-ink-3: color-mix(in srgb, var(--color-text) 9%, transparent);
+  --ss-ink-4: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --ss-ink-5: color-mix(in srgb, var(--color-text) 17%, transparent);
+  --ss-line: var(--color-border);
+  --ss-text: var(--color-text-muted);
+  --ss-text-strong: var(--color-text);
+  --ss-accent: var(--color-accent);
+  --ss-accent-soft: var(--color-accent-soft);
+  --ss-success: var(--color-success);
+  /* The one shadow for a page's hero window, a tighter one for a satellite on it. */
+  --ss-shadow-hero:
+    0 0 0 1px var(--color-border), 0 30px 60px -12px var(--color-shadow),
+    0 18px 36px -18px var(--color-shadow);
+  --ss-shadow-satellite:
+    0 0 0 1px var(--color-border), 0 10px 24px -6px var(--color-shadow),
+    0 4px 8px -4px var(--color-shadow);
+  --ss-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The tile behind a framed shot: a soft field of the accent over the page. */
+  --ss-well: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  border-radius: var(--radius-xl);
+  background: var(--ss-well);
+  color: var(--ss-text-strong);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.35;
+  user-select: none;
+  /* Host page styles stay out: the stage sets its own type. */
+  text-align: start;
+}
+
+.ss-stage *,
+.ss-stage *::before,
+.ss-stage *::after {
+  box-sizing: border-box;
+}
+
+/* A reset nothing on screen explains: transitions off for one frame. A still stage
+   (reduced motion) shows its poster at once, with no fades or delays. */
+.ss-stage[data-snap] *,
+.ss-stage[data-snap] *::before,
+.ss-stage[data-snap] *::after,
+.ss-stage[data-still] *,
+.ss-stage[data-still] *::before,
+.ss-stage[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.ss-bar {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* ---------- Cursor ---------- */
+
+.ss-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  will-change: transform;
+  /* The arrow's tip sits on the hotspot. */
+  margin: -3px 0 0 -4px;
+}
+
+.ss-cursor__press {
+  display: grid;
+  transform-origin: 4px 3px;
+  transition: transform 0.26s var(--ss-ease);
+}
+
+.ss-cursor[data-pressed='true'] .ss-cursor__press {
+  transform: scale(0.88);
+  transition: transform 0.08s ease-out;
+}
+
+.ss-cursor__arrow path {
+  fill: var(--color-text);
+  stroke: var(--color-surface);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* ---------- Rolling digits ---------- */
+
+.ss-roll {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ss-roll__digit {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.ss-roll__sizer {
+  visibility: hidden;
+}
+
+.ss-roll__strip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s var(--ss-ease);
+}
+
+.ss-roll__char {
+  line-height: 1;
+  white-space: pre;
+}
+
+/* ---------- Shared faux controls ---------- */
+
+/* A faux Sparkbench button: the look of controls.css, never focusable. */
+.ss-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  white-space: nowrap;
+  will-change: transform;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.12s ease;
+}
+
+.ss-btn.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.ss-btn[data-hover] {
+  background: var(--color-surface-2);
+}
+
+.ss-btn.primary[data-hover] {
+  background: var(--color-accent-hover);
+}
+
+.ss-btn[data-pressed] {
+  transform: scale(0.97);
+}
+
+/* The hero window: Sparkbench's own surface, hairline and hero shadow. */
+.ss-window {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ss-satellite {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-satellite);
+}

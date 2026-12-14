@@ -1,0 +1,876 @@
+{
+  "id": "loud-speakers",
+  "order": 399,
+  "topic": "sound-and-music",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "signal",
+          "definitionId": "function-generator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a45"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a46"
+              }
+            }
+          },
+          "rotation": 90,
+          "settings": {
+            "waveform": "sine",
+            "frequency": 440,
+            "amplitude": 0.1,
+            "offset": 0
+          }
+        },
+        {
+          "id": "pam",
+          "definitionId": "pam8403-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 113,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "five-volts",
+          "definitionId": "regulator-7805",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "input": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "ground": {
+                "type": "hole",
+                "holeId": "f37"
+              },
+              "output": {
+                "type": "hole",
+                "holeId": "f38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "in-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a43"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.00001
+          }
+        },
+        {
+          "id": "bias-high",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d37"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "bias-low",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "feedback",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h35"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 22000
+          }
+        },
+        {
+          "id": "gain",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 2200
+          }
+        },
+        {
+          "id": "gain-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "f41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.000022
+          }
+        },
+        {
+          "id": "out-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.0001
+          }
+        },
+        {
+          "id": "tda-speaker",
+          "definitionId": "speaker-4ohm",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a19"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "tda-spk-c23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-b19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn7"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "bias-e37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e42"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "fb-d36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "fb-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i44"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "tda-out-c34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c39"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "tda-out-e39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-d33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-i36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-c41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "sig-d43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d45"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "pam-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "pam",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "pam-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "pam",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "pam-l",
+          "from": {
+            "type": "pin",
+            "componentId": "pam",
+            "pinId": "l"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "pam-lp",
+          "from": {
+            "type": "pin",
+            "componentId": "pam",
+            "pinId": "lp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "pam-ln",
+          "from": {
+            "type": "pin",
+            "componentId": "pam",
+            "pinId": "ln"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-pam-speaker",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pam8403",
+            "part": {
+              "kind": "pam8403-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "pam-not-on-five",
+            "a": {
+              "part": {
+                "kind": "pam8403-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "regulator-7805"
+              },
+              "pin": "output"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speaker-not-on-pam",
+            "a": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "pam8403-module"
+              },
+              "pin": "lp"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "speaker"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.1
+              },
+              {
+                "type": "not",
+                "reason": "pam-silent",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "pam-silent",
+                  "part": {
+                    "kind": "speaker"
+                  },
+                  "band": {
+                    "max": 0.1
+                  },
+                  "window": 0.1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "pam-stuck",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "pam-stuck",
+                  "part": {
+                    "kind": "speaker"
+                  },
+                  "band": {
+                    "min": 0.02
+                  },
+                  "window": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "speaker",
+          "boardId": "bb",
+          "pins": {
+            "positive": "d24",
+            "negative": "d28"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-tda2030",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pam8403",
+            "part": {
+              "kind": "pam8403-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "pam-not-on-five",
+            "a": {
+              "part": {
+                "kind": "pam8403-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "regulator-7805"
+              },
+              "pin": "output"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speaker-not-on-pam",
+            "a": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "pam8403-module"
+              },
+              "pin": "lp"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-tda2030",
+            "part": {
+              "kind": "tda2030-amplifier"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tda-not-on-bias",
+            "a": {
+              "part": {
+                "kind": "tda2030-amplifier"
+              },
+              "pin": "inp"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "speaker-4ohm"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.1
+              },
+              {
+                "type": "not",
+                "reason": "tda-silent",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "tda-silent",
+                  "part": {
+                    "kind": "speaker-4ohm"
+                  },
+                  "band": {
+                    "max": 0.1
+                  },
+                  "window": 0.1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "tda-stuck",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "tda-stuck",
+                  "part": {
+                    "kind": "speaker-4ohm"
+                  },
+                  "band": {
+                    "min": 0.03
+                  },
+                  "window": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tda2030-amplifier",
+          "boardId": "bb",
+          "pins": {
+            "inp": "a37",
+            "inm": "b36",
+            "vneg": "a35",
+            "out": "b34",
+            "vpos": "a33"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["bridge"]
+}

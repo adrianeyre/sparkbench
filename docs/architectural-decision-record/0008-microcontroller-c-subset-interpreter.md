@@ -1,0 +1,3 @@
+# Microcontroller code is a C subset run by our own interpreter
+
+Users write Arduino-style C (`setup`/`loop`, `digitalWrite`, `analogRead`, `delay`, `Serial.print`, ...) and a custom interpreter for a C subset runs it, stepping in sync with the solver. Unsupported language features produce clear errors. Real AVR emulation (for example avr8js) is rejected for v1: it needs a real compiler, which means either a server (ruled out by [ADR-0001](0001-static-client-only.md)) or tens of MB of clang compiled to WebAssembly. Having users write JavaScript instead was rejected because the code would no longer look like Arduino code, which defeats the learning goal.

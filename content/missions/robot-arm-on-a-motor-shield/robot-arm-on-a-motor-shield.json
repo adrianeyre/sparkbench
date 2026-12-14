@@ -1,0 +1,775 @@
+{
+  "id": "robot-arm-on-a-motor-shield",
+  "order": 174,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/pi-zero-door-alert"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        },
+        {
+          "id": "shield",
+          "kind": "motor-shield",
+          "position": {
+            "x": 142,
+            "y": 13.1,
+            "z": 24
+          },
+          "rotation": 0,
+          "stackedOn": "uno"
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <AFMotor.h>\n#include <Servo.h>\n\n// The arm's base turns on a DC motor on M1; its shoulder is a servo on SER1 (pin 10).\nAF_DCMotor base(1);\nServo shoulder;\n\nvoid setup() {\n  Serial.begin(9600);\n  shoulder.attach(10);\n  base.setSpeed(255);\n  base.run(FORWARD);\n}\n\nvoid loop() {\n  Serial.println(\"Shoulder up\");\n  shoulder.write(150);\n  delay(700);\n  Serial.println(\"Shoulder down\");\n  shoulder.write(30);\n  delay(700);\n}\n"
+        },
+        {
+          "id": "shield-latch",
+          "definitionId": "shield-latch",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "latch-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "latch-2"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "latch-3"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "latch-4"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "latch-5"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "latch-6"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "latch-7"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "latch-8"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "latch-9"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "latch-10"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "latch-11"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "latch-12"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "latch-13"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "latch-14"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "latch-15"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "latch-16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shield-ic1",
+          "definitionId": "motor-driver",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "ic1-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "ic1-2"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "ic1-3"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "ic1-4"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "ic1-5"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "ic1-6"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "ic1-7"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "ic1-8"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "ic1-9"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "ic1-10"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "ic1-11"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "ic1-12"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "ic1-13"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "ic1-14"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "ic1-15"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "ic1-16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shield-ic2",
+          "definitionId": "motor-driver",
+          "placement": {
+            "type": "board",
+            "boardId": "shield",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "ic2-1"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "ic2-2"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "ic2-3"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "ic2-4"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "ic2-5"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "ic2-6"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "ic2-7"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "ic2-8"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "ic2-9"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "ic2-10"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "ic2-11"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "ic2-12"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "ic2-13"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "ic2-14"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "ic2-15"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "ic2-16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-GND",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-VIN",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "shield-w1",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "M1A"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f35"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w2",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "M1B"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f32"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w3",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "EXT+"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp2"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "shield-w4",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "EXT-"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn2"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        },
+        {
+          "id": "shield-w5",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "SER1-s"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w6",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "SER1-v"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-base",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-base",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-on-m1",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "motor-driver"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-on-m1",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "motor-driver"
+              },
+              "pin": "6"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dc-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "h35",
+            "negative": "h32"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-shoulder",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-base",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-on-m1",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "motor-driver"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-on-m1",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "motor-driver"
+              },
+              "pin": "6"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-shoulder",
+            "part": {
+              "kind": "servo"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "shoulder-not-on-ser1",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "shoulder-not-on-ser1",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "shoulder-no-ground",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "servo",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a30",
+            "vplus": "a31",
+            "signal": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-base",
+            "part": {
+              "kind": "dc-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-on-m1",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "motor-driver"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-on-m1",
+            "a": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "motor-driver"
+              },
+              "pin": "6"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-shoulder",
+            "part": {
+              "kind": "servo"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "shoulder-not-on-ser1",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "shoulder-not-on-ser1",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "shoulder-no-ground",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "voltage",
+            "reason": "base-still",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 1
+            },
+            "settle": 0.3
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "latch-not-set",
+            "at": {
+              "part": {
+                "kind": "shield-latch"
+              },
+              "pin": "2"
+            },
+            "band": {
+              "min": 3
+            },
+            "settle": 0.3
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-serial",
+            "text": "Shoulder"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["latch", "ext-pwr"]
+}

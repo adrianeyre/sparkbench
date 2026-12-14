@@ -1,0 +1,105 @@
+{
+  "id": "sunshine-lamp",
+  "order": 1015,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "panel",
+          "definitionId": "solar-panel",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 100 }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-inverter",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-inverter", "part": { "kind": "inverter" } },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "dcPositive" },
+            "b": { "part": { "kind": "solar-panel" }, "pin": "positive" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "dcNegative" },
+            "b": { "part": { "kind": "solar-panel" }, "pin": "negative" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-inverter", "part": { "kind": "inverter" } },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "dcPositive" },
+            "b": { "part": { "kind": "solar-panel" }, "pin": "positive" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "dcNegative" },
+            "b": { "part": { "kind": "solar-panel" }, "pin": "negative" }
+          },
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "inverter" }, "pin": "live" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "inverter" }, "pin": "neutral" }
+              }
+            ]
+          },
+          {
+            "type": "timeToReach",
+            "reason": "never-lit",
+            "quantity": "brightness",
+            "part": { "kind": "lamp-holder" },
+            "threshold": 0.225,
+            "band": { "min": 0 }
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "still-lit",
+            "part": { "kind": "lamp-holder" },
+            "band": { "max": 0.0125 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["night"],
+  "requires": ["missions/fridge-thermostat-build"]
+}

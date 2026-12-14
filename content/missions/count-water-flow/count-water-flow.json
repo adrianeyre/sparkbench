@@ -1,0 +1,488 @@
+{
+  "id": "count-water-flow",
+  "order": 237,
+  "topic": "sensors",
+  "requires": ["missions/read-a-battery-voltage"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The YF-S201 pulses 7.5 times a second for every litre a minute.\nvolatile unsigned long pulses = 0;\nfloat litres = 0;\n\nvoid count() { pulses++; }\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(2), count, FALLING);\n}\n\nvoid loop() {\n  delay(1000);\n  noInterrupts();\n  unsigned long n = pulses;\n  pulses = 0;\n  interrupts();\n  float perMinute = n / 7.5;\n  litres += perMinute / 60.0;\n  digitalWrite(13, n > 0 ? HIGH : LOW);\n  Serial.print(perMinute, 1);\n  Serial.print(\" L/min  \");\n  Serial.print(litres, 2);\n  Serial.println(\" L\");\n}\n"
+        },
+        {
+          "id": "flow",
+          "definitionId": "water-flow-sensor",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 133,
+              "y": 0,
+              "z": 22
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "d13-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "flow-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "flow",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "flow-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "flow",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "flow-out",
+          "from": {
+            "type": "pin",
+            "componentId": "flow",
+            "pinId": "out"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "out-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "water-flow-sensor"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "led-not-on-d13",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            },
+            "to": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f42",
+            "2": "f38"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j38",
+            "cathode": "j37"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "turn-on-the-tap",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "out-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "water-flow-sensor"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "led-not-on-d13",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-flow",
+            "text": "6.0 L/min"
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-lit",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.003,
+              "max": 0.03
+            },
+            "tooLow": "tap-closed"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["hall-wheel"]
+}

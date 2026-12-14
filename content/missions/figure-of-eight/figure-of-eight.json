@@ -1,0 +1,868 @@
+{
+  "id": "figure-of-eight",
+  "order": 133,
+  "topic": "robots",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c51"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c52"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c53"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c54"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c55"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c56"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g48"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g49"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g50"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g51"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g52"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g53"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g54"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g55"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g56"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// L293D inputs: 1A and 2A drive the left motor, 3A and 4A the right.\nconst int LEFT_A = 4;\nconst int LEFT_B = 7;\nconst int RIGHT_A = 8;\nconst int RIGHT_B = 2;\nconst int ENABLE_LEFT = 5;\nconst int ENABLE_RIGHT = 6;\n// The line sensor array's outputs: HIGH over the black line.\nconst int FAR_LEFT = 12;\nconst int LEFT = 3;\nconst int MIDDLE = 10;\nconst int RIGHT = 11;\nconst int FAR_RIGHT = 13;\n\nServo head;\n\n// 1 turns a wheel forwards, -1 backwards and 0 stops it.\nvoid drive(int left, int right) {\n  digitalWrite(LEFT_A, left > 0 ? HIGH : LOW);\n  digitalWrite(LEFT_B, left < 0 ? HIGH : LOW);\n  digitalWrite(RIGHT_A, right > 0 ? HIGH : LOW);\n  digitalWrite(RIGHT_B, right < 0 ? HIGH : LOW);\n}\n\nvoid setup() {\n  pinMode(LEFT_A, OUTPUT);\n  pinMode(LEFT_B, OUTPUT);\n  pinMode(RIGHT_A, OUTPUT);\n  pinMode(RIGHT_B, OUTPUT);\n  pinMode(ENABLE_LEFT, OUTPUT);\n  pinMode(ENABLE_RIGHT, OUTPUT);\n  pinMode(FAR_LEFT, INPUT);\n  pinMode(LEFT, INPUT);\n  pinMode(MIDDLE, INPUT);\n  pinMode(RIGHT, INPUT);\n  pinMode(FAR_RIGHT, INPUT);\n  digitalWrite(ENABLE_LEFT, HIGH);\n  digitalWrite(ENABLE_RIGHT, HIGH);\n  head.attach(9);\n  head.write(90);\n}\n\nvoid loop() {\n  int left = digitalRead(LEFT) == HIGH || digitalRead(FAR_LEFT) == HIGH;\n  int right = digitalRead(RIGHT) == HIGH || digitalRead(FAR_RIGHT) == HIGH;\n  if (left && !right) {\n    // The line is to the left: stop the left wheel to turn towards it.\n    drive(0, 1);\n  } else if (right && !left) {\n    drive(1, 0);\n  } else if (digitalRead(MIDDLE) == HIGH) {\n    drive(1, 1);\n  }\n  // No line seen: keep turning the way it last turned.\n  delay(2);\n}\n"
+        },
+        {
+          "id": "driver",
+          "definitionId": "motor-driver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e9"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e11"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e12"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "e13"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "e14"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "e15"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "e16"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "f16"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "f15"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "f14"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "f13"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "f12"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "f11"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "f10"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "f9"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "robot",
+          "definitionId": "robot-chassis",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 166,
+              "y": 0,
+              "z": 81
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "array",
+          "definitionId": "line-sensor-array",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a18"
+              },
+              "d1": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "d2": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "d3": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "d4": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "d5": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "a1": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "a2": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "a3": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "a4": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "a5": {
+                "type": "hole",
+                "holeId": "a28"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "mount": "farLeft"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "enable-left-c9",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c9"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j49"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "left-a-c10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j50"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-c12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn2"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn1"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a55",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a55"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn45"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "left-b-d15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i47"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-c16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp2"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a56",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a56"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp46"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "enable-right-h16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h48"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "right-a-j15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j46"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "right-b-i10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i52"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "logic-h9",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h9"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d18"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "logic-c18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b53"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "line-far-left-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "line-left-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h51"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "line-middle-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h44"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "line-right-e22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j43"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "line-far-right-c23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "robot-leftPlus",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "leftPlus"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c11"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "robot-leftMinus",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "leftMinus"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c14"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "robot-rightPlus",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "rightPlus"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h14"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "robot-rightMinus",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "rightMinus"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h11"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "robot-servoSignal",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "servoSignal"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j45"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "robot-servoPower",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "servoPower"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "robot-servoGround",
+          "from": {
+            "type": "pin",
+            "componentId": "robot",
+            "pinId": "servoGround"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ],
+      "arena": {
+        "floor": {
+          "grip": "wood",
+          "size": {
+            "x": 3,
+            "z": 3
+          }
+        },
+        "obstacles": [],
+        "start": {
+          "x": -0.122,
+          "z": 0.122,
+          "heading": -45
+        },
+        "markings": [
+          {
+            "id": "straight-1",
+            "kind": "straight",
+            "colour": "black",
+            "width": 0.019,
+            "from": {
+              "x": -0.212,
+              "z": 0.212
+            },
+            "to": {
+              "x": 0.212,
+              "z": -0.212
+            }
+          },
+          {
+            "id": "arc-1",
+            "kind": "arc",
+            "colour": "black",
+            "width": 0.019,
+            "centre": {
+              "x": 0.424,
+              "z": 0
+            },
+            "radius": 0.3,
+            "start": 135,
+            "sweep": -270
+          },
+          {
+            "id": "straight-2",
+            "kind": "straight",
+            "colour": "black",
+            "width": 0.019,
+            "from": {
+              "x": 0.212,
+              "z": 0.212
+            },
+            "to": {
+              "x": -0.212,
+              "z": -0.212
+            }
+          },
+          {
+            "id": "arc-2",
+            "kind": "arc",
+            "colour": "black",
+            "width": 0.019,
+            "centre": {
+              "x": -0.424,
+              "z": 0
+            },
+            "radius": 0.3,
+            "start": 45,
+            "sweep": 270
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "centre-the-array",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "array-not-centred",
+            "part": {
+              "kind": "line-sensor-array",
+              "settings": {
+                "mount": {
+                  "oneOf": ["centre"]
+                }
+              }
+            },
+            "count": 1
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "eight",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "array-not-centred",
+            "part": {
+              "kind": "line-sensor-array",
+              "settings": {
+                "mount": {
+                  "oneOf": ["centre"]
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "onLine",
+            "reason": "lost-the-line",
+            "tolerance": 0.02
+          },
+          {
+            "type": "lapTime",
+            "reason": "no-lap",
+            "band": {
+              "max": 20
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["sensor-placement"]
+}

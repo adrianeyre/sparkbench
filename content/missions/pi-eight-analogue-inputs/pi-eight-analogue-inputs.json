@@ -1,0 +1,812 @@
+{
+  "id": "pi-eight-analogue-inputs",
+  "order": 162,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/eight-leds-from-three-pins"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pi",
+          "definitionId": "pi-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 116,
+              "y": 0,
+              "z": -26
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from gpiozero import MCP3008\nfrom time import sleep\n\n# The Pi has no analogue inputs: an MCP3008 on its SPI Pins (CE0 is GPIO8) gives it eight.\nleft = MCP3008(channel=0)\nright = MCP3008(channel=1)\n\nwhile True:\n    print('CH0', round(left.value * 100), '%  CH1', round(right.value * 100), '%')\n    sleep(0.5)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp22"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pi-3V3",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "3V3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pi-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "pi-GPIO10",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "pi-GPIO9",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO9"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "pi-GPIO11",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "pi-GPIO8",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-adc",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-adc",
+            "part": {
+              "kind": "mcp3008"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "16"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "15"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "14"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "9"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "13"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "10"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO8"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mcp3008",
+          "boardId": "bb",
+          "pins": {
+            "1": "e26",
+            "2": "e27",
+            "3": "e28",
+            "4": "e29",
+            "5": "e30",
+            "6": "e31",
+            "7": "e32",
+            "8": "e33",
+            "9": "f33",
+            "10": "f32",
+            "11": "f31",
+            "12": "f30",
+            "13": "f29",
+            "14": "f28",
+            "15": "f27",
+            "16": "f26"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b26",
+          "to": "b35"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c27",
+          "to": "c37"
+        }
+      ]
+    },
+    {
+      "id": "add-left-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-adc",
+            "part": {
+              "kind": "mcp3008"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "16"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "15"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "14"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "9"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "13"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "10"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-ch0",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-reading",
+            "text": "CH0 50 %"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "a36",
+            "2": "a34",
+            "wiper": "a35"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-right-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-adc",
+            "part": {
+              "kind": "mcp3008"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "16"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "15"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "14"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "9"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "13"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adc-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "10"
+            },
+            "b": {
+              "part": {
+                "kind": "pi-board"
+              },
+              "pin": "GPIO8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-ch0",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "mcp3008"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-ch1-reading",
+            "text": "CH1 50 %"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "d36",
+            "2": "d38",
+            "wiper": "d37"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-no-analogue", "spi-message"],
+  "programs": {
+    "pi": {
+      "python": "from gpiozero import MCP3008\nfrom time import sleep\n\n# The Pi has no analogue inputs: an MCP3008 on its SPI Pins (CE0 is GPIO8) gives it eight.\nleft = MCP3008(channel=0)\nright = MCP3008(channel=1)\n\nwhile True:\n    print('CH0', round(left.value * 100), '%  CH1', round(right.value * 100), '%')\n    sleep(0.5)\n"
+    }
+  }
+}

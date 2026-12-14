@@ -1,0 +1,597 @@
+{
+  "id": "drive-a-speaker",
+  "order": 99,
+  "topic": "sound-and-music",
+  "requires": ["missions/beep-with-a-piezo"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "timer",
+          "definitionId": "timer-555",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e28"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e29"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "timer-r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g27"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "timer-r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "timer-c",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "b27"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "b26"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 1e-7
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "speaker-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b38"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b34"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 47
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-d26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "timer-thr-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "out-d28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp19"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp35"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "timer-dis-h27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-transistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "base-not-to-timer",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              {
+                "kind": "npn-transistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "3"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "npn-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "c32",
+            "base": "c31",
+            "collector": "c30"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-speaker",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "base-not-to-timer",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              {
+                "kind": "npn-transistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "3"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-speaker",
+            "part": {
+              "kind": "speaker"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "speaker-not-in-chain",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "max": 100
+                  }
+                }
+              },
+              {
+                "kind": "speaker"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "collector"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "speaker"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.1
+              },
+              {
+                "type": "not",
+                "reason": "no-sound",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "no-sound",
+                  "part": {
+                    "kind": "speaker"
+                  },
+                  "band": {
+                    "max": 0.04
+                  },
+                  "window": 0.1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "stuck-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "stuck-on",
+                  "part": {
+                    "kind": "speaker"
+                  },
+                  "band": {
+                    "min": 0.005
+                  },
+                  "window": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "speaker",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a34",
+            "negative": "a30"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-a-transistor"]
+}

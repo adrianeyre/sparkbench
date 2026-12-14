@@ -1,0 +1,297 @@
+{
+  "id": "a-divider-under-load",
+  "order": 89,
+  "topic": "circuit-laws",
+  "requires": ["missions/watts-and-heat"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-bottom",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-bottom",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 9000,
+                  "max": 11000
+                }
+              }
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "bottom-not-at-middle",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "middle-half",
+            "at": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              "pin": "2"
+            },
+            "band": {
+              "min": 4.2,
+              "max": 4.8
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "b32",
+            "2": "b36"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-load",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-load",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 900,
+                  "max": 1100
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "parallel",
+            "reason": "load-not-on-bottom",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "middle-loaded",
+            "at": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              "pin": "2"
+            },
+            "band": {
+              "min": 0.5,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d32",
+            "2": "d36"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["loading"]
+}

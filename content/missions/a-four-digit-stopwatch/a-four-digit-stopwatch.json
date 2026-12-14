@@ -1,0 +1,471 @@
+{
+  "id": "a-four-digit-stopwatch",
+  "order": 296,
+  "topic": "screens-and-displays",
+  "requires": ["missions/colour-bars-on-a-small-tft"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <TM1637Display.h>\n\n// A 4-digit clock display: CLK on 2, DIO on 3 (any two pins).\nTM1637Display display(2, 3);\n\nvoid setup() {\n  display.setBrightness(5);\n}\n\nvoid loop() {\n  int seconds = millis() / 1000;\n  int clock = (seconds / 60) * 100 + seconds % 60;\n  display.showNumberDecEx(clock, 0b01000000, true);\n  delay(200);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "clk-c18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "dio-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-e20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-display",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "tm1637-display"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "clk"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "dio"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tm1637-display",
+          "boardId": "bb",
+          "pins": {
+            "clk": "a18",
+            "dio": "a19",
+            "vcc": "a20",
+            "gnd": "a21"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "tm1637-display"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "clk"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "display-not-wired",
+            "a": {
+              "part": {
+                "kind": "tm1637-display"
+              },
+              "pin": "dio"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "display-dark",
+            "part": {
+              "kind": "tm1637-display"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["segments"]
+}

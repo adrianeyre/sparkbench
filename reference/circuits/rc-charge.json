@@ -1,0 +1,31 @@
+{
+  "name": "rc-charge",
+  "description": "9 V charging 100 µF through 10 kΩ (τ = 1 s), 0 to 5τ",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 9
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["in", "out"],
+        "resistance": 10000
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["out", "0"],
+        "capacitance": 0.0001
+      }
+    ]
+  },
+  "tran": {
+    "stop": 5,
+    "sampleInterval": 0.005
+  }
+}

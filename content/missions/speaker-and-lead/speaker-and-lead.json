@@ -1,0 +1,362 @@
+{
+  "id": "speaker-and-lead",
+  "order": 378,
+  "topic": "sound-and-music",
+  "requires": ["missions/tune-a-tone"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "function-generator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "waveform": "sine",
+            "frequency": 440,
+            "amplitude": 5,
+            "offset": 0
+          }
+        },
+        {
+          "id": "tap-load",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 100000
+          }
+        },
+        {
+          "id": "speaker",
+          "definitionId": "speaker",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a27"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "spk-b31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "spk-return-b27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "tap-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-transformer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transformer",
+            "part": {
+              "kind": "audio-output-transformer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "primary-not-on-generator",
+            "a": {
+              "part": {
+                "kind": "audio-output-transformer"
+              },
+              "pin": "P1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "audio-output-transformer",
+          "boardId": "bb",
+          "pins": {
+            "P1": "d28",
+            "CT": "d29",
+            "P2": "d30",
+            "S1": "f28",
+            "S2": "f30"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i28",
+          "to": "i37"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i30",
+          "to": "i34"
+        }
+      ]
+    },
+    {
+      "id": "add-choke",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transformer",
+            "part": {
+              "kind": "audio-output-transformer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "primary-not-on-generator",
+            "a": {
+              "part": {
+                "kind": "audio-output-transformer"
+              },
+              "pin": "P1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-choke",
+            "part": {
+              "kind": "common-mode-choke"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "choke-not-on-s1",
+            "a": {
+              "part": {
+                "kind": "common-mode-choke"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "audio-output-transformer"
+              },
+              "pin": "S1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "choke-not-on-speaker",
+            "a": {
+              "part": {
+                "kind": "common-mode-choke"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "positive"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "common-mode-choke",
+          "boardId": "bb",
+          "pins": {
+            "1": "f37",
+            "2": "d37",
+            "3": "f34",
+            "4": "d34"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["matching"]
+}

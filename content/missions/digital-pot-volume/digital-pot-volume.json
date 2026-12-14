@@ -1,0 +1,705 @@
+{
+  "id": "digital-pot-volume",
+  "order": 163,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/pi-eight-analogue-inputs"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <SPI.h>\n\n// A tone on D8 goes into the MCP4131's P0A; its wiper (P0W) feeds the earphone.\n// Moving the wiper over SPI turns the volume up, step by step.\nconst int CS = 10;\n\nvoid setVolume(int step) {\n  digitalWrite(CS, LOW);\n  SPI.transfer(0x00);  // \"Write the wiper\"\n  SPI.transfer(step);  // 0 (silent) to 128 (full)\n  digitalWrite(CS, HIGH);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(CS, OUTPUT);\n  digitalWrite(CS, HIGH);\n  SPI.begin();\n  tone(8, 440);\n}\n\nvoid loop() {\n  for (int volume = 0; volume <= 128; volume += 32) {\n    setVolume(volume);\n    Serial.print(\"Volume \");\n    Serial.println(volume);\n    delay(300);\n  }\n  delay(1000);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "cs-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sck-a20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "mosi-b21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn16"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "tone-h22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "v5-h19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b37"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "plus-a40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp33"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-digital-pot",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-digital-pot",
+            "part": {
+              "kind": "mcp4131"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "8"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "track-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "5"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "track-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mcp4131",
+          "boardId": "bb",
+          "pins": {
+            "1": "e19",
+            "2": "e20",
+            "3": "e21",
+            "4": "e22",
+            "5": "f22",
+            "6": "f21",
+            "7": "f20",
+            "8": "f19"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-earphone",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-digital-pot",
+            "part": {
+              "kind": "mcp4131"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "8"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pot-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "track-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "5"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "track-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp4131"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-earphone",
+            "part": {
+              "kind": "earphone"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "serialContains",
+                "reason": "no-volume",
+                "text": "Volume 128"
+              },
+              {
+                "type": "not",
+                "reason": "too-quiet",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "too-quiet",
+                  "part": {
+                    "kind": "earphone"
+                  },
+                  "band": {
+                    "max": 0.08
+                  },
+                  "window": 1.5,
+                  "settle": 0.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i21",
+            "2": "i25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "earphone",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a43",
+            "negative": "a45"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e43",
+          "to": "j25"
+        }
+      ]
+    }
+  ],
+  "deeper": ["steps-not-turns", "track-and-wiper"],
+  "programs": {
+    "board": {
+      "c": "#include <SPI.h>\n\n// A tone on D8 goes into the MCP4131's P0A; its wiper (P0W) feeds the earphone.\n// Moving the wiper over SPI turns the volume up, step by step.\nconst int CS = 10;\n\nvoid setVolume(int step) {\n  digitalWrite(CS, LOW);\n  SPI.transfer(0x00);  // \"Write the wiper\"\n  SPI.transfer(step);  // 0 (silent) to 128 (full)\n  digitalWrite(CS, HIGH);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(CS, OUTPUT);\n  digitalWrite(CS, HIGH);\n  SPI.begin();\n  tone(8, 440);\n}\n\nvoid loop() {\n  for (int volume = 0; volume <= 128; volume += 32) {\n    setVolume(volume);\n    Serial.print(\"Volume \");\n    Serial.println(volume);\n    delay(300);\n  }\n  delay(1000);\n}\n"
+    }
+  }
+}

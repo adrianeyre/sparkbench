@@ -1,0 +1,164 @@
+{
+  "id": "share-a-socket",
+  "order": 1030,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "plug-in-the-lead",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "socket-live",
+            "a": { "part": { "kind": "socket" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-live",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinL" },
+            "b": { "part": { "kind": "socket" }, "pin": "outL" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-neutral",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinN" },
+            "b": { "part": { "kind": "socket" }, "pin": "outN" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-earth",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinE" },
+            "b": { "part": { "kind": "socket" }, "pin": "outE" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "first-appliance",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "socket-live",
+            "a": { "part": { "kind": "socket" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-live",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinL" },
+            "b": { "part": { "kind": "socket" }, "pin": "outL" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-neutral",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinN" },
+            "b": { "part": { "kind": "socket" }, "pin": "outN" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-earth",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinE" },
+            "b": { "part": { "kind": "socket" }, "pin": "outE" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "toaster-live",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "out1L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "toaster-neutral",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "out1N" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "second-appliance",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "socket-live",
+            "a": { "part": { "kind": "socket" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-live",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinL" },
+            "b": { "part": { "kind": "socket" }, "pin": "outL" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-neutral",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinN" },
+            "b": { "part": { "kind": "socket" }, "pin": "outN" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lead-earth",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "pinE" },
+            "b": { "part": { "kind": "socket" }, "pin": "outE" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "toaster-live",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "out1L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "toaster-neutral",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "out1N" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-live",
+            "a": { "part": { "kind": "extension-lead" }, "pin": "out2L" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lead-light",
+            "part": { "kind": "extension-lead" },
+            "band": { "min": 7, "max": 9 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["lead-limit"],
+  "requires": ["missions/protect-a-washer"]
+}

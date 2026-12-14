@@ -1,0 +1,516 @@
+{
+  "id": "button-lamp-on-a-prototyping-shield",
+  "order": 177,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/knob-and-servo-on-a-sensor-shield"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        },
+        {
+          "id": "shield",
+          "kind": "prototyping-shield",
+          "position": {
+            "x": 142,
+            "y": 13.1,
+            "z": 24
+          },
+          "rotation": 0,
+          "stackedOn": "uno"
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// A button on pin 2 and a lamp on pin 13, both wired to the prototyping shield.\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);  // reads HIGH until the button joins it to GND\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(13, HIGH);\n    Serial.println(\"Pressed\");\n  } else {\n    digitalWrite(13, LOW);\n  }\n  delay(50);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-GND",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-VIN",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "uno-D13",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "uno-D2",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lamp",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "lamp-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D13"
+            },
+            "to": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a36",
+            "2": "a32"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a30",
+            "cathode": "a31"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c30",
+          "to": "c32"
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lamp",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "lamp-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D13"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "button-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "D2"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "D2"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e29",
+            "2": "e31",
+            "1b": "f29",
+            "2b": "f31"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "press-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lamp",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "lamp-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D13"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "button-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "D2"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "D2"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "button-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "push-button"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "lamp-dark",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "min": 1.5
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-pressed",
+            "text": "Pressed"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["stacking-header", "proto-area"]
+}

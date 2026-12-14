@@ -1,0 +1,243 @@
+{
+  "id": "find-the-spinning-part",
+  "type": "find-the-part",
+  "order": 154,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "brushless-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "c": {
+                "type": "hole",
+                "holeId": "a45"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "esc",
+          "definitionId": "esc-30a",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "bec": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "bplus": {
+                "type": "hole",
+                "holeId": "i27"
+              },
+              "bminus": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "a": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "c": {
+                "type": "hole",
+                "holeId": "i22"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "fan",
+          "definitionId": "pc-fan-4pin",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a12"
+              },
+              "v12": {
+                "type": "hole",
+                "holeId": "a13"
+              },
+              "sense": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "pwm": {
+                "type": "hole",
+                "holeId": "a15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "dc",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "e52"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "e49"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn42"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn4"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn43"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "brushless-motor",
+      "answer": "motor"
+    },
+    {
+      "id": "esc-30a",
+      "answer": "esc"
+    },
+    {
+      "id": "pc-fan-4pin",
+      "answer": "fan"
+    },
+    {
+      "id": "dc-motor",
+      "answer": "dc"
+    }
+  ]
+}

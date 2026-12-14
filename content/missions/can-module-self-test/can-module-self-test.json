@@ -1,0 +1,533 @@
+{
+  "id": "can-module-self-test",
+  "order": 344,
+  "topic": "logic-and-digital",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import SPI, Pin\nfrom mcp2515 import CAN, CAN_SPEED, CAN_CLOCK, ERROR, CANFrame\nimport time\n\n# An MCP2515 on SPI0 with CS on GP17. In loopback mode it hears its own\n# frames, so it can be tested with nothing else on the bus.\ncan = CAN(SPI(0), Pin(17, Pin.OUT))\ncan.reset()\ncan.setBitrate(CAN_SPEED.CAN_125KBPS, CAN_CLOCK.MCP_8MHZ)\ncan.setLoopbackMode()\n\nled = Pin(15, Pin.OUT)\n\ncan.sendMessage(CANFrame(can_id=0x7E0, data=b'\\x2a'))\ntime.sleep(0.01)\nerror, frame = can.readMessage()\nif error == ERROR.ERROR_OK:\n    print('Loopback OK: got', frame.data[0])\n    led.on()\nelse:\n    print('Nothing came back: check the SPI wires')\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "can",
+          "definitionId": "mcp2515-can",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 110,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c45"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "can-sck",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "sck"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "can-si",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "si"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "can-so",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "so"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "can-cs",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "cs"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "can-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "can-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "mcp2515-can"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spi-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp2515-can"
+              },
+              "pin": "si"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spi-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp2515-can"
+              },
+              "pin": "so"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP16"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d45",
+            "2": "d41"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a41",
+            "cathode": "a42"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "mcp2515-can"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spi-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp2515-can"
+              },
+              "pin": "si"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spi-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp2515-can"
+              },
+              "pin": "so"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP16"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-loopback",
+            "text": "Loopback OK"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-wires"],
+  "programs": {
+    "pico": {
+      "python": "from machine import SPI, Pin\nfrom mcp2515 import CAN, CAN_SPEED, CAN_CLOCK, ERROR, CANFrame\nimport time\n\n# An MCP2515 on SPI0 with CS on GP17. In loopback mode it hears its own\n# frames, so it can be tested with nothing else on the bus.\ncan = CAN(SPI(0), Pin(17, Pin.OUT))\ncan.reset()\ncan.setBitrate(CAN_SPEED.CAN_125KBPS, CAN_CLOCK.MCP_8MHZ)\ncan.setLoopbackMode()\n\nled = Pin(15, Pin.OUT)\n\ncan.sendMessage(CANFrame(can_id=0x7E0, data=b'\\x2a'))\ntime.sleep(0.01)\nerror, frame = can.readMessage()\nif error == ERROR.ERROR_OK:\n    print('Loopback OK: got', frame.data[0])\n    led.on()\nelse:\n    print('Nothing came back: check the SPI wires')\n",
+      "c": "#include <mcp_can.h>\n#include <SPI.h>\n\n// An MCP2515 on SPI with CS on GP17. In loopback mode it hears its own\n// frames, so it can be tested with nothing else on the bus.\nMCP_CAN CAN0(17);\nbyte data[1] = {42};\nlong unsigned int rxId;\nunsigned char len = 0;\nunsigned char rxBuf[8];\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(15, OUTPUT);\n  CAN0.begin(MCP_ANY, CAN_125KBPS, MCP_8MHZ);\n  CAN0.setMode(MCP_LOOPBACK);\n  CAN0.sendMsgBuf(0x7E0, 0, 1, data);\n  delay(10);\n  if (CAN0.checkReceive() == CAN_MSGAVAIL) {\n    CAN0.readMsgBuf(&rxId, &len, rxBuf);\n    Serial.print(\"Loopback OK: got \");\n    Serial.println(rxBuf[0]);\n    digitalWrite(15, HIGH);\n  } else {\n    Serial.println(\"Nothing came back: check the SPI wires\");\n  }\n}\n\nvoid loop() {}\n"
+    }
+  }
+}

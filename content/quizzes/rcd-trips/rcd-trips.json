@@ -1,0 +1,325 @@
+{
+  "id": "rcd-trips",
+  "type": "spot-the-fault",
+  "order": 1003,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "damp-washer",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "rcd",
+              "definitionId": "rcd",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "washer",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 2000, "kind": "washer", "fault": "leakToEarth" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Nout" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "washer", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "washer" },
+      "fix": { "type": "setting", "setting": "fault", "value": "none" }
+    },
+    {
+      "id": "live-touches-case",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "rcd",
+              "definitionId": "rcd",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "washer",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 2000, "kind": "washer", "fault": "liveToCase" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Nout" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "washer", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "washer" },
+      "fix": { "type": "setting", "setting": "fault", "value": "none" }
+    },
+    {
+      "id": "neutral-to-earth",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "rcd",
+              "definitionId": "rcd",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "washer",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 2000, "kind": "washer", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "washer", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w4" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "rcd", "pinId": "Nout" } }
+    },
+    {
+      "id": "neutral-skips-rcd",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "rcd",
+              "definitionId": "rcd",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "washer",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 2000, "kind": "washer", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "washer", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "washer", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w4" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "rcd", "pinId": "Nout" } }
+    }
+  ]
+}

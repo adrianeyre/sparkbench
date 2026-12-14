@@ -1,0 +1,300 @@
+{
+  "id": "solder-a-perfboard-light",
+  "order": 289,
+  "topic": "basics",
+  "requires": ["missions/measure-from-a-ground"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 10,
+    "circuit": {
+      "boards": [
+        {
+          "id": "pb",
+          "kind": "perfboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "bat",
+          "definitionId": "battery",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -95,
+              "y": 0,
+              "z": 70
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "pb",
+            "pins": {
+              "1": {
+                "type": "pad",
+                "padId": "a1"
+              },
+              "2": {
+                "type": "pad",
+                "padId": "a5"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "pb",
+            "pins": {
+              "anode": {
+                "type": "pad",
+                "padId": "a6"
+              },
+              "cathode": {
+                "type": "pad",
+                "padId": "a7"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "lead-plus",
+          "from": {
+            "type": "pin",
+            "componentId": "bat",
+            "pinId": "positive"
+          },
+          "to": {
+            "type": "pad",
+            "boardId": "pb",
+            "padId": "b1"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "lead-minus",
+          "from": {
+            "type": "pin",
+            "componentId": "bat",
+            "pinId": "negative"
+          },
+          "to": {
+            "type": "pad",
+            "boardId": "pb",
+            "padId": "b7"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "solder-resistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "resistor-not-joined",
+            "a": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "join-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "resistor-not-joined",
+            "a": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "led-not-joined",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "close-loop",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "resistor-not-joined",
+            "a": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "led-not-joined",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "loop-not-closed",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "positive"
+            },
+            "to": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "negative"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "loop-not-closed",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "positive"
+            },
+            "to": {
+              "part": {
+                "kind": "battery"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.02
+            },
+            "reason": "led-current",
+            "tooLow": "led-dark",
+            "tooHigh": "too-bright",
+            "settle": 0.005
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-solder"]
+}

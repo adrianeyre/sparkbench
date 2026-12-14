@@ -1,0 +1,372 @@
+{
+  "id": "pico-keypad-scanner",
+  "order": 79,
+  "topic": "switches-and-buttons",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h42"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "# Scans a 3x4 keypad by hand: one column LOW at a time,\n# then each row that reads LOW has its key pressed.\nfrom machine import Pin\nimport time\n\nKEYS = [\"123\", \"456\", \"789\", \"*0#\"]\nrows = []\nfor n in (2, 3, 4, 5):\n    rows.append(Pin(n, Pin.IN, Pin.PULL_UP))\ncols = []\nfor n in (6, 7, 8):\n    cols.append(Pin(n, Pin.IN))\nled = Pin(25, Pin.OUT)\n\ndef scan():\n    for c, col in enumerate(cols):\n        col.init(Pin.OUT)\n        col.value(0)\n        for r, row in enumerate(rows):\n            if row.value() == 0:\n                col.init(Pin.IN)\n                return KEYS[r][c]\n        col.init(Pin.IN)\n    return None\n\nlast = None\nwhile True:\n    key = scan()\n    if key != last and key is not None:\n        print(\"Key:\", key)\n    led.value(1 if key else 0)\n    last = key\n    time.sleep_ms(20)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "keypad",
+          "definitionId": "keypad-3x4",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 136,
+              "y": 0,
+              "z": 49
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "keypad-r1",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "r1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "keypad-r2",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "r2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "keypad-r3",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "r3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "keypad-r4",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "r4"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "keypad-c1",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "c1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "keypad-c2",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "c2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "keypad-c3",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "c3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

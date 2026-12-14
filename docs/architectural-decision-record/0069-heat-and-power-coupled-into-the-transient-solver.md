@@ -1,0 +1,36 @@
+---
+status: proposed
+---
+
+# Heat, thermostats, time switches and inverters are coupled into the transient solver
+
+Household wiring (#200, #201) needs things the circuit solver did not have: a heating element that warms with its power, a thermostat that follows that temperature, a time switch that follows the time of day, a solar panel that follows the sunlight, and an inverter that takes from its battery the power it gives to the mains. We add each one as an option on an existing primitive ([ADR-0005](0005-components-from-closed-primitive-set.md)), worked out by the transient solver ([ADR-0013](0013-variable-timestep-transient-solver.md)) at every accepted step, not as a new solver or a separate thermal simulation.
+
+- **Heat.** A resistor may carry a `heat` model: rated power, the temperature it reaches at that power, and a warm-up time constant. After each accepted step the solver averages the resistor's power over the step (trapezoid) and moves its temperature with the exact first-order update `T ← T∞ + (T − T∞)·e^(−h/τ)`, where `T∞ = 20 °C + P·R_th`. Because the update is exact for any step size, a temperature after a simulated minute is the same whether the Run took 10 000 small steps or 100 large ones, and at any Time scale ([ADR-0015](0015-simulation-decoupled-from-rendering.md)). A lamp's filament is the same model with a 50 ms time constant; its glow is its temperature rise over its rated rise, so it does not flicker at 100 Hz and a 230 V lamp on 120 V glows at about a quarter.
+- **Thermostat.** A switch may carry a `thermostat`: a set temperature, a switching gap and an action (keep warm, keep cool, cut out once). Its temperature is that of a heating element sharing a Node with one of its contacts (preferring a Node only those two touch); with none, it is its temperature Stimulus ([ADR-0022](0022-settings-versus-stimuli.md)). Its contacts change at the first accepted point past a threshold, as relay contacts do ([ADR-0041](0041-inductor-primitive-and-controlled-contacts.md)), so the step that crosses the threshold is not re-solved; the error is one step of temperature, far below the gap.
+- **Time switch.** A switch may carry a `timer`: on and off times in seconds after midnight, repeating every simulated day. Each change is a forced landing, so it happens at exactly that simulated time.
+- **Solar panel.** A current source may be scaled by a Stimulus (the sunlight). With sixty cells' diodes across it, the panel gives about 37 V open circuit and its rated power at about 31 V in full sun.
+- **Inverter.** A current source may be a converter's input. Its output is an ordinary sine source behind an enabling switch. After each accepted step the solver sets the input current to (output power + idle power) ÷ (efficiency × input voltage), so energy balances with a one-step lag that the inverter's own 10 mF input capacitor smooths. It starts once its input has held 90% of its battery system's voltage for 0.1 s (a soft start, so a solar panel's load lands on the panel's stable side), stops at 80%, and tries again after 3 s. Its two sides are isolated: each joins the rest of the Circuit through 1 MΩ, so neither side floats.
+- **Mains supply.** A sine source of 230 V 50 Hz or 120 V 60 Hz, with live, neutral and earth terminals; earth is bonded to neutral through 0.5 Ω. A 50 Hz sine limits the step to 100 µs, which costs about 1 µs per step, so a simulated minute of mains runs in well under a second.
+
+Readings that a Mission check or the readout needs (temperature, glow, contacts, running) are reported per Component in each sample's digital state, as other event-driven parts do ([ADR-0014](0014-event-driven-mixed-signal.md)). Mission checks gain `temperature` and `brightness` quantities, because a 50 Hz voltage sampled every millisecond says little on its own.
+
+## Considered options
+
+- **A separate thermal network solved alongside the circuit** (thermal resistances and capacities as their own MNA). Rejected for now: every heated part here has one lumped temperature, and a coupled network would need its own step control. The per-resistor model can grow into one later.
+- **Heat at the sample rate in the main thread.** Rejected: it would depend on frame rate and Time scale, and couldn't drive contacts inside the solver.
+- **A battery's charge tracked over time.** Deferred: a backup battery is ideal here (a fixed voltage with a little resistance), so a power cut never ends. A Run is minutes at most; a house battery lasts hours.
+- **An inverter as a dependent source with a power constraint inside the MNA.** Rejected: it makes the system non-linear in a way Newton handles badly near zero input voltage; setting the current at each accepted step is simple, stable and accurate to one step.
+
+## Consequences
+
+- Heaters, lamps and thermostats behave the same at every Time scale, and a long Run stays cheap.
+- Contacts that follow heat or the clock need no new primitive, and the Schematic, the save format and Explain mode see ordinary resistors, switches and sources.
+- A thermostat feels only an element it is wired directly to; a thermostat in another part of the Circuit needs its Stimulus. Real thermal coupling through air or water is not modelled.
+- An inverter reacts one step late; on a 100 µs mains step that is invisible.
+
+## Amendment (#246, #276): DC-DC converters and Li-ion charge
+
+- **DC-DC converters.** A converter may also carry a `setpoint` (a Param, usually the `outputVoltage` Setting), a direction (`regulates: 'down'` for a buck, `'up'` for a boost) and a `headroom` (V). Before setting the input current, the solver sets the output source to the setpoint, limited by the input: a buck gives at most `input − headroom` (its dropout), and a boost at least `input − headroom` (its diode's path straight through). The power balance, soft start and retry are the inverter's. The MT3608, LM2596 and the like are these converters, so the same one-step lag applies.
+- **A Li-ion cell's charge** is now tracked, reversing the deferral above for cells with a `capacity` Setting (mAh). A charge of thousands of farads in series with the source would make each step's companion conductance swamp the matrix, so the charge sits on a 10 µF capacitor filled by a scaled copy of the cell's current (sensed across a 10 mΩ level resistor), and a transconductance into that resistor adds its voltage to the source: linearly from 3.0 V empty to 4.2 V full. A 10 GΩ leak gives about a day's self-discharge and keeps the DC operating point defined; that operating point treats the charge as settled, so only a Run shows it changing. A TP4056 charging a 2500 mAh cell at 1 A takes hours: Time scale only slows a Run down, so a Template suggests a small capacity to watch one fill.
+- Linear regulators (the LM317, LM337, 79xx, MCP1700, the TP4056's charger and the MB102's regulators) are macro-models of existing primitives: a reference, an error amplifier made of a transconductance with clamp diodes, a driver and a pass transistor with a current limit, and a digital block that cuts the reference when an estimated die temperature passes 150 °C. The LM317 at DC is a SPICE reference circuit (`lm317-regulator-5v`), as is a cell's charge (`li-ion-cell-charge`).

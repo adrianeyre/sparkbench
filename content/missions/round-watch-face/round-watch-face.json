@@ -1,0 +1,649 @@
+{
+  "id": "round-watch-face",
+  "order": 158,
+  "topic": "screens-and-displays",
+  "requires": ["missions/bench-meters"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "c29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "from machine import Pin, SPI\nimport gc9a01\n\n# A smartwatch face on the round 240x240 TFT: only the circle shows.\nspi = SPI(0, baudrate=20000000, sck=Pin(18), mosi=Pin(19))\ntft = gc9a01.GC9A01(spi, dc=Pin(20, Pin.OUT), cs=Pin(17, Pin.OUT), reset=Pin(21, Pin.OUT))\ntft.fill(gc9a01.BLACK)\ntft.text('10:09', 100, 116, gc9a01.WHITE)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v3-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-e18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn5"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sck-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "mosi-e20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "dc-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "cs-c22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "res-e23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-screen",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-screen",
+            "part": {
+              "kind": "tft-gc9a01"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP20"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP21"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tft-gc9a01",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a17",
+            "gnd": "a18",
+            "sck": "a19",
+            "mosi": "a20",
+            "dc": "a21",
+            "cs": "a22",
+            "res": "a23",
+            "bl": "a24"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-screen",
+            "part": {
+              "kind": "tft-gc9a01"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP20"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "tft-gc9a01"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP21"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "screen-blank",
+            "text": "10:09",
+            "part": {
+              "kind": "tft-gc9a01"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["sda-scl"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, SPI\nimport gc9a01\n\n# A smartwatch face on the round 240x240 TFT: only the circle shows.\nspi = SPI(0, baudrate=20000000, sck=Pin(18), mosi=Pin(19))\ntft = gc9a01.GC9A01(spi, dc=Pin(20, Pin.OUT), cs=Pin(17, Pin.OUT), reset=Pin(21, Pin.OUT))\ntft.fill(gc9a01.BLACK)\ntft.text('10:09', 100, 116, gc9a01.WHITE)\n",
+      "c": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\n// A smartwatch face on the round 240x240 TFT: only the circle shows.\nAdafruit_GC9A01A tft(17, 20, 21);   // CS, DC, RST\n\nvoid setup() {\n  tft.begin();\n  tft.fillScreen(GC9A01A_BLACK);\n  tft.drawCircle(120, 120, 110, GC9A01A_WHITE);\n  tft.setTextColor(GC9A01A_WHITE);\n  tft.setTextSize(3);\n  tft.setCursor(75, 108);\n  tft.print(\"10:09\");\n}\n\nvoid loop() {}\n"
+    }
+  }
+}

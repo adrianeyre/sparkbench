@@ -1,0 +1,128 @@
+{
+  "id": "generator-changeover-build",
+  "order": 1018,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": false }
+        },
+        {
+          "id": "generator",
+          "definitionId": "generator",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "running": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-changeover",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-changeover", "part": { "kind": "changeover-switch" } },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "mainsLive" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "mainsNeutral" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "generatorLive" },
+            "b": { "part": { "kind": "generator" }, "pin": "live" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "generatorNeutral" },
+            "b": { "part": { "kind": "generator" }, "pin": "neutral" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-house",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-changeover", "part": { "kind": "changeover-switch" } },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "mainsLive" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "mainsNeutral" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "generatorLive" },
+            "b": { "part": { "kind": "generator" }, "pin": "live" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-changeover",
+            "a": { "part": { "kind": "changeover-switch" }, "pin": "generatorNeutral" },
+            "b": { "part": { "kind": "generator" }, "pin": "neutral" }
+          },
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "changeover-switch" }, "pin": "loadLive" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "changeover-switch" }, "pin": "loadNeutral" }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.54 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["both-poles"],
+  "requires": ["missions/power-cut-lights"]
+}

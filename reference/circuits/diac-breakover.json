@@ -1,0 +1,203 @@
+{
+  "name": "diac-breakover",
+  "description": "DB3 DIAC (#272) on a ±40 V, 10 Hz sine through 10 kΩ: it breaks over at about 32 V and snaps back to about 26 V, both ways",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["v", "0"],
+        "voltage": 0,
+        "sine": {
+          "amplitude": 40,
+          "frequency": 10
+        }
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["v", "x"],
+        "resistance": 10000
+      },
+      {
+        "id": "D/r",
+        "component": "D",
+        "nodes": ["x", "D#a1"],
+        "kind": "resistor",
+        "resistance": 1
+      },
+      {
+        "id": "D/dfd",
+        "component": "D",
+        "nodes": ["D#a1", "D#df1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "D/dfz",
+        "component": "D",
+        "nodes": ["D#df2", "D#df1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 10,
+        "breakdownVoltage": 24
+      },
+      {
+        "id": "D/dfsqp",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#dfsq", "D#dfsn", "D#df2"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 0.5,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/dfsqn",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#dfsn", "D#dfsq", "0"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/dfsrgk",
+        "component": "D",
+        "nodes": ["D#dfsq", "0"],
+        "kind": "resistor",
+        "resistance": 20000
+      },
+      {
+        "id": "D/dfscgk",
+        "component": "D",
+        "nodes": ["D#dfsq", "0"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/dfscan",
+        "component": "D",
+        "nodes": ["D#df2", "D#dfsn"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/dfszt",
+        "component": "D",
+        "nodes": ["D#dfsq", "D#dfsn"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0,
+        "breakdownVoltage": 6.2
+      },
+      {
+        "id": "D/drd",
+        "component": "D",
+        "nodes": ["0", "D#dr1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "D/drz",
+        "component": "D",
+        "nodes": ["D#dr2", "D#dr1"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 10,
+        "breakdownVoltage": 24
+      },
+      {
+        "id": "D/drsqp",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#drsq", "D#drsn", "D#dr2"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 0.5,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/drsqn",
+        "component": "D",
+        "kind": "bjt",
+        "nodes": ["D#drsn", "D#drsq", "D#a1"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "D/drsrgk",
+        "component": "D",
+        "nodes": ["D#drsq", "D#a1"],
+        "kind": "resistor",
+        "resistance": 20000
+      },
+      {
+        "id": "D/drscgk",
+        "component": "D",
+        "nodes": ["D#drsq", "D#a1"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/drscan",
+        "component": "D",
+        "nodes": ["D#dr2", "D#drsn"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "D/drszt",
+        "component": "D",
+        "nodes": ["D#drsq", "D#drsn"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0,
+        "breakdownVoltage": 6.2
+      },
+      {
+        "id": "junction-leak:D#df2",
+        "kind": "resistor",
+        "nodes": ["D#df2", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#dfsn",
+        "kind": "resistor",
+        "nodes": ["D#dfsn", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#dr2",
+        "kind": "resistor",
+        "nodes": ["D#dr2", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:D#drsn",
+        "kind": "resistor",
+        "nodes": ["D#drsn", "0"],
+        "resistance": 1000000000
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.2,
+    "sampleInterval": 0.0005,
+    "nodes": ["x"]
+  },
+  "voltageFloor": 0.05,
+  "spiceReltol": 0.0001
+}

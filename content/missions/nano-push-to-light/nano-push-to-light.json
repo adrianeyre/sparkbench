@@ -1,0 +1,367 @@
+{
+  "id": "nano-push-to-light",
+  "order": 106,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "nano",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "e36"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "e37"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "e38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "e39"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "e40"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "e41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "e43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "e44"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "i41"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "i43"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "i44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "microcontroller"
+          },
+          "pin": "D13"
+        },
+        "to": {
+          "part": {
+            "kind": "microcontroller"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e10",
+            "2": "e14"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a14",
+            "cathode": "a15"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a10",
+          "to": "a30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b15",
+          "to": "a43"
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "any",
+        "reason": "button-not-wired",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "GND"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "button-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "GND"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e50",
+            "2": "e52",
+            "1b": "f50",
+            "2b": "f52"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j40",
+          "to": "j50"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a52",
+          "to": "b43"
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "led-dark",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "min": 0.002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    },
+    {
+      "id": "let-go",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "led-still-lit",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "max": 0.0002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["pull-up"]
+}

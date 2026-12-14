@@ -1,0 +1,712 @@
+{
+  "id": "haptic-door-lock",
+  "order": 410,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g50"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g49"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g48"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_DRV2605.h>\n\nconst int BUTTON = 2;  // to GND, with the pull-up on\nconst int LOCK = 9;    // through 1 k to the TIP120's base\nAdafruit_DRV2605 drv;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(LOCK, OUTPUT);\n  if (drv.begin()) {\n    Serial.println(\"Ready\");\n  } else {\n    Serial.println(\"No DRV2605\");\n  }\n  drv.selectLibrary(1);\n  drv.setMode(DRV2605_MODE_INTTRIG);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    drv.setWaveform(0, 1);  // a strong click\n    drv.setWaveform(1, 0);\n    drv.go();\n    Serial.println(\"Unlocked\");\n    digitalWrite(LOCK, HIGH);\n    delay(2000);\n    digitalWrite(LOCK, LOW);\n    Serial.println(\"Locked\");\n  }\n}\n"
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e6"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e8"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f6"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f8"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c14"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c10"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "switch",
+          "definitionId": "darlington-npn",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "base": {
+                "type": "hole",
+                "holeId": "a10"
+              },
+              "collector": {
+                "type": "hole",
+                "holeId": "a9"
+              },
+              "emitter": {
+                "type": "hole",
+                "holeId": "a8"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "press-b6",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b6"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d8",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn4"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a56",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a56"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp10"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-h21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "low-g20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d9"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sda-i43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a58"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "scl-i42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a57"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "logic-h39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a55"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "drive-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a14"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-haptic",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-drv2605",
+            "part": {
+              "kind": "drv2605-haptic"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sda-not-a4",
+            "a": {
+              "part": {
+                "kind": "drv2605-haptic"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scl-not-a5",
+            "a": {
+              "part": {
+                "kind": "drv2605-haptic"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "haptic-gnd",
+            "a": {
+              "part": {
+                "kind": "drv2605-haptic"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-found",
+            "text": "Ready"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "drv2605-haptic",
+          "boardId": "bb",
+          "pins": {
+            "vin": "c55",
+            "gnd": "c56",
+            "scl": "c57",
+            "sda": "c58",
+            "in": "c59",
+            "motorMinus": "g56",
+            "motorPlus": "g58"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "vibration-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "j58",
+            "negative": "j55"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i56",
+          "to": "i55"
+        }
+      ]
+    },
+    {
+      "id": "add-lock",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-drv2605",
+            "part": {
+              "kind": "drv2605-haptic"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sda-not-a4",
+            "a": {
+              "part": {
+                "kind": "drv2605-haptic"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scl-not-a5",
+            "a": {
+              "part": {
+                "kind": "drv2605-haptic"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "haptic-gnd",
+            "a": {
+              "part": {
+                "kind": "drv2605-haptic"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-lock",
+            "part": {
+              "kind": "solenoid-lock"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lock-to-plus",
+            "a": {
+              "part": {
+                "kind": "solenoid-lock"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lock-to-collector",
+            "a": {
+              "part": {
+                "kind": "solenoid-lock"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "darlington-npn"
+              },
+              "pin": "collector"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lock-diode",
+            "a": {
+              "part": {
+                "kind": "diode-1n4007"
+              },
+              "pin": "anode"
+            },
+            "b": {
+              "part": {
+                "kind": "solenoid-lock"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lock-current",
+            "part": {
+              "kind": "solenoid-lock"
+            },
+            "band": {
+              "min": 0.4
+            },
+            "tooLow": "lock-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "solenoid-lock",
+          "boardId": "bb",
+          "pins": {
+            "1": "j21",
+            "2": "j20"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "diode-1n4007",
+          "boardId": "bb",
+          "pins": {
+            "anode": "e9",
+            "cathode": "e13"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["haptics", "short-bursts"]
+}

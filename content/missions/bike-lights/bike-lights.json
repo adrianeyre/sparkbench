@@ -1,0 +1,312 @@
+{
+  "id": "bike-lights",
+  "order": 363,
+  "topic": "leds-and-diodes",
+  "requires": ["missions/laser-pointer"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "rear-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i34"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-d38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-rear",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flasher",
+            "part": {
+              "kind": "flashing-led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "flasher-backwards",
+            "a": {
+              "part": {
+                "kind": "flashing-led"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "flasher-dark",
+            "part": {
+              "kind": "flashing-led"
+            },
+            "band": {
+              "min": 0.008
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "flashing-led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "f34",
+            "cathode": "f35"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-front",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flasher",
+            "part": {
+              "kind": "flashing-led"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "flasher-backwards",
+            "a": {
+              "part": {
+                "kind": "flashing-led"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-star",
+            "part": {
+              "kind": "star-power-led"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "star-backwards",
+            "a": {
+              "part": {
+                "kind": "star-power-led"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "star-current",
+            "part": {
+              "kind": "star-power-led"
+            },
+            "band": {
+              "min": 0.2,
+              "max": 0.4
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "star-power-led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "c27",
+            "cathode": "c31"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "power-resistor-5w",
+          "boardId": "bb",
+          "pins": {
+            "1": "a38",
+            "2": "a34"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a27",
+          "to": "d34"
+        }
+      ]
+    }
+  ],
+  "deeper": ["flasher-chip", "power-resistor"]
+}

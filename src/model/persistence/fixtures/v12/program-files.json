@@ -1,0 +1,48 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 12,
+  "circuit": {
+    "boards": [
+      { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+    ],
+    "components": [
+      {
+        "id": "pico",
+        "definitionId": "pico-board",
+        "placement": { "type": "bench", "position": { "x": 0, "y": 0, "z": 0 } },
+        "rotation": 0,
+        "settings": {},
+        "program": [
+          {
+            "name": "main.py",
+            "text": "import blinker\n\nblinker.blink(25, 3)\n"
+          },
+          {
+            "name": "blinker.py",
+            "text": "from machine import Pin\nimport time\n\ndef blink(pin, times):\n    led = Pin(pin, Pin.OUT)\n    for _ in range(times):\n        led.toggle()\n        time.sleep(0.25)\n"
+          }
+        ],
+        "programLanguage": "python"
+      },
+      {
+        "id": "mcu",
+        "definitionId": "microcontroller",
+        "placement": { "type": "bench", "position": { "x": 0, "y": 0, "z": 80 } },
+        "rotation": 0,
+        "settings": {},
+        "program": [
+          {
+            "name": "main.cpp",
+            "text": "#include \"blink.h\"\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  blinkOnce(250);\n}\n"
+          },
+          { "name": "blink.h", "text": "#define LED 13\nvoid blinkOnce(int ms);\n" },
+          {
+            "name": "blink.cpp",
+            "text": "#include \"blink.h\"\n\nvoid blinkOnce(int ms) {\n  digitalWrite(LED, HIGH);\n  delay(ms);\n  digitalWrite(LED, LOW);\n  delay(ms);\n}\n"
+          }
+        ]
+      }
+    ],
+    "wires": []
+  }
+}

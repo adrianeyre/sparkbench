@@ -1,0 +1,770 @@
+{
+  "id": "coil-mistakes",
+  "type": "spot-the-fault",
+  "order": 158,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "questions": [
+    {
+      "id": "pump-diode-backwards",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "wall-adapter-12v",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "pump",
+              "definitionId": "peristaltic-pump",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "diode",
+              "definitionId": "diode-1n4007",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "c35"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "c31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": true
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-c30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp15"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-d35",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d35"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp38"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "low-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j33",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j33"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "diode"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    },
+    {
+      "id": "pump-switch-off",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "wall-adapter-12v",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "pump",
+              "definitionId": "peristaltic-pump",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "diode",
+              "definitionId": "diode-1n4007",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "c31"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "c35"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": false
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-c30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp15"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-d35",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d35"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp38"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "low-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j33",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j33"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "switch"
+      },
+      "fix": {
+        "type": "setting",
+        "setting": "on",
+        "value": true
+      }
+    },
+    {
+      "id": "pump-loose-lead",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "wall-adapter-12v",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "pump",
+              "definitionId": "peristaltic-pump",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "d32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "diode",
+              "definitionId": "diode-1n4007",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "c31"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "c35"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": true
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-c30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp15"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-d35",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d35"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp38"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "low-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j33",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j33"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "pump"
+      },
+      "fix": {
+        "type": "movePins",
+        "pins": {
+          "negative": "a31"
+        }
+      }
+    },
+    {
+      "id": "lock-diode-backwards",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "wall-adapter-12v",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "lock",
+              "definitionId": "solenoid-lock",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "diode",
+              "definitionId": "diode-1n4007",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "c35"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "c31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": true
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-c30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp12"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-d35",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d35"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp39"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "low-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j33",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j33"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "diode"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    }
+  ]
+}

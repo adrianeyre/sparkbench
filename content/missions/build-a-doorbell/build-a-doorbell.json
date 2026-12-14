@@ -1,0 +1,164 @@
+{
+  "id": "build-a-doorbell",
+  "order": 1007,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "transformer",
+          "definitionId": "transformer",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 95.24 } },
+          "rotation": 0,
+          "settings": { "primaryTurns": 230, "secondaryTurns": 12 }
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "e30" },
+              "2": { "type": "hole", "holeId": "e32" },
+              "1b": { "type": "hole", "holeId": "f30" },
+              "2b": { "type": "hole", "holeId": "f32" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "bell",
+          "definitionId": "electromagnet",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": { "resistance": 20 }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-primary",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "primary-live",
+            "a": { "part": { "kind": "transformer" }, "pin": "P1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "primary-neutral",
+            "a": { "part": { "kind": "transformer" }, "pin": "P2" },
+            "b": { "supply": "-" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "wire-the-bell",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "primary-live",
+            "a": { "part": { "kind": "transformer" }, "pin": "P1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "primary-neutral",
+            "a": { "part": { "kind": "transformer" }, "pin": "P2" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "secondary-to-button",
+            "a": { "part": { "kind": "transformer" }, "pin": "S1" },
+            "b": { "part": { "kind": "push-button" }, "pin": "1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "button-to-coil",
+            "a": { "part": { "kind": "push-button" }, "pin": "2" },
+            "b": { "part": { "kind": "electromagnet" }, "pin": "A" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-to-secondary",
+            "a": { "part": { "kind": "electromagnet" }, "pin": "B" },
+            "b": { "part": { "kind": "transformer" }, "pin": "S2" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "ring",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "primary-live",
+            "a": { "part": { "kind": "transformer" }, "pin": "P1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "primary-neutral",
+            "a": { "part": { "kind": "transformer" }, "pin": "P2" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "secondary-to-button",
+            "a": { "part": { "kind": "transformer" }, "pin": "S1" },
+            "b": { "part": { "kind": "push-button" }, "pin": "1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "button-to-coil",
+            "a": { "part": { "kind": "push-button" }, "pin": "2" },
+            "b": { "part": { "kind": "electromagnet" }, "pin": "A" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-to-secondary",
+            "a": { "part": { "kind": "electromagnet" }, "pin": "B" },
+            "b": { "part": { "kind": "transformer" }, "pin": "S2" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "bell-silent",
+            "part": { "kind": "electromagnet" },
+            "band": { "min": 0.3 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["bell-transformers"],
+  "requires": []
+}

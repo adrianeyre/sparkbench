@@ -1,0 +1,116 @@
+{
+  "id": "power-cut-lights",
+  "order": 1017,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-backup",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-backup", "part": { "kind": "battery-backup" } },
+          {
+            "type": "sameNet",
+            "reason": "no-backup",
+            "a": { "part": { "kind": "battery-backup" }, "pin": "live" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-backup",
+            "a": { "part": { "kind": "battery-backup" }, "pin": "neutral" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "not-charging",
+            "part": { "kind": "battery-backup" },
+            "band": { "min": 0.9 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-inverter",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-backup", "part": { "kind": "battery-backup" } },
+          {
+            "type": "sameNet",
+            "reason": "no-backup",
+            "a": { "part": { "kind": "battery-backup" }, "pin": "live" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-backup",
+            "a": { "part": { "kind": "battery-backup" }, "pin": "neutral" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "dcPositive" },
+            "b": { "part": { "kind": "battery-backup" }, "pin": "positive" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "dcNegative" },
+            "b": { "part": { "kind": "battery-backup" }, "pin": "negative" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "live" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-inverter",
+            "a": { "part": { "kind": "inverter" }, "pin": "neutral" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "N" }
+          },
+          {
+            "type": "exists",
+            "reason": "mains-on",
+            "part": { "kind": "mains-supply", "settings": { "on": { "oneOf": [false] } } },
+            "count": 1
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.54 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["always-on"],
+  "requires": ["missions/solar-roof-lamps"]
+}

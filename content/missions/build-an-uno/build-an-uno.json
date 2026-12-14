@@ -1,0 +1,880 @@
+{
+  "id": "build-an-uno",
+  "order": 373,
+  "topic": "logic-and-digital",
+  "requires": ["missions/pierce-oscillator-74hc04"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "chip",
+          "definitionId": "atmega328p-chip",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "e28"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "e29"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "f35"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "17": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "18": {
+                "type": "hole",
+                "holeId": "f32"
+              },
+              "19": {
+                "type": "hole",
+                "holeId": "f31"
+              },
+              "20": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "21": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "22": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "23": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "24": {
+                "type": "hole",
+                "holeId": "f26"
+              },
+              "25": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "26": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "27": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "28": {
+                "type": "hole",
+                "holeId": "f22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "clock": "crystal"
+          },
+          "program": "void setup() {\n  Serial.begin(9600);\n  Serial.println(\"Hello from a bare chip\");\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(250);\n  digitalWrite(13, LOW);\n  delay(250);\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "chip-reset-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "xtal1-c30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "xtal2-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e38"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "d13-h31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h40"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-pull-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "atmega328p-chip"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pull-up-not-on-reset",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "atmega328p-chip"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pull-up-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "+"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c37",
+            "2": "c41"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-clock",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "atmega328p-chip"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pull-up-not-on-reset",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "atmega328p-chip"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pull-up-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "needs-clock",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-clock",
+                "part": {
+                  "kind": "quartz-crystal"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-clock",
+                "part": {
+                  "kind": "ceramic-resonator"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-clock",
+                "part": {
+                  "kind": "crystal-oscillator"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "clock-not-on-xtal1",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "quartz-crystal"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "quartz-crystal"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "ceramic-resonator"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "crystal-oscillator"
+                  },
+                  "pin": "8"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "quartz-crystal",
+          "boardId": "bb",
+          "pins": {
+            "1": "a36",
+            "2": "a38"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d38",
+          "to": "d42"
+        }
+      ]
+    },
+    {
+      "id": "add-load-capacitors",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "atmega328p-chip"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pull-up-not-on-reset",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "atmega328p-chip"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pull-up-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "needs-clock",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-clock",
+                "part": {
+                  "kind": "quartz-crystal"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-clock",
+                "part": {
+                  "kind": "ceramic-resonator"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-clock",
+                "part": {
+                  "kind": "crystal-oscillator"
+                }
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "reason": "clock-not-on-xtal1",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "quartz-crystal"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "quartz-crystal"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "ceramic-resonator"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "clock-not-on-xtal1",
+                "a": {
+                  "part": {
+                    "kind": "crystal-oscillator"
+                  },
+                  "pin": "8"
+                },
+                "b": {
+                  "part": {
+                    "kind": "atmega328p-chip"
+                  },
+                  "pin": "9"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-load-capacitors",
+            "part": {
+              "kind": "ceramic-capacitor"
+            },
+            "count": 2
+          },
+          {
+            "type": "serialContains",
+            "reason": "chip-not-running",
+            "text": "Hello from a bare chip",
+            "part": {
+              "kind": "atmega328p-chip"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "led"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 1
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-on",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "max": 0.002
+                  },
+                  "window": 1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-off",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "min": 0.0005
+                  },
+                  "window": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ceramic-capacitor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a30",
+            "2": "a29"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "ceramic-capacitor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a42",
+            "2": "a43"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["what-else", "internal-clock"],
+  "programs": {
+    "chip": {
+      "c": "void setup() {\n  Serial.begin(9600);\n  Serial.println(\"Hello from a bare chip\");\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(250);\n  digitalWrite(13, LOW);\n  delay(250);\n}\n",
+      "python": "from machine import Pin\nimport time\n\nprint(\"Hello from a bare chip\")\nled = Pin(13, Pin.OUT)\nwhile True:\n    led.toggle()\n    time.sleep(0.25)\n"
+    }
+  }
+}

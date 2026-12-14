@@ -1,0 +1,95 @@
+{
+  "id": "ceiling-rose-lamp",
+  "order": 643,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "rose",
+          "definitionId": "ceiling-rose",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "switch",
+          "definitionId": "one-way-switch",
+          "placement": { "type": "bench", "position": { "x": 21.88, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 77.5, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "rose", "pinId": "L1" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "rose", "pinId": "N1" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "rose", "pinId": "E1" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "rose", "pinId": "L2" },
+          "to": { "type": "pin", "componentId": "switch", "pinId": "COM" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "rose", "pinId": "N2" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "rose", "pinId": "SL1" },
+          "to": { "type": "pin", "componentId": "switch", "pinId": "L1" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "rose", "pinId": "SL2" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        }
+      ]
+    }
+  }
+}

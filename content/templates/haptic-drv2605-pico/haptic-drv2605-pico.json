@@ -1,0 +1,366 @@
+{
+  "id": "haptic-drv2605-pico",
+  "order": 545,
+  "topic": "motors-and-movement",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import I2C, Pin\nimport time\nimport adafruit_drv2605\n\n# I2C(0): GP4 is SDA, GP5 is SCL. The DRV2605 is at 0x5A.\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\ndrv = adafruit_drv2605.DRV2605(i2c)\n\neffect = 1\nwhile True:\n    print(\"Effect\", effect)\n    drv.sequence[0] = adafruit_drv2605.Effect(effect)\n    drv.sequence[1] = adafruit_drv2605.Pause(0.2)\n    drv.sequence[2] = adafruit_drv2605.Effect(effect)\n    drv.play()\n    time.sleep(1.5)\n    effect = effect + 1 if effect < 20 else 1\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "haptic",
+          "definitionId": "drv2605-haptic",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "in": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "motorMinus": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "motorPlus": {
+                "type": "hole",
+                "holeId": "g44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "vibration-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "j44"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "j41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn35"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sda-a24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "scl-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "logic-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "m2-i42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

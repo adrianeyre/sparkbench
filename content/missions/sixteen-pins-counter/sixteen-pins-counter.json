@@ -1,0 +1,1139 @@
+{
+  "id": "sixteen-pins-counter",
+  "order": 331,
+  "topic": "logic-and-digital",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <Adafruit_MCP23X17.h>\n\n// The MCP23017 at 0x20 counts in binary on four LEDs on GPA0-GPA3.\n// A button on GPB0 (Pin 8), with the chip's own pull-up, starts the count again.\nAdafruit_MCP23X17 mcp;\nint count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!mcp.begin_I2C()) {\n    Serial.println(\"No MCP23017 found: check SDA, SCL, RESET and A0-A2.\");\n    while (1) { delay(10); }\n  }\n  for (int pin = 0; pin < 4; pin++) mcp.pinMode(pin, OUTPUT);\n  mcp.pinMode(8, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (mcp.digitalRead(8) == LOW) count = 0;\n  mcp.writeGPIOA(count);\n  Serial.print(\"Count: \");\n  Serial.println(count);\n  count = (count + 1) % 16;\n  delay(500);\n}\n"
+        },
+        {
+          "id": "pullup-sda",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a21"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "pullup-scl",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "restart",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e29"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led0-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i46"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i50"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led0",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j23"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j22"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "led1-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a49"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a53"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led1",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "led2-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f49"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f53"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led2",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "led3-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h55"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led3",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "key-c9",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c9"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-d17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g19"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-i19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-b18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn16"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "scl-d20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f30"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "scl-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sda-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "gpa0-h16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h46"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "gpa1-i15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c49"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "gpa2-h14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h49"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "gpa3-i13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j51"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "led0-a-g23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j50"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "led1-a-d28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d53"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "led2-a-d23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g53"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "led3-a-f25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f55"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-expander",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-expander",
+            "part": {
+              "kind": "mcp23017"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "expander-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "expander-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bus-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bus-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "address-not-set",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "a0"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "address-not-set",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "a1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "address-not-set",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "a2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "held-in-reset",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "reset"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mcp23017",
+          "boardId": "bb",
+          "pins": {
+            "gpb0": "e9",
+            "gpb1": "e10",
+            "gpb2": "e11",
+            "gpb3": "e12",
+            "gpb4": "e13",
+            "gpb5": "e14",
+            "gpb6": "e15",
+            "gpb7": "e16",
+            "vcc": "e17",
+            "gnd": "e18",
+            "nc1": "e19",
+            "scl": "e20",
+            "sda": "e21",
+            "nc2": "e22",
+            "a0": "f22",
+            "a1": "f21",
+            "a2": "f20",
+            "reset": "f19",
+            "intb": "f18",
+            "inta": "f17",
+            "gpa0": "f16",
+            "gpa1": "f15",
+            "gpa2": "f14",
+            "gpa3": "f13",
+            "gpa4": "f12",
+            "gpa5": "f11",
+            "gpa6": "f10",
+            "gpa7": "f9"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-expander",
+            "part": {
+              "kind": "mcp23017"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "expander-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "expander-not-powered",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bus-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bus-not-wired",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "address-not-set",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "a0"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "address-not-set",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "a1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "address-not-set",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "a2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "held-in-reset",
+            "a": {
+              "part": {
+                "kind": "mcp23017"
+              },
+              "pin": "reset"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-counting",
+            "text": "Count: 3"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-ports", "own-pull-ups"]
+}

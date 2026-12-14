@@ -1,0 +1,197 @@
+{
+  "name": "lm317-regulator-5v",
+  "description": "LM317 macro-model (#276): 12 V in, 240 Ω and 720 Ω set about 5 V into a 50 Ω load (its thermal-limit block left out: it only acts when hot)",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 12
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["out", "adj"],
+        "resistance": 240
+      },
+      {
+        "id": "R2",
+        "kind": "resistor",
+        "nodes": ["adj", "0"],
+        "resistance": 720
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 50
+      },
+      {
+        "id": "U1/iref",
+        "component": "U1",
+        "nodes": ["adj", "U1#ref"],
+        "kind": "currentSource",
+        "current": 0.00125
+      },
+      {
+        "id": "U1/rref",
+        "component": "U1",
+        "nodes": ["U1#ref", "adj"],
+        "kind": "resistor",
+        "resistance": 1000
+      },
+      {
+        "id": "U1/iq",
+        "component": "U1",
+        "nodes": ["in", "adj"],
+        "kind": "resistor",
+        "resistance": 200000
+      },
+      {
+        "id": "U1/gerr",
+        "component": "U1",
+        "nodes": ["out", "U1#s"],
+        "kind": "currentSource",
+        "current": 0,
+        "control": ["U1#ref", "out"],
+        "gain": 0.02
+      },
+      {
+        "id": "U1/rerr",
+        "component": "U1",
+        "nodes": ["U1#s", "out"],
+        "kind": "resistor",
+        "resistance": 1000
+      },
+      {
+        "id": "U1/dhi",
+        "component": "U1",
+        "nodes": ["U1#s", "out"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/dlo",
+        "component": "U1",
+        "nodes": ["out", "U1#s"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/vsd",
+        "component": "U1",
+        "nodes": ["U1#sv", "U1#s"],
+        "kind": "voltageSource",
+        "voltage": 1.55
+      },
+      {
+        "id": "U1/rsd",
+        "component": "U1",
+        "nodes": ["U1#sv", "U1#sd"],
+        "kind": "resistor",
+        "resistance": 100
+      },
+      {
+        "id": "U1/qdrv",
+        "component": "U1",
+        "kind": "bjt",
+        "nodes": ["in", "U1#sd", "U1#x"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 300,
+        "reverseBeta": 1
+      },
+      {
+        "id": "U1/rdrv",
+        "component": "U1",
+        "nodes": ["U1#x", "U1#b"],
+        "kind": "resistor",
+        "resistance": 10
+      },
+      {
+        "id": "U1/boff",
+        "component": "U1",
+        "nodes": ["U1#b", "out"],
+        "kind": "resistor",
+        "resistance": 1000000
+      },
+      {
+        "id": "U1/pass",
+        "component": "U1",
+        "kind": "bjt",
+        "nodes": ["in", "U1#b", "U1#e"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 200,
+        "reverseBeta": 1
+      },
+      {
+        "id": "U1/rsense",
+        "component": "U1",
+        "nodes": ["U1#e", "out"],
+        "kind": "resistor",
+        "resistance": 0.3
+      },
+      {
+        "id": "U1/limit",
+        "component": "U1",
+        "kind": "bjt",
+        "nodes": ["U1#b", "U1#e", "out"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 200,
+        "reverseBeta": 1
+      },
+      {
+        "id": "U1/vcap",
+        "component": "U1",
+        "nodes": ["in", "U1#cap"],
+        "kind": "voltageSource",
+        "voltage": 1.2
+      },
+      {
+        "id": "U1/dcap",
+        "component": "U1",
+        "nodes": ["U1#b", "U1#cap"],
+        "kind": "diode",
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/reverse",
+        "component": "U1",
+        "nodes": ["out", "in"],
+        "kind": "diode",
+        "saturationCurrent": 1e-12,
+        "emissionCoefficient": 1,
+        "seriesResistance": 1
+      }
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "definitionId": "regulator-lm317",
+        "ratedElement": "U1/pass",
+        "whenDamaged": "open",
+        "supplies": [
+          {
+            "pin": "input",
+            "node": "in",
+            "reference": "out",
+            "max": 40,
+            "maxReverse": 2,
+            "nameKey": "channel.input"
+          }
+        ]
+      }
+    ]
+  },
+  "op": true
+}

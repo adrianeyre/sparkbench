@@ -1,0 +1,559 @@
+{
+  "id": "make-it-removable",
+  "order": 404,
+  "topic": "555-timer",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "snap",
+          "definitionId": "battery-snap-9v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "battery": true
+          }
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "j27"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "j31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 68000
+          }
+        },
+        {
+          "id": "timing-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "c30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 0.00001
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "c27"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-link",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp2"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-link",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn3"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "vcc",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "r1-feed",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp22"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "discharge",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g31"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "trigger",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g32"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "ground",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "reset",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "led-return",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "socket",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-socket",
+            "part": {
+              "kind": "dip-ic-socket"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dip-ic-socket",
+          "boardId": "bb",
+          "pins": {
+            "1": "e30",
+            "2": "e31",
+            "3": "e32",
+            "4": "e33",
+            "5": "e34",
+            "6": "e35",
+            "7": "e36",
+            "8": "e37",
+            "9": "f37",
+            "10": "f36",
+            "11": "f35",
+            "12": "f34",
+            "13": "f33",
+            "14": "f32",
+            "15": "f31",
+            "16": "f30"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "chip",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-socket",
+            "part": {
+              "kind": "dip-ic-socket"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "timer-555"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-in-socket",
+            "a": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "dip-ic-socket"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "led"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 2
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-on",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "max": 0.003
+                  },
+                  "window": 2
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-off",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "min": 0.0005
+                  },
+                  "window": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "timer-555",
+          "boardId": "bb",
+          "pins": {
+            "1": "e30",
+            "2": "e31",
+            "3": "e32",
+            "4": "e33",
+            "5": "f33",
+            "6": "f32",
+            "7": "f31",
+            "8": "f30"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "terminals",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-socket",
+            "part": {
+              "kind": "dip-ic-socket"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "timer-555"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-in-socket",
+            "a": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "dip-ic-socket"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "needs-terminal",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-terminal",
+                "part": {
+                  "kind": "screw-terminal-2"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-terminal",
+                "part": {
+                  "kind": "screw-terminal-3"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-terminal",
+                "part": {
+                  "kind": "jst-xh-leads"
+                }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "terminal-not-on-supply",
+            "a": {
+              "part": {
+                "kind": "screw-terminal-2"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "terminal-not-on-supply",
+            "a": {
+              "part": {
+                "kind": "screw-terminal-2"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "screw-terminal-2",
+          "boardId": "bb",
+          "pins": {
+            "1": "a10",
+            "2": "a12"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b10",
+          "to": "bp8"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b12",
+          "to": "bn10"
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-sockets", "terminals"]
+}

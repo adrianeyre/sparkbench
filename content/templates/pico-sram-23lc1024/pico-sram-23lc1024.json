@@ -1,0 +1,402 @@
+{
+  "id": "pico-sram-23lc1024",
+  "order": 365,
+  "topic": "logic-and-digital",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "c25"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "from machine import Pin, SPI\n\n# A 23LC1024: 128 KB of memory on SPI 0, CS on GP17.\nspi = SPI(0, baudrate=1000000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\ncs = Pin(17, Pin.OUT, value=1)\n\ndef write(address, data):\n    cs.value(0)\n    spi.write(bytes([0x02, address >> 16, (address >> 8) & 0xFF, address & 0xFF]))\n    spi.write(data)\n    cs.value(1)\n\ndef read(address, count):\n    cs.value(0)\n    spi.write(bytes([0x03, address >> 16, (address >> 8) & 0xFF, address & 0xFF]))\n    data = spi.read(count)\n    cs.value(1)\n    return data\n\nwrite(0x100, b'Hello, SRAM!')\nprint(read(0x100, 12))\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "sram",
+          "definitionId": "sram-23lc1024",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e21"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f21"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f20"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "cs-a20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "miso-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-b23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn35"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "mosi-h23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sck-h22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "v3-g21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g20"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "v3-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

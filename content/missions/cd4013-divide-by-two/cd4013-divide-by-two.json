@@ -1,0 +1,979 @@
+{
+  "id": "cd4013-divide-by-two",
+  "order": 353,
+  "topic": "logic-and-digital",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "clock",
+          "definitionId": "timer-555",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e16"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e17"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e18"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e19"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f19"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f18"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f17"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "clock-r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g17"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "clock-r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i22"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i18"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 6800
+          }
+        },
+        {
+          "id": "clock-c",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a16"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 0.00001
+          }
+        },
+        {
+          "id": "half-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "half-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "q1-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "q1-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j32"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "q2-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f45"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "q2-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-d16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn11"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "clock-thr-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j18"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "clock-out-a18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp13"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp15"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp17"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp36"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "clock-dis-h17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h22"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "half-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "q2-g38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g45"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "half-led-a-d32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d34"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "q1-led-a-g32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "q2-led-a-h36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h49"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-flip-flop",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flip-flop",
+            "part": {
+              "kind": "cd4013-flip-flop"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "clock-not-on-clk",
+            "a": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-feedback",
+            "a": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "5"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "led",
+                  "settings": {
+                    "colour": {
+                      "oneOf": ["red"]
+                    }
+                  }
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 3
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-on",
+                  "part": {
+                    "kind": "led",
+                    "settings": {
+                      "colour": {
+                        "oneOf": ["red"]
+                      }
+                    }
+                  },
+                  "band": {
+                    "max": 0.002
+                  },
+                  "window": 3
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-off",
+                  "part": {
+                    "kind": "led",
+                    "settings": {
+                      "colour": {
+                        "oneOf": ["red"]
+                      }
+                    }
+                  },
+                  "band": {
+                    "min": 0.0005
+                  },
+                  "window": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "cd4013-flip-flop",
+          "boardId": "bb",
+          "pins": {
+            "1": "e25",
+            "2": "e26",
+            "3": "e27",
+            "4": "e28",
+            "5": "e29",
+            "6": "e30",
+            "7": "e31",
+            "8": "f31",
+            "9": "f30",
+            "10": "f29",
+            "11": "f28",
+            "12": "f27",
+            "13": "f26",
+            "14": "f25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b26",
+          "to": "b29"
+        }
+      ]
+    },
+    {
+      "id": "add-counter",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flip-flop",
+            "part": {
+              "kind": "cd4013-flip-flop"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "clock-not-on-clk",
+            "a": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-feedback",
+            "a": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-counter",
+            "part": {
+              "kind": "cd4040-counter"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "counter-not-on-q",
+            "a": {
+              "part": {
+                "kind": "cd4013-flip-flop"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "cd4040-counter"
+              },
+              "pin": "10"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "led",
+                  "settings": {
+                    "colour": {
+                      "oneOf": ["green"]
+                    }
+                  }
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 5
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-on",
+                  "part": {
+                    "kind": "led",
+                    "settings": {
+                      "colour": {
+                        "oneOf": ["green"]
+                      }
+                    }
+                  },
+                  "band": {
+                    "max": 0.002
+                  },
+                  "window": 5
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "never-off",
+                  "part": {
+                    "kind": "led",
+                    "settings": {
+                      "colour": {
+                        "oneOf": ["green"]
+                      }
+                    }
+                  },
+                  "band": {
+                    "min": 0.0005
+                  },
+                  "window": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "cd4040-counter",
+          "boardId": "bb",
+          "pins": {
+            "1": "f44",
+            "2": "f43",
+            "3": "f42",
+            "4": "f41",
+            "5": "f40",
+            "6": "f39",
+            "7": "f38",
+            "8": "f37",
+            "9": "e37",
+            "10": "e38",
+            "11": "e39",
+            "12": "e40",
+            "13": "e41",
+            "14": "e42",
+            "15": "e43",
+            "16": "e44"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["toggle"]
+}

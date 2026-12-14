@@ -1,0 +1,3 @@
+# Variable time steps with fixed-interval output sampling
+
+Transient simulation uses variable internal time steps. It integrates with the trapezoidal method, falls back to backward Euler around sudden jumps, and forces step points at source edges, PWM transitions and digital events. Results are sampled at fixed simulated-time intervals for instruments and the 3D view. A fixed step can't show a 1 kHz 555 and a multi-second RC charge in the same run without being far too slow or far too inaccurate. Step control is itself deterministic, so this stays within [ADR-0003](0003-determinism-and-tolerance-bands.md).

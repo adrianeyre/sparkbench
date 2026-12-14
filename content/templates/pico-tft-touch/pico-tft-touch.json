@@ -1,0 +1,516 @@
+{
+  "id": "pico-tft-touch",
+  "order": 467,
+  "topic": "screens-and-displays",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "from machine import Pin, SPI\nimport ili9341, xpt2046\nimport time\n\n# The 2.4\" TFT and its touch panel share SPI 0 (GP18, GP19, GP16).\nspi = SPI(0, baudrate=10000000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\ndisplay = ili9341.Display(spi, Pin(17), Pin(20), Pin(21))\ntouch = xpt2046.Touch(spi, Pin(22))\n\ndisplay.clear(0)\ndisplay.text('Touch me', 10, 10, ili9341.color565(255, 255, 255))\nwhile True:\n    point = touch.get_touch()\n    if point:\n        x, y = point\n        display.fill_circle(x, y, 6, ili9341.color565(255, 220, 0))\n        print(x, y)\n    time.sleep(0.02)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "tft",
+          "definitionId": "tft-ili9341",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a15"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a16"
+              },
+              "cs": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "res": {
+                "type": "hole",
+                "holeId": "a18"
+              },
+              "dc": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "mosi": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "led": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "miso": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "tclk": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "tcs": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "tdin": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "tdo": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "tirq": {
+                "type": "hole",
+                "holeId": "a28"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "v3-c15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v3-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-e16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn7"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "cs-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "res-d18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "dc-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "mosi-e20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e26"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "mosi-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "sck-e21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e24"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "sck-c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "miso-d23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d27"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "miso-e27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "tcs-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

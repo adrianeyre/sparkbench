@@ -1,0 +1,957 @@
+{
+  "id": "vfd-kitchen-timer",
+  "order": 155,
+  "topic": "screens-and-displays",
+  "requires": ["missions/nixie-clock"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// A kitchen timer's last digit on a VFD tube: it counts the seconds.\n// The grid and each anode glow when they're well above the filament.\nconst int anodes[7] = {2, 3, 4, 5, 6, 7, 8};   // a to g\nconst byte shapes[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\n\nvoid setup() {\n  for (int i = 0; i < 7; i++) pinMode(anodes[i], OUTPUT);\n  pinMode(9, OUTPUT);\n  digitalWrite(9, HIGH);   // the grid lets the glow through\n}\n\nvoid loop() {\n  for (int n = 0; n < 10; n++) {\n    for (int s = 0; s < 7; s++) digitalWrite(anodes[s], (shapes[n] >> s) & 1);\n    delay(1000);\n  }\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f47"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "grid-h21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "g-i22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "f-i23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i40"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "e-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "d-i25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i38"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "c-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "b-i27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "a-h28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-tube",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tube",
+            "part": {
+              "kind": "vfd-tube"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "grid"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "a"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "b"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "c"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "d"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "e"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "g"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "vfd-tube",
+          "boardId": "bb",
+          "pins": {
+            "f1": "f33",
+            "grid": "f34",
+            "a": "f35",
+            "b": "f36",
+            "c": "f37",
+            "d": "f38",
+            "e": "f39",
+            "f": "f40",
+            "g": "f41",
+            "dp": "f42",
+            "f2": "f43"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-filament",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tube",
+            "part": {
+              "kind": "vfd-tube"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "grid"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "a"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "b"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "c"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "d"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "e"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "g"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "filament-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            },
+            "to": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f2"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "g47",
+            "2": "g43"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tube",
+            "part": {
+              "kind": "vfd-tube"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "grid"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "a"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "b"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "c"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "d"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "e"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tube-not-wired",
+            "a": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "g"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "filament-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            },
+            "to": {
+              "part": {
+                "kind": "vfd-tube"
+              },
+              "pin": "f2"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "tube-dark",
+            "text": "0",
+            "part": {
+              "kind": "vfd-tube"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["how-it-glows"]
+}

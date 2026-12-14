@@ -1,0 +1,402 @@
+{
+  "id": "scrapyard-crane",
+  "order": 370,
+  "topic": "motors-and-movement",
+  "requires": ["missions/sweep-a-hobby-servo"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// D8 drives the electromagnet module's S: HIGH holds the puck, LOW lets it drop.\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(8, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(8, HIGH);\n  Serial.println(\"Holding\");\n  delay(2000);\n  digitalWrite(8, LOW);\n  Serial.println(\"Dropped\");\n  delay(1000);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "d8-c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-e23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-c22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-magnet",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-magnet",
+            "part": {
+              "kind": "electromagnet-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "s-not-on-d8",
+            "a": {
+              "part": {
+                "kind": "electromagnet-module"
+              },
+              "pin": "s"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "electromagnet-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-holding",
+            "text": "Holding"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "electromagnet-module",
+          "boardId": "bb",
+          "pins": {
+            "s": "a24",
+            "vcc": "a23",
+            "gnd": "a22"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "drop-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-magnet",
+            "part": {
+              "kind": "electromagnet-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "s-not-on-d8",
+            "a": {
+              "part": {
+                "kind": "electromagnet-module"
+              },
+              "pin": "s"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "electromagnet-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-dropped",
+            "text": "Dropped"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["flyback"]
+}

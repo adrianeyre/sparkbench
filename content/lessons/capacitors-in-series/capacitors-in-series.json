@@ -1,0 +1,126 @@
+{
+  "id": "capacitors-in-series",
+  "order": 6,
+  "topic": "capacitors",
+  "requires": [],
+  "deeper": ["reciprocals"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a29" },
+              "2": { "type": "hole", "holeId": "a31" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "on": false }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "d31" },
+              "2": { "type": "hole", "holeId": "d35" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 10000 }
+        },
+        {
+          "id": "c1",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "f29" },
+              "negative": { "type": "hole", "holeId": "f30" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "capacitance": 0.0001 }
+        },
+        {
+          "id": "c2",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "f32" },
+              "negative": { "type": "hole", "holeId": "f33" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "capacitance": 0.0001 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-e29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp21" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "top-i29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "i29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "e35" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "mid-i30",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "i30" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "i32" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-j33",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j33" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn27" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  }
+}

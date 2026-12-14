@@ -1,0 +1,204 @@
+{
+  "id": "power-a-breadboard-mb102",
+  "order": 398,
+  "topic": "power-supplies-and-batteries",
+  "requires": ["missions/boost-and-buck"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "mb102-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "tp1": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "tp2": {
+                "type": "hole",
+                "holeId": "tp2"
+              },
+              "tn1": {
+                "type": "hole",
+                "holeId": "tn1"
+              },
+              "tn2": {
+                "type": "hole",
+                "holeId": "tn2"
+              },
+              "bn1": {
+                "type": "hole",
+                "holeId": "bn1"
+              },
+              "bn2": {
+                "type": "hole",
+                "holeId": "bn2"
+              },
+              "bp1": {
+                "type": "hole",
+                "holeId": "bp1"
+              },
+              "bp2": {
+                "type": "hole",
+                "holeId": "bp2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mb102",
+            "part": {
+              "kind": "mb102-module"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-dark",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.01
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "three-volts",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mb102",
+            "part": {
+              "kind": "mb102-module"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "still-five-volts",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.007,
+              "min": 0.002
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["inside"]
+}

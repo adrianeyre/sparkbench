@@ -1,0 +1,867 @@
+{
+  "id": "build-a-night-light",
+  "order": 6,
+  "topic": "sensors",
+  "requires": ["missions/charge-a-capacitor"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 4,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i13"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i17"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 47000
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g17"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g21"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "white"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j13"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "ldr-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "emitter-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn16"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-ldr",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-ldr",
+            "part": {
+              "kind": "ldr"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "ldr-not-in-divider",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ldr-not-in-divider",
+                    "a": {
+                      "part": {
+                        "kind": "ldr"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 20000
+                          }
+                        }
+                      },
+                      "pin": "2"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ldr-not-in-divider",
+                    "a": {
+                      "part": {
+                        "kind": "ldr"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "ldr-not-in-divider",
+                    "a": {
+                      "part": {
+                        "kind": "ldr"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "resistor",
+                        "settings": {
+                          "resistance": {
+                            "min": 20000
+                          }
+                        }
+                      },
+                      "pin": "2"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "ldr-not-in-divider",
+                    "a": {
+                      "part": {
+                        "kind": "ldr"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ldr",
+          "boardId": "bb",
+          "pins": {
+            "1": "h17",
+            "2": "h19"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-transistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-ldr",
+                "part": {
+                  "kind": "ldr"
+                }
+              },
+              {
+                "type": "any",
+                "reason": "ldr-not-in-divider",
+                "checks": [
+                  {
+                    "type": "all",
+                    "checks": [
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "1"
+                        },
+                        "b": {
+                          "part": {
+                            "kind": "resistor",
+                            "settings": {
+                              "resistance": {
+                                "min": 20000
+                              }
+                            }
+                          },
+                          "pin": "2"
+                        }
+                      },
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "2"
+                        },
+                        "b": {
+                          "supply": "-"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "all",
+                    "checks": [
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "2"
+                        },
+                        "b": {
+                          "part": {
+                            "kind": "resistor",
+                            "settings": {
+                              "resistance": {
+                                "min": 20000
+                              }
+                            }
+                          },
+                          "pin": "2"
+                        }
+                      },
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "1"
+                        },
+                        "b": {
+                          "supply": "-"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 5000,
+                        "max": 20000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 2000
+                      }
+                    }
+                  },
+                  "pin": "1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "npn-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "f20",
+            "base": "f21",
+            "collector": "f22"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-in-light",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-ldr",
+                "part": {
+                  "kind": "ldr"
+                }
+              },
+              {
+                "type": "any",
+                "reason": "ldr-not-in-divider",
+                "checks": [
+                  {
+                    "type": "all",
+                    "checks": [
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "1"
+                        },
+                        "b": {
+                          "part": {
+                            "kind": "resistor",
+                            "settings": {
+                              "resistance": {
+                                "min": 20000
+                              }
+                            }
+                          },
+                          "pin": "2"
+                        }
+                      },
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "2"
+                        },
+                        "b": {
+                          "supply": "-"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "all",
+                    "checks": [
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "2"
+                        },
+                        "b": {
+                          "part": {
+                            "kind": "resistor",
+                            "settings": {
+                              "resistance": {
+                                "min": 20000
+                              }
+                            }
+                          },
+                          "pin": "2"
+                        }
+                      },
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "1"
+                        },
+                        "b": {
+                          "supply": "-"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 5000,
+                        "max": 20000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 2000
+                      }
+                    }
+                  },
+                  "pin": "1"
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.001
+            },
+            "reason": "led-in-light",
+            "tooHigh": "led-on-in-light",
+            "settle": 0.005
+          }
+        ]
+      }
+    },
+    {
+      "id": "make-dark",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-ldr",
+                "part": {
+                  "kind": "ldr"
+                }
+              },
+              {
+                "type": "any",
+                "reason": "ldr-not-in-divider",
+                "checks": [
+                  {
+                    "type": "all",
+                    "checks": [
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "1"
+                        },
+                        "b": {
+                          "part": {
+                            "kind": "resistor",
+                            "settings": {
+                              "resistance": {
+                                "min": 20000
+                              }
+                            }
+                          },
+                          "pin": "2"
+                        }
+                      },
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "2"
+                        },
+                        "b": {
+                          "supply": "-"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "all",
+                    "checks": [
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "2"
+                        },
+                        "b": {
+                          "part": {
+                            "kind": "resistor",
+                            "settings": {
+                              "resistance": {
+                                "min": 20000
+                              }
+                            }
+                          },
+                          "pin": "2"
+                        }
+                      },
+                      {
+                        "type": "sameNet",
+                        "reason": "ldr-not-in-divider",
+                        "a": {
+                          "part": {
+                            "kind": "ldr"
+                          },
+                          "pin": "1"
+                        },
+                        "b": {
+                          "supply": "-"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 5000,
+                        "max": 20000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-led",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 2000
+                      }
+                    }
+                  },
+                  "pin": "1"
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "reason": "led-in-dark",
+            "tooLow": "still-light",
+            "settle": 0.005
+          }
+        ]
+      }
+    }
+  ],
+  "deeper": ["how-it-switches"]
+}

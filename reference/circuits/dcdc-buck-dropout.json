@@ -1,0 +1,61 @@
+{
+  "name": "dcdc-buck-dropout",
+  "description": "LM2596 buck module (#246) in dropout: 6 V in through 0.05 Ω, set to 5 V, into a 5 Ω load; its output follows its input less the dropout",
+  "op": true,
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 6,
+        "seriesResistance": 0.05
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 5
+      },
+      {
+        "id": "U1/input",
+        "component": "U1",
+        "nodes": ["in", "0"],
+        "kind": "currentSource",
+        "current": 0.753565492
+      },
+      {
+        "id": "U1/output",
+        "component": "U1",
+        "nodes": ["U1#o", "0"],
+        "kind": "voltageSource",
+        "voltage": 4.46228123,
+        "seriesResistance": 0.05
+      },
+      {
+        "id": "U1/enable",
+        "component": "U1",
+        "nodes": ["U1#o", "out"],
+        "kind": "switch",
+        "closed": true
+      },
+      {
+        "id": "U1/ledResistor",
+        "component": "U1",
+        "nodes": ["in", "U1#led"],
+        "kind": "resistor",
+        "resistance": 4700
+      },
+      {
+        "id": "U1/led",
+        "component": "U1",
+        "nodes": ["U1#led", "0"],
+        "kind": "diode",
+        "saturationCurrent": 3.350183788066714e-17,
+        "emissionCoefficient": 2,
+        "seriesResistance": 2
+      }
+    ]
+  }
+}

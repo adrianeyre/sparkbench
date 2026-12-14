@@ -1,0 +1,315 @@
+{
+  "id": "musical-card",
+  "order": 101,
+  "topic": "sound-and-music",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 3
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-chip",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "melody-ic"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "chip-power",
+            "a": {
+              "part": {
+                "kind": "melody-ic"
+              },
+              "pin": "vdd"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "chip-ground",
+            "a": {
+              "part": {
+                "kind": "melody-ic"
+              },
+              "pin": "vss"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "melody-ic",
+          "boardId": "bb",
+          "pins": {
+            "out": "e31",
+            "vdd": "e32",
+            "vss": "e33"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-piezo",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "melody-ic"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "chip-power",
+            "a": {
+              "part": {
+                "kind": "melody-ic"
+              },
+              "pin": "vdd"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "chip-ground",
+            "a": {
+              "part": {
+                "kind": "melody-ic"
+              },
+              "pin": "vss"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-piezo",
+            "part": {
+              "kind": "piezo-disc"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "piezo-not-on-out",
+            "a": {
+              "part": {
+                "kind": "piezo-disc"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "melody-ic"
+              },
+              "pin": "out"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "voltage",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "piezo-disc"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.1
+              },
+              {
+                "type": "not",
+                "reason": "no-sound",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "no-sound",
+                  "part": {
+                    "kind": "piezo-disc"
+                  },
+                  "band": {
+                    "max": 2.5
+                  },
+                  "window": 0.1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "stuck-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "stuck-on",
+                  "part": {
+                    "kind": "piezo-disc"
+                  },
+                  "band": {
+                    "min": 0.5
+                  },
+                  "window": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "piezo-disc",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a31",
+            "negative": "a34"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["low-power"]
+}

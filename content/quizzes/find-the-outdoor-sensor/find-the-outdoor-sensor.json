@@ -1,0 +1,186 @@
+{
+  "id": "find-the-outdoor-sensor",
+  "type": "find-the-part",
+  "order": 193,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "anemometer",
+          "definitionId": "anemometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "a46"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "a45"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "vane",
+          "definitionId": "wind-vane",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "d26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "gauge",
+          "definitionId": "rain-gauge",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "a7"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "a6"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "camera",
+          "definitionId": "ov7670-camera",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 116,
+              "y": 0,
+              "z": -13
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "turbidity",
+          "definitionId": "turbidity-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "out": {
+                "type": "hole",
+                "holeId": "a60"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a61"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a62"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "camera-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "anemometer",
+      "answer": "anemometer"
+    },
+    {
+      "id": "wind-vane",
+      "answer": "vane"
+    },
+    {
+      "id": "rain-gauge",
+      "answer": "gauge"
+    },
+    {
+      "id": "ov7670-camera",
+      "answer": "camera"
+    },
+    {
+      "id": "turbidity-sensor",
+      "answer": "turbidity"
+    }
+  ]
+}

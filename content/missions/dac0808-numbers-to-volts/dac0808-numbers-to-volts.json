@@ -1,0 +1,992 @@
+{
+  "id": "dac0808-numbers-to-volts",
+  "order": 166,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/adc0804-voltmeter"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g48"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c34"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// A DAC0808 turns the number on D9 (A1, the MSB) down to D2 (A8) into a current;\n// the op-amp turns that into a voltage, read back on A0.\nvoid setup() {\n  Serial.begin(9600);\n  for (int pin = 2; pin <= 9; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid writeDac(int value) {\n  for (int bit = 0; bit < 8; bit++) {\n    digitalWrite(2 + bit, (value >> bit) & 1);\n  }\n}\n\nvoid loop() {\n  writeDac(255);\n  delay(200);\n  int out = analogRead(A0);\n  Serial.print(\"255 makes about \");\n  Serial.print((out * 50L + 511) / 1023);\n  Serial.println(\" tenths of a volt\");\n  delay(500);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp15"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn16"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "d7-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "d6-c22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b44"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "d5-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "d4-c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "d3-g24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b41"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "d2-g23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "d1-g22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "d0-g21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i37"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "out-h31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h45"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-dac",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-dac",
+            "part": {
+              "kind": "dac0808"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-not-powered",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "13"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-not-powered",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-no-vee",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "10"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "9"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "8"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "6"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "5"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "dac-no-reference",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 2
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dac0808",
+          "boardId": "bb",
+          "pins": {
+            "1": "e17",
+            "2": "e18",
+            "3": "e19",
+            "4": "e20",
+            "5": "e21",
+            "6": "e22",
+            "7": "e23",
+            "8": "e24",
+            "9": "f24",
+            "10": "f23",
+            "11": "f22",
+            "12": "f21",
+            "13": "f20",
+            "14": "f19",
+            "15": "f18",
+            "16": "f17"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "g30",
+            "2": "g26"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a27",
+            "2": "a31"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b20",
+          "to": "b30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h20",
+          "to": "h30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i19",
+          "to": "i26"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h18",
+          "to": "d27"
+        }
+      ]
+    },
+    {
+      "id": "add-op-amp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-dac",
+            "part": {
+              "kind": "dac0808"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-not-powered",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "13"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-not-powered",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-no-vee",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "10"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "9"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "8"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "6"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dac-data-not-wired",
+            "a": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "5"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "dac-no-reference",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 2
+          },
+          {
+            "type": "sameNet",
+            "reason": "op-amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "op-amp"
+              },
+              "pin": "inm"
+            },
+            "b": {
+              "part": {
+                "kind": "dac0808"
+              },
+              "pin": "4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "op-amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "op-amp"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "op-amp-not-wired",
+            "a": {
+              "part": {
+                "kind": "op-amp"
+              },
+              "pin": "vneg"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-voltage",
+            "text": "about 25 tenths"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "op-amp",
+          "boardId": "bb",
+          "pins": {
+            "null1": "e29",
+            "inm": "e30",
+            "inp": "e31",
+            "vneg": "e32",
+            "null2": "f32",
+            "out": "f31",
+            "vpos": "f30",
+            "nc": "f29"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i27",
+            "2": "i31"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d30",
+          "to": "f27"
+        }
+      ]
+    }
+  ],
+  "deeper": ["current-output", "op-amp-converter"],
+  "programs": {
+    "board": {
+      "c": "// A DAC0808 turns the number on D9 (A1, the MSB) down to D2 (A8) into a current;\n// the op-amp turns that into a voltage, read back on A0.\nvoid setup() {\n  Serial.begin(9600);\n  for (int pin = 2; pin <= 9; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid writeDac(int value) {\n  for (int bit = 0; bit < 8; bit++) {\n    digitalWrite(2 + bit, (value >> bit) & 1);\n  }\n}\n\nvoid loop() {\n  writeDac(255);\n  delay(200);\n  int out = analogRead(A0);\n  Serial.print(\"255 makes about \");\n  Serial.print((out * 50L + 511) / 1023);\n  Serial.println(\" tenths of a volt\");\n  delay(500);\n}\n"
+    }
+  }
+}

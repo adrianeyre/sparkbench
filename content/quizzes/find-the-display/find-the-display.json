@@ -1,0 +1,433 @@
+{
+  "id": "find-the-display",
+  "type": "find-the-part",
+  "order": 119,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "lcd",
+          "definitionId": "lcd-1602-i2c",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a12"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a13"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "oled",
+          "definitionId": "oled-screen",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "i53"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "i52"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "i51"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "i50"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "tft",
+          "definitionId": "tft-st7735",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "i21"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "cs": {
+                "type": "hole",
+                "holeId": "i19"
+              },
+              "res": {
+                "type": "hole",
+                "holeId": "i18"
+              },
+              "dc": {
+                "type": "hole",
+                "holeId": "i17"
+              },
+              "mosi": {
+                "type": "hole",
+                "holeId": "i16"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "i15"
+              },
+              "led": {
+                "type": "hole",
+                "holeId": "i14"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "matrix",
+          "definitionId": "max7219-matrix",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "i41"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "mosi": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "cs": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "vccOut": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "gndOut": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "dout": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "csOut": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "sckOut": {
+                "type": "hole",
+                "holeId": "i29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "ring",
+          "definitionId": "led-ring-12",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "din": {
+                "type": "hole",
+                "holeId": "a47"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a48"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a49"
+              },
+              "dout": {
+                "type": "hole",
+                "holeId": "a50"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn6"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn47"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g53",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g53"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-c13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp6"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp8"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-c48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp47"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g52",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g52"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "lcd-1602-i2c",
+      "answer": "lcd"
+    },
+    {
+      "id": "oled-screen",
+      "answer": "oled"
+    },
+    {
+      "id": "tft-st7735",
+      "answer": "tft"
+    },
+    {
+      "id": "max7219-matrix",
+      "answer": "matrix"
+    },
+    {
+      "id": "led-ring-12",
+      "answer": "ring"
+    }
+  ]
+}

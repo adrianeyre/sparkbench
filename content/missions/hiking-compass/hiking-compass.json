@@ -1,0 +1,1149 @@
+{
+  "id": "hiking-compass",
+  "order": 338,
+  "topic": "sensors",
+  "requires": ["missions/burglar-alarm-radar-and-shake"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_ADXL345_U.h>\n#include <QMC5883LCompass.h>\n\n// A hiking compass: the ADXL345 checks it is held level (green LED on 12),\n// and the QMC5883L finds north (red LED on 13).\nAdafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified(12345);\nQMC5883LCompass compass;\nbool haveAccel = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n  haveAccel = accel.begin();\n  compass.init();\n}\n\nvoid loop() {\n  // Level within about 5 degrees: X and Y feel almost none of gravity.\n  bool level = false;\n  if (haveAccel) {\n    sensors_event_t event;\n    accel.getEvent(&event);\n    level = abs(event.acceleration.x) < 0.9 && abs(event.acceleration.y) < 0.9;\n  }\n  compass.read();\n  int a = compass.getAzimuth();\n  if (a < 0) {\n    a += 360;\n  }\n  Serial.print(level ? \"Level   \" : \"Tilted  \");\n  Serial.print(\"Heading \");\n  Serial.println(a);\n  digitalWrite(12, level);\n  // Only trust the heading while the compass is level.\n  digitalWrite(13, level && (a < 20 || a > 340));\n  delay(250);\n}\n"
+        },
+        {
+          "id": "green-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "green",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j40"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "red-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d47"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d43"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "red",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "north-b18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b47"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "scl-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "v5-b29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-a31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "level-i18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g42"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "green-a-h40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h46"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-accel",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-accel",
+            "part": {
+              "kind": "adxl345-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "not-level",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "adxl345-module",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "c41",
+            "vcc": "c40",
+            "cs": "c39",
+            "int1": "c38",
+            "int2": "c37",
+            "sdo": "c36",
+            "sda": "c35",
+            "scl": "c34"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b35",
+          "to": "g35"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b34",
+          "to": "g36"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a40",
+          "to": "h38"
+        }
+      ]
+    },
+    {
+      "id": "add-compass",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-accel",
+            "part": {
+              "kind": "adxl345-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-compass",
+            "part": {
+              "kind": "compass-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-west",
+            "text": "Heading 270",
+            "part": {
+              "kind": "microcontroller"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "north-while-west",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "compass-module",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "i38",
+            "gnd": "i37",
+            "scl": "i36",
+            "sda": "i35",
+            "drdy": "i34"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "face-north",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-accel",
+            "part": {
+              "kind": "adxl345-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-compass",
+            "part": {
+              "kind": "compass-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "not-north",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "tilt",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-accel",
+            "part": {
+              "kind": "adxl345-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "accel-not-wired",
+            "a": {
+              "part": {
+                "kind": "adxl345-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-compass",
+            "part": {
+              "kind": "compass-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "compass-not-wired",
+            "a": {
+              "part": {
+                "kind": "compass-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "still-level",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "max": 0.0005
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "north-while-tilted",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-chips-one-bus", "magnetic-north"]
+}

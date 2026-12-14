@@ -1,0 +1,147 @@
+{
+  "id": "due-true-voltage",
+  "order": 123,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "due",
+          "definitionId": "due-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -43.18,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// DAC0 gives a true, steady voltage, not a PWM pulse.\nvoid setup() {\n  analogWrite(DAC0, 255);\n}\n\nvoid loop() {\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "due-board"
+          },
+          "pin": "DAC0"
+        },
+        "to": {
+          "part": {
+            "kind": "due-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e10",
+            "2": "e14"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a14",
+            "cathode": "a15"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "a10",
+          "definitionId": "due-board",
+          "pin": "DAC0"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b15",
+          "definitionId": "due-board",
+          "pin": "GND"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-dark",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.002
+            },
+            "settle": 0.1,
+            "window": 0.2
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "not-steady",
+            "at": {
+              "part": {
+                "kind": "due-board"
+              },
+              "pin": "DAC0"
+            },
+            "band": {
+              "min": 2.2,
+              "max": 2.9
+            },
+            "settle": 0.1,
+            "window": 0.2
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["range"]
+}

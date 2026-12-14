@@ -1,0 +1,996 @@
+{
+  "id": "plant-alarm-faults",
+  "type": "spot-the-fault",
+  "order": 59,
+  "topic": "sensors",
+  "requires": [],
+  "questions": [
+    {
+      "id": "pull-up-loose",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "pull-up",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "h38"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "h33"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 47000
+              }
+            },
+            {
+              "id": "probe",
+              "definitionId": "soil-moisture-sensor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "transistor",
+              "definitionId": "npn-transistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "emitter": {
+                    "type": "hole",
+                    "holeId": "j30"
+                  },
+                  "base": {
+                    "type": "hole",
+                    "holeId": "j31"
+                  },
+                  "collector": {
+                    "type": "hole",
+                    "holeId": "j32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "buzzer",
+              "definitionId": "active-buzzer",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-e28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp20"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-j37",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j37"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp30"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "collector-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "base-h28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h31"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "base-i31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i33"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "minus-i30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "pull-up"
+      },
+      "fix": {
+        "type": "movePins",
+        "pins": {
+          "1": "h37"
+        }
+      }
+    },
+    {
+      "id": "pull-up-huge",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "pull-up",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "h37"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "h33"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 10000000
+              }
+            },
+            {
+              "id": "probe",
+              "definitionId": "soil-moisture-sensor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "transistor",
+              "definitionId": "npn-transistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "emitter": {
+                    "type": "hole",
+                    "holeId": "j30"
+                  },
+                  "base": {
+                    "type": "hole",
+                    "holeId": "j31"
+                  },
+                  "collector": {
+                    "type": "hole",
+                    "holeId": "j32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "buzzer",
+              "definitionId": "active-buzzer",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-e28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp20"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-j37",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j37"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp30"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "collector-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "base-h28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h31"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "base-i31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i33"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "minus-i30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "pull-up"
+      },
+      "fix": {
+        "type": "setting",
+        "setting": "resistance",
+        "value": 47000
+      }
+    },
+    {
+      "id": "emitter-wrong-rail",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "pull-up",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "h37"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "h33"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 47000
+              }
+            },
+            {
+              "id": "probe",
+              "definitionId": "soil-moisture-sensor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "transistor",
+              "definitionId": "npn-transistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "emitter": {
+                    "type": "hole",
+                    "holeId": "j30"
+                  },
+                  "base": {
+                    "type": "hole",
+                    "holeId": "j31"
+                  },
+                  "collector": {
+                    "type": "hole",
+                    "holeId": "j32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "buzzer",
+              "definitionId": "active-buzzer",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-e28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp20"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-j37",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j37"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp30"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "collector-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "base-h28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h31"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "base-i31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i33"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "minus-i30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "minus-i30"
+      },
+      "fix": {
+        "type": "moveWire",
+        "to": "tn25"
+      }
+    },
+    {
+      "id": "buzzer-unplugged",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "pull-up",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "h37"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "h33"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 47000
+              }
+            },
+            {
+              "id": "probe",
+              "definitionId": "soil-moisture-sensor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "transistor",
+              "definitionId": "npn-transistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "emitter": {
+                    "type": "hole",
+                    "holeId": "j30"
+                  },
+                  "base": {
+                    "type": "hole",
+                    "holeId": "j31"
+                  },
+                  "collector": {
+                    "type": "hole",
+                    "holeId": "j32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "buzzer",
+              "definitionId": "active-buzzer",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-e28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e29"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp20"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "plus-j37",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j37"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp30"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "collector-e31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "base-h28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h31"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "base-i31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i33"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "minus-i30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "plus-e28"
+      },
+      "fix": {
+        "type": "moveWire",
+        "from": "e28"
+      }
+    }
+  ]
+}

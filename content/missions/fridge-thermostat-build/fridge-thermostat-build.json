@@ -1,0 +1,115 @@
+{
+  "id": "fridge-thermostat-build",
+  "order": 1014,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-thermostat",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-thermostat", "part": { "kind": "thermostat" } },
+              {
+                "type": "sameNet",
+                "reason": "no-thermostat",
+                "a": { "part": { "kind": "thermostat" }, "pin": "1" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "not-cooling",
+            "part": { "kind": "thermostat", "settings": { "mode": { "oneOf": ["cooling"] } } },
+            "count": 1
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-compressor-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-thermostat", "part": { "kind": "thermostat" } },
+              {
+                "type": "sameNet",
+                "reason": "no-thermostat",
+                "a": { "part": { "kind": "thermostat" }, "pin": "1" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "not-cooling",
+            "part": { "kind": "thermostat", "settings": { "mode": { "oneOf": ["cooling"] } } },
+            "count": 1
+          },
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "thermostat" }, "pin": "2" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+              }
+            ]
+          },
+          {
+            "type": "timeToReach",
+            "reason": "never-ran",
+            "quantity": "brightness",
+            "part": { "kind": "lamp-holder" },
+            "threshold": 0.54,
+            "band": { "min": 0 }
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "never-stopped",
+            "part": { "kind": "lamp-holder" },
+            "band": { "max": 0.03 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["opposite-way"],
+  "requires": ["missions/keep-eggs-warm"]
+}

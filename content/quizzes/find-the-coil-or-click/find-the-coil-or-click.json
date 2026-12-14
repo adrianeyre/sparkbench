@@ -1,0 +1,242 @@
+{
+  "id": "find-the-coil-or-click",
+  "type": "find-the-part",
+  "order": 157,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "valve",
+          "definitionId": "solenoid-valve",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a15"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lock",
+          "definitionId": "solenoid-lock",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "haptic",
+          "definitionId": "drv2605-haptic",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "in": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "motorMinus": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "motorPlus": {
+                "type": "hole",
+                "holeId": "g49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "buzz",
+          "definitionId": "vibration-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "solenoid-valve",
+      "answer": "valve"
+    },
+    {
+      "id": "solenoid-lock",
+      "answer": "lock"
+    },
+    {
+      "id": "drv2605-haptic",
+      "answer": "haptic"
+    },
+    {
+      "id": "vibration-motor",
+      "answer": "buzz"
+    }
+  ]
+}

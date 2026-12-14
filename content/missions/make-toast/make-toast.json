@@ -1,0 +1,122 @@
+{
+  "id": "make-toast",
+  "order": 1011,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-cut-out",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "no-cut-out",
+            "part": { "kind": "thermostat", "settings": { "mode": { "oneOf": ["cut-out"] } } },
+            "count": 1
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-cut-out",
+            "a": { "part": { "kind": "thermostat" }, "pin": "1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "exists",
+            "reason": "not-150",
+            "part": {
+              "kind": "thermostat",
+              "settings": { "setTemperature": { "min": 145, "max": 155 } }
+            },
+            "count": 1
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-element",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "no-cut-out",
+            "part": { "kind": "thermostat", "settings": { "mode": { "oneOf": ["cut-out"] } } },
+            "count": 1
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-cut-out",
+            "a": { "part": { "kind": "thermostat" }, "pin": "1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "exists",
+            "reason": "not-150",
+            "part": {
+              "kind": "thermostat",
+              "settings": { "setTemperature": { "min": 145, "max": 155 } }
+            },
+            "count": 1
+          },
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-heater", "part": { "kind": "heating-element" } },
+              {
+                "type": "sameNet",
+                "reason": "no-heater",
+                "a": { "part": { "kind": "heating-element" }, "pin": "live" },
+                "b": { "part": { "kind": "thermostat" }, "pin": "2" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-heater",
+                "a": { "part": { "kind": "heating-element" }, "pin": "neutral" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+              }
+            ]
+          },
+          {
+            "type": "timeToReach",
+            "reason": "never-hot",
+            "quantity": "temperature",
+            "part": { "kind": "heating-element" },
+            "threshold": 145,
+            "band": { "max": 8 }
+          },
+          {
+            "type": "measure",
+            "quantity": "temperature",
+            "reason": "never-cut-out",
+            "part": { "kind": "heating-element" },
+            "band": { "max": 140 },
+            "settle": 7
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["latching"],
+  "requires": ["missions/thermostat-heater-build"]
+}

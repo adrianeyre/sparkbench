@@ -1,0 +1,162 @@
+{
+  "id": "stripboard-led",
+  "order": 12,
+  "topic": "basics",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "sb",
+          "kind": "stripboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "snap",
+          "definitionId": "battery-snap-9v",
+          "placement": {
+            "type": "board",
+            "boardId": "sb",
+            "pins": {
+              "positive": {
+                "type": "pad",
+                "padId": "b2"
+              },
+              "negative": {
+                "type": "pad",
+                "padId": "a2"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "battery": true
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "sb",
+            "pins": {
+              "1": {
+                "type": "pad",
+                "padId": "d6"
+              },
+              "2": {
+                "type": "pad",
+                "padId": "d10"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "sb",
+            "pins": {
+              "anode": {
+                "type": "pad",
+                "padId": "d12"
+              },
+              "cathode": {
+                "type": "pad",
+                "padId": "e12"
+              }
+            }
+          },
+          "rotation": 90,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "feed",
+          "from": {
+            "type": "pad",
+            "boardId": "sb",
+            "padId": "b4"
+          },
+          "to": {
+            "type": "pad",
+            "boardId": "sb",
+            "padId": "d4"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "return",
+          "from": {
+            "type": "pad",
+            "boardId": "sb",
+            "padId": "e14"
+          },
+          "to": {
+            "type": "pad",
+            "boardId": "sb",
+            "padId": "a14"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        }
+      ],
+      "joints": [
+        {
+          "id": "joint-1",
+          "componentId": "snap",
+          "pinId": "positive"
+        },
+        {
+          "id": "joint-2",
+          "componentId": "snap",
+          "pinId": "negative"
+        },
+        {
+          "id": "joint-3",
+          "componentId": "resistor",
+          "pinId": "1"
+        },
+        {
+          "id": "joint-4",
+          "componentId": "resistor",
+          "pinId": "2"
+        },
+        {
+          "id": "joint-5",
+          "componentId": "led",
+          "pinId": "anode"
+        },
+        {
+          "id": "joint-6",
+          "componentId": "led",
+          "pinId": "cathode"
+        }
+      ],
+      "cuts": [
+        {
+          "id": "cut-1",
+          "boardId": "sb",
+          "hole": "d8"
+        }
+      ]
+    }
+  }
+}

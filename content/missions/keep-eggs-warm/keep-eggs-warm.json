@@ -1,0 +1,133 @@
+{
+  "id": "keep-eggs-warm",
+  "order": 1013,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "heater",
+          "definitionId": "heating-element",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 100, "maxTemperature": 60, "warmUpTime": 5 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "neutral" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-thermostat",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-thermostat", "part": { "kind": "thermostat" } },
+              {
+                "type": "sameNet",
+                "reason": "no-thermostat",
+                "a": { "part": { "kind": "thermostat" }, "pin": "1" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-thermostat",
+            "a": { "part": { "kind": "thermostat" }, "pin": "2" },
+            "b": { "part": { "kind": "heating-element" }, "pin": "live" }
+          },
+          {
+            "type": "measure",
+            "quantity": "temperature",
+            "reason": "not-37",
+            "part": { "kind": "heating-element" },
+            "band": { "min": 36, "max": 38 },
+            "settle": 6,
+            "window": 3
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-thermostat", "part": { "kind": "thermostat" } },
+              {
+                "type": "sameNet",
+                "reason": "no-thermostat",
+                "a": { "part": { "kind": "thermostat" }, "pin": "1" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-thermostat",
+            "a": { "part": { "kind": "thermostat" }, "pin": "2" },
+            "b": { "part": { "kind": "heating-element" }, "pin": "live" }
+          },
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "heating-element" }, "pin": "live" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "temperature",
+            "reason": "not-37",
+            "part": { "kind": "heating-element" },
+            "band": { "min": 36, "max": 38 },
+            "settle": 6,
+            "window": 3
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["small-heater"],
+  "requires": []
+}

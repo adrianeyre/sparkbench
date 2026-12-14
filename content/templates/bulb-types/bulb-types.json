@@ -1,0 +1,109 @@
+{
+  "id": "bulb-types",
+  "order": 647,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "filament",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        },
+        {
+          "id": "halogen",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "halogen" }
+        },
+        {
+          "id": "cfl",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 44.48, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "cfl" }
+        },
+        {
+          "id": "led",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 100.1, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "led" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "filament", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "filament", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "halogen", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "halogen", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "cfl", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "cfl", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "led", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "filament", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "filament", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "halogen", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "halogen", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "cfl", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w8",
+          "from": { "type": "pin", "componentId": "cfl", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "led", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  }
+}

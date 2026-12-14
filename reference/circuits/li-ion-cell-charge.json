@@ -1,0 +1,72 @@
+{
+  "name": "li-ion-cell-charge",
+  "description": "An 18650 cell model with a 20 mAh capacity (#246) charged from 5 V through 1 Ω for 2 s: its voltage rises with the charge it holds",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 5
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["in", "b"],
+        "resistance": 1
+      },
+      {
+        "id": "B1/source",
+        "component": "B1",
+        "nodes": ["b", "B1#a"],
+        "kind": "voltageSource",
+        "voltage": 3.6,
+        "seriesResistance": 0.04
+      },
+      {
+        "id": "B1/level",
+        "component": "B1",
+        "nodes": ["0", "B1#a"],
+        "kind": "currentSource",
+        "current": 0,
+        "control": ["B1#q", "0"],
+        "gain": 100
+      },
+      {
+        "id": "B1/levelResistor",
+        "component": "B1",
+        "nodes": ["B1#a", "0"],
+        "kind": "resistor",
+        "resistance": 0.01
+      },
+      {
+        "id": "B1/fill",
+        "component": "B1",
+        "nodes": ["0", "B1#q"],
+        "kind": "currentSource",
+        "current": 0,
+        "control": ["B1#a", "B1#q"],
+        "gain": 0.000016666666666666667
+      },
+      {
+        "id": "B1/charge",
+        "component": "B1",
+        "nodes": ["B1#q", "0"],
+        "kind": "capacitor",
+        "capacitance": 0.00001
+      },
+      {
+        "id": "B1/leak",
+        "component": "B1",
+        "nodes": ["B1#q", "0"],
+        "kind": "resistor",
+        "resistance": 10000000000
+      }
+    ]
+  },
+  "tran": {
+    "stop": 2,
+    "sampleInterval": 0.02
+  }
+}

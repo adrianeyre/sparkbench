@@ -1,0 +1,91 @@
+{
+  "id": "solar-panels-on-a-roof",
+  "order": 28,
+  "topic": "household-wiring",
+  "requires": [],
+  "deeper": ["mppt"],
+  "related": ["missions/solar-roof-lamps", "quizzes/solar-and-backup-faults"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 12,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "panel",
+          "definitionId": "solar-panel",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 300 }
+        },
+        {
+          "id": "inverter",
+          "definitionId": "inverter",
+          "placement": { "type": "bench", "position": { "x": -74.38, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "voltage": "24", "supply": "230V50Hz" }
+        },
+        {
+          "id": "kitchen",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 100, "voltage": "230", "bulb": "incandescent" }
+        },
+        {
+          "id": "hall",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 52.1, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "panel", "pinId": "positive" },
+          "to": { "type": "pin", "componentId": "inverter", "pinId": "dcPositive" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "panel", "pinId": "negative" },
+          "to": { "type": "pin", "componentId": "inverter", "pinId": "dcNegative" },
+          "bendPoints": [],
+          "colour": "#889988"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "inverter", "pinId": "live" },
+          "to": { "type": "pin", "componentId": "kitchen", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "kitchen", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "hall", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "inverter", "pinId": "neutral" },
+          "to": { "type": "pin", "componentId": "kitchen", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "kitchen", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "hall", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  }
+}

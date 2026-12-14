@@ -1,0 +1,464 @@
+{
+  "id": "steady-current-from-a-jfet",
+  "order": 382,
+  "topic": "transistors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "led-a-e30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g30"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-jfet",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-jfet",
+            "part": {
+              "family": "jfets"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "jfet-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "j201-jfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "led"
+                      },
+                      "pin": "cathode"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "j201-jfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "j201-jfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n5457-jfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "led"
+                      },
+                      "pin": "cathode"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n5457-jfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n5457-jfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.0004,
+              "max": 0.005
+            },
+            "tooLow": "led-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "2n5457-jfet",
+          "boardId": "bb",
+          "pins": {
+            "drain": "e31",
+            "source": "e32",
+            "gate": "e33"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "change-battery",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-jfet",
+            "part": {
+              "family": "jfets"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "jfet-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "j201-jfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "led"
+                      },
+                      "pin": "cathode"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "j201-jfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "j201-jfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n5457-jfet"
+                      },
+                      "pin": "drain"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "led"
+                      },
+                      "pin": "cathode"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n5457-jfet"
+                      },
+                      "pin": "source"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "jfet-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "2n5457-jfet"
+                      },
+                      "pin": "gate"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "battery-not-6v",
+            "part": {
+              "kind": "battery",
+              "settings": {
+                "voltage": {
+                  "min": 5.9,
+                  "max": 6.1
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.0004,
+              "max": 0.005
+            },
+            "tooLow": "led-off"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-jfets"]
+}

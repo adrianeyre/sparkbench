@@ -1,0 +1,188 @@
+{
+  "id": "find-the-tester-or-reader",
+  "type": "find-the-part",
+  "order": 192,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "ph",
+          "definitionId": "ph-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "to": {
+                "type": "hole",
+                "holeId": "a6"
+              },
+              "do": {
+                "type": "hole",
+                "holeId": "a7"
+              },
+              "po": {
+                "type": "hole",
+                "holeId": "a8"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a9"
+              },
+              "gnd2": {
+                "type": "hole",
+                "holeId": "a10"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a11"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "tds",
+          "definitionId": "tds-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "a58"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a59"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a60"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "geiger",
+          "definitionId": "geiger-counter",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "i18"
+              },
+              "v5": {
+                "type": "hole",
+                "holeId": "i17"
+              },
+              "vin": {
+                "type": "hole",
+                "holeId": "i16"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "reader",
+          "definitionId": "fingerprint-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "tx": {
+                "type": "hole",
+                "holeId": "e43"
+              },
+              "rx": {
+                "type": "hole",
+                "holeId": "e44"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "e45"
+              },
+              "wakeup": {
+                "type": "hole",
+                "holeId": "e46"
+              },
+              "vt": {
+                "type": "hole",
+                "holeId": "e47"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": []
+    }
+  },
+  "questions": [
+    {
+      "id": "ph-sensor",
+      "answer": "ph"
+    },
+    {
+      "id": "tds-sensor",
+      "answer": "tds"
+    },
+    {
+      "id": "geiger-counter",
+      "answer": "geiger"
+    },
+    {
+      "id": "fingerprint-sensor",
+      "answer": "reader"
+    }
+  ]
+}

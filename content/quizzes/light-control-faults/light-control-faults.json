@@ -1,0 +1,383 @@
+{
+  "id": "light-control-faults",
+  "type": "spot-the-fault",
+  "order": 1014,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "dimmer-down",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "dimmer",
+              "definitionId": "dimmer",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "level": 0 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 100, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "dimmer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "dimmer", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "dimmer" },
+      "fix": { "type": "setting", "setting": "level", "value": 50 }
+    },
+    {
+      "id": "dimmer-no-live",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "dimmer",
+              "definitionId": "dimmer",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "level": 50 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 100, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "dimmer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "dimmer", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w1" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "mains", "pinId": "L" } }
+    },
+    {
+      "id": "dimmer-bypassed",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "dimmer",
+              "definitionId": "dimmer",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "level": 50 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 100, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "dimmer", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "dimmer", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "dimmer", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w4" },
+      "fix": { "type": "removeWire" }
+    },
+    {
+      "id": "pir-override-short",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "auto",
+              "definitionId": "pir-switch",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "holdTime": 10 }
+            },
+            {
+              "id": "override",
+              "definitionId": "two-way-switch",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": 52.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 40, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "auto", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "auto", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "override", "pinId": "COM" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w4" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "override", "pinId": "L1" } }
+    },
+    {
+      "id": "timer-override-dark",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "auto",
+              "definitionId": "timer-switch",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "time": 30 }
+            },
+            {
+              "id": "override",
+              "definitionId": "two-way-switch",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": 52.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 40, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "auto", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "auto", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "override", "pinId": "COM" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "override", "pinId": "L1" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "mains", "pinId": "L" } }
+    }
+  ]
+}

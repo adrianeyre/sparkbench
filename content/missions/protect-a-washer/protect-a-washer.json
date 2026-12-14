@@ -1,0 +1,137 @@
+{
+  "id": "protect-a-washer",
+  "order": 1029,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "washer",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 2000, "kind": "washer", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "washer", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-rcd-in",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "rcd-live-in",
+            "a": { "part": { "kind": "rcd" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rcd-neutral-in",
+            "a": { "part": { "kind": "rcd" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "wire-the-washer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "rcd-live-in",
+            "a": { "part": { "kind": "rcd" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rcd-neutral-in",
+            "a": { "part": { "kind": "rcd" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "washer-live",
+            "a": { "part": { "kind": "rcd" }, "pin": "Lout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "washer-neutral",
+            "a": { "part": { "kind": "rcd" }, "pin": "Nout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "run-the-washer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "rcd-live-in",
+            "a": { "part": { "kind": "rcd" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rcd-neutral-in",
+            "a": { "part": { "kind": "rcd" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "washer-live",
+            "a": { "part": { "kind": "rcd" }, "pin": "Lout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "washer-neutral",
+            "a": { "part": { "kind": "rcd" }, "pin": "Nout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "washer-off",
+            "part": { "kind": "rcd" },
+            "band": { "min": 8 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["thirty-milliamps"],
+  "requires": ["missions/guard-a-heater"]
+}

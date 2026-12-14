@@ -1,0 +1,753 @@
+{
+  "id": "light-and-power-sums",
+  "type": "predict-output",
+  "order": 127,
+  "topic": "transistors",
+  "requires": [],
+  "questions": [
+    {
+      "id": "laser-current",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d35"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d31"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 220
+              }
+            },
+            {
+              "id": "laser",
+              "definitionId": "laser-diode",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "ld": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "common": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  },
+                  "pd": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-e30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn24"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-a35",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a35"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp29"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "laser-diode"
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "bulb-current",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 12
+              }
+            },
+            {
+              "id": "bulb",
+              "definitionId": "grain-of-wheat-bulb",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-c31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp24"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-b33",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b33"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "grain-of-wheat-bulb"
+        }
+      },
+      "tolerance": 0.2
+    },
+    {
+      "id": "irf520-five-volts",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 5
+              }
+            },
+            {
+              "id": "mosfet",
+              "definitionId": "irf520-module",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": 123,
+                  "y": 0,
+                  "z": 10
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "load",
+              "definitionId": "power-resistor-5w",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a34"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 100
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-sig",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "sig"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-gnd",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "gnd"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn48"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "mosfet-vplus",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "vplus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-vminus",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "vminus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "mosfet-vin",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "vin"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp48"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-gndIn",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "gndIn"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn46"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp49"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp49"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "power-resistor-5w"
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "irf520-three-volts",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 3.3
+              }
+            },
+            {
+              "id": "mosfet",
+              "definitionId": "irf520-module",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": 123,
+                  "y": 0,
+                  "z": 10
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "load",
+              "definitionId": "power-resistor-5w",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a34"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 100
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-sig",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "sig"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-gnd",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "gnd"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn48"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "mosfet-vplus",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "vplus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-vminus",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "vminus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "mosfet-vin",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "vin"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp48"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "mosfet-gndIn",
+              "from": {
+                "type": "pin",
+                "componentId": "mosfet",
+                "pinId": "gndIn"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn46"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp49"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp49"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "power-resistor-5w"
+        }
+      },
+      "tolerance": 0.5
+    }
+  ]
+}

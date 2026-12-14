@@ -1,0 +1,330 @@
+{
+  "id": "drawing-text-and-shapes",
+  "order": 2,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 8,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "e36"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "e37"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "e38"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "e39"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "e40"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "e41"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "e43"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "e44"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "e45"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "e46"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "e47"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "e48"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "e49"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "j30"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "j31"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "j32"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "j33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "j34"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "j35"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "j37"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "j38"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "j39"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "j40"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "j41"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "j42"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "j43"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "j44"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "j45"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "j46"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "j47"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "j48"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "j49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "# Counts up on the screen, under a heading and a line.\nfrom machine import Pin, I2C\nimport ssd1306\nimport time\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\n\ncount = 0\nwhile True:\n    screen.fill(0)\n    screen.text(\"Count\", 0, 0)\n    screen.hline(0, 10, 128, 1)\n    screen.text(str(count), 40, 30)\n    screen.show()\n    count += 1\n    time.sleep_ms(500)\n",
+          "programLanguage": "python",
+          "valueChips": [
+            {
+              "id": "count-across",
+              "kind": "number",
+              "label": "across",
+              "match": {
+                "before": "str(count), "
+              },
+              "unit": "pixels",
+              "min": 0,
+              "max": 100,
+              "componentId": "screen"
+            },
+            {
+              "id": "count-down",
+              "kind": "number",
+              "label": "down",
+              "match": {
+                "before": "str(count), 40, "
+              },
+              "unit": "pixels",
+              "min": 12,
+              "max": 56,
+              "componentId": "screen"
+            },
+            {
+              "id": "pause",
+              "kind": "number",
+              "label": "pause",
+              "match": {
+                "before": "sleep_ms("
+              },
+              "unit": "milliseconds",
+              "min": 100,
+              "max": 2000,
+              "step": 100,
+              "componentId": "screen"
+            }
+          ]
+        },
+        {
+          "id": "screen",
+          "definitionId": "oled-screen",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a23"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "bendPoints": [],
+          "colour": "#f59e0b"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g34"
+          },
+          "bendPoints": [],
+          "colour": "#7c3aed"
+        },
+        {
+          "id": "wire-3",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#0891b2"
+        },
+        {
+          "id": "wire-4",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#db2777"
+        }
+      ]
+    }
+  }
+}

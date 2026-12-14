@@ -1,0 +1,501 @@
+{
+  "id": "find-thermometers-and-gas-sensors",
+  "type": "find-the-part",
+  "order": 301,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "probe",
+          "definitionId": "ds18b20-probe",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "dq": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "vdd": {
+                "type": "hole",
+                "holeId": "a41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "pullup",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c48"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "lm35",
+          "definitionId": "lm35",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vs": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "out": {
+                "type": "hole",
+                "holeId": "a45"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "thermocouple",
+          "definitionId": "max6675-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "a18"
+              },
+              "cs": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "so": {
+                "type": "hole",
+                "holeId": "a16"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "mq7",
+          "definitionId": "mq7-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "e19"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "do": {
+                "type": "hole",
+                "holeId": "e21"
+              },
+              "ao": {
+                "type": "hole",
+                "holeId": "e22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "mq135",
+          "definitionId": "mq135-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "do": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "ao": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "mq3",
+          "definitionId": "mq3-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "do": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "ao": {
+                "type": "hole",
+                "holeId": "a35"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "mq2",
+          "definitionId": "gas-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "out": {
+                "type": "hole",
+                "holeId": "d40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp5"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp36"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp38"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp37"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "dq-b42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b48"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "mq3-sensor",
+      "answer": "mq3"
+    },
+    {
+      "id": "max6675-module",
+      "answer": "thermocouple"
+    },
+    {
+      "id": "mq135-sensor",
+      "answer": "mq135"
+    },
+    {
+      "id": "ds18b20-probe",
+      "answer": "probe"
+    },
+    {
+      "id": "mq7-sensor",
+      "answer": "mq7"
+    },
+    {
+      "id": "lm35",
+      "answer": "lm35"
+    },
+    {
+      "id": "gas-sensor",
+      "answer": "mq2"
+    }
+  ]
+}

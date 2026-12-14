@@ -1,0 +1,54 @@
+{
+  "name": "dcdc-boost-3v7-to-12v",
+  "description": "MT3608 boost module (#246): a 3.7 V cell through 0.05 Ω, set to 12 V, into a 24 Ω load (0.5 A); its averaged converter settled and frozen",
+  "op": true,
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 3.7,
+        "seriesResistance": 0.05
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 24
+      },
+      {
+        "id": "U1/input",
+        "component": "U1",
+        "nodes": ["in", "0"],
+        "kind": "currentSource",
+        "current": 1.84157818
+      },
+      {
+        "id": "U1/output",
+        "component": "U1",
+        "nodes": ["U1#o", "0"],
+        "kind": "voltageSource",
+        "voltage": 12,
+        "seriesResistance": 0.05
+      },
+      {
+        "id": "U1/enable",
+        "component": "U1",
+        "nodes": ["U1#o", "out"],
+        "kind": "switch",
+        "closed": true
+      },
+      {
+        "id": "U1/diode",
+        "component": "U1",
+        "nodes": ["in", "out"],
+        "kind": "diode",
+        "saturationCurrent": 0.000001,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0.05
+      }
+    ]
+  }
+}

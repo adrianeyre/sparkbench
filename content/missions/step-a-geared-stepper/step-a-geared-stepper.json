@@ -1,0 +1,620 @@
+{
+  "id": "step-a-geared-stepper",
+  "order": 269,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g48"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Stepper.h>\n\n// 2048 steps a turn of the 28BYJ-48's shaft. The library steps IN1, IN3, IN2, IN4.\nconst int STEPS_PER_TURN = 2048;\nStepper motor(STEPS_PER_TURN, 8, 10, 9, 11);\n\nvoid setup() {\n  Serial.begin(9600);\n  motor.setSpeed(12);  // rpm: about the fastest it can follow\n}\n\nvoid loop() {\n  Serial.println(\"One turn forwards\");\n  motor.step(STEPS_PER_TURN);\n  delay(500);\n  Serial.println(\"Half a turn back\");\n  motor.step(-STEPS_PER_TURN / 2);\n  delay(500);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-f23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp12"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp40"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "in1-f17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h38"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "in2-f18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "in3-g19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "in4-f20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-g22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn12"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-driver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "kind": "uln2003-driver"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "in1-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "in1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in4-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "in4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "uln2003-driver",
+          "boardId": "bb",
+          "pins": {
+            "in1": "h17",
+            "in2": "h18",
+            "in3": "h19",
+            "in4": "h20",
+            "gnd": "h22",
+            "vcc": "h23",
+            "out4": "h25",
+            "out3": "h26",
+            "out2": "h27",
+            "out1": "h28",
+            "motor": "h29"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e17",
+          "to": "f25"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c18",
+          "to": "f26"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c19",
+          "to": "f27"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c20",
+          "to": "f28"
+        }
+      ]
+    },
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "kind": "uln2003-driver"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "in1-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "in1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "in4-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "in4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "stepper-28byj48"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "red-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "stepper-28byj48"
+              },
+              "pin": "red"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "blue-not-on-driver",
+            "a": {
+              "part": {
+                "kind": "stepper-28byj48"
+              },
+              "pin": "blue"
+            },
+            "b": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "out4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "orange-not-on-driver",
+            "a": {
+              "part": {
+                "kind": "stepper-28byj48"
+              },
+              "pin": "orange"
+            },
+            "b": {
+              "part": {
+                "kind": "uln2003-driver"
+              },
+              "pin": "out1"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "program-silent",
+            "text": "One turn forwards"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "stepper-28byj48",
+          "boardId": "bb",
+          "pins": {
+            "blue": "a17",
+            "pink": "a18",
+            "yellow": "a19",
+            "orange": "a20",
+            "red": "a21"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-a-driver", "gearing"]
+}

@@ -1,0 +1,418 @@
+{
+  "id": "irf520-motor",
+  "order": 566,
+  "topic": "thyristors-and-power-switching",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// PWM on D9 drives the IRF520 module's SIG: the motor's speed follows the duty.\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  for (int duty = 0; duty <= 255; duty += 51) {\n    analogWrite(9, duty);\n    Serial.print(\"Duty: \");\n    Serial.println(duty);\n    delay(500);\n  }\n}\n"
+        },
+        {
+          "id": "mosfet",
+          "definitionId": "irf520-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 123,
+              "y": 0,
+              "z": 10
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "flyback",
+          "definitionId": "diode",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a39"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "model": "1N4001"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp12"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp32"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "motor--c24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c43"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "mosfet-sig",
+          "from": {
+            "type": "pin",
+            "componentId": "mosfet",
+            "pinId": "sig"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "mosfet-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "mosfet",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "mosfet-vplus",
+          "from": {
+            "type": "pin",
+            "componentId": "mosfet",
+            "pinId": "vplus"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "mosfet-vminus",
+          "from": {
+            "type": "pin",
+            "componentId": "mosfet",
+            "pinId": "vminus"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "mosfet-vin",
+          "from": {
+            "type": "pin",
+            "componentId": "mosfet",
+            "pinId": "vin"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "mosfet-gndIn",
+          "from": {
+            "type": "pin",
+            "componentId": "mosfet",
+            "pinId": "gndIn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

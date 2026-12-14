@@ -1,0 +1,261 @@
+{
+  "id": "model-railway-lamp",
+  "order": 364,
+  "topic": "leds-and-diodes",
+  "requires": ["missions/bike-lights"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-bulb",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-bulb",
+            "part": {
+              "kind": "grain-of-wheat-bulb"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "bulb-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "grain-of-wheat-bulb"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bulb-not-on-button",
+            "a": {
+              "part": {
+                "kind": "grain-of-wheat-bulb"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "push-button"
+              },
+              "pin": "2"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "grain-of-wheat-bulb",
+          "boardId": "bb",
+          "pins": {
+            "1": "a32",
+            "2": "a34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "switch-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-bulb",
+            "part": {
+              "kind": "grain-of-wheat-bulb"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "bulb-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "grain-of-wheat-bulb"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bulb-not-on-button",
+            "a": {
+              "part": {
+                "kind": "grain-of-wheat-bulb"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "push-button"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "bulb-dark",
+            "part": {
+              "kind": "grain-of-wheat-bulb"
+            },
+            "band": {
+              "min": 0.6
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["cold-filament"]
+}

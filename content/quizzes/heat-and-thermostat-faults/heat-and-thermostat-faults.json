@@ -1,0 +1,334 @@
+{
+  "id": "heat-and-thermostat-faults",
+  "type": "spot-the-fault",
+  "order": 1009,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "thermostat-set-too-low",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "thermostat",
+              "definitionId": "thermostat",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "setTemperature": 10, "differential": 2, "mode": "heating" }
+            },
+            {
+              "id": "heater",
+              "definitionId": "heating-element",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 1000, "maxTemperature": 100, "warmUpTime": 10 }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "thermostat", "pinId": "1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "neutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "thermostat", "pinId": "2" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "live" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "thermostat" },
+      "fix": { "type": "setting", "setting": "setTemperature", "value": 60 }
+    },
+    {
+      "id": "toaster-element-loose",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "thermostat",
+              "definitionId": "thermostat",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "setTemperature": 150, "differential": 1, "mode": "cut-out" }
+            },
+            {
+              "id": "heater",
+              "definitionId": "heating-element",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 1000, "maxTemperature": 250, "warmUpTime": 10 }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "thermostat", "pinId": "1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "neutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "thermostat", "pinId": "2" },
+              "to": { "type": "hole", "boardId": "bb", "holeId": "j60" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "toPin": { "componentId": "heater", "pinId": "live" } }
+    },
+    {
+      "id": "immersion-timer-unplugged",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "timer",
+              "definitionId": "time-switch",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "onTime": 0, "offTime": 60 }
+            },
+            {
+              "id": "heater",
+              "definitionId": "heating-element",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 3000, "maxTemperature": 80, "warmUpTime": 10 }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "timer", "pinId": "1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "neutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "timer", "pinId": "2" },
+              "to": { "type": "hole", "boardId": "bb", "holeId": "j60" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "toPin": { "componentId": "heater", "pinId": "live" } }
+    },
+    {
+      "id": "incubator-keep-cool",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "thermostat",
+              "definitionId": "thermostat",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "setTemperature": 37, "differential": 1, "mode": "cooling" }
+            },
+            {
+              "id": "heater",
+              "definitionId": "heating-element",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 100, "maxTemperature": 60, "warmUpTime": 5 }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "thermostat", "pinId": "1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "neutral" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "thermostat", "pinId": "2" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "live" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "thermostat" },
+      "fix": { "type": "setting", "setting": "mode", "value": "heating" }
+    },
+    {
+      "id": "fridge-keep-warm",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "thermostat",
+              "definitionId": "thermostat",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "setTemperature": 4, "differential": 2, "mode": "heating" }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 25, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "thermostat", "pinId": "1" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "thermostat", "pinId": "2" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "thermostat" },
+      "fix": { "type": "setting", "setting": "mode", "value": "cooling" }
+    }
+  ]
+}

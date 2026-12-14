@@ -1,0 +1,164 @@
+{
+  "id": "find-the-beam-part",
+  "type": "find-the-part",
+  "order": 125,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "neon",
+          "definitionId": "ne2-neon-lamp",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "d37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "slot",
+          "definitionId": "slotted-optical-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "k": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "c": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "e": {
+                "type": "hole",
+                "holeId": "f30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "laser",
+          "definitionId": "ky008-laser-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "s": {
+                "type": "hole",
+                "holeId": "j31"
+              },
+              "nc": {
+                "type": "hole",
+                "holeId": "j32"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "receiver",
+          "definitionId": "laser-receiver-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "out": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": []
+    }
+  },
+  "questions": [
+    {
+      "id": "ne2-neon-lamp",
+      "answer": "neon"
+    },
+    {
+      "id": "slotted-optical-switch",
+      "answer": "slot"
+    },
+    {
+      "id": "ky008-laser-module",
+      "answer": "laser"
+    },
+    {
+      "id": "laser-receiver-module",
+      "answer": "receiver"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "id": "continuous-servo-c",
+  "order": 531,
+  "topic": "motors-and-movement",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// On a continuous servo, write() sets speed, not angle:\n// 90 stops it, 180 is full speed one way and 0 full speed the other.\nServo wheel;\n\nvoid setup() {\n  Serial.begin(9600);\n  wheel.attach(9);\n}\n\nvoid loop() {\n  Serial.println(\"Full speed forwards\");\n  wheel.write(180);\n  delay(1500);\n  Serial.println(\"Stop\");\n  wheel.write(90);\n  delay(1000);\n  Serial.println(\"Slowly backwards\");\n  wheel.writeMicroseconds(1300);  // 1500 stops it; further from 1500 is faster\n  delay(1500);\n  Serial.println(\"Stop\");\n  wheel.write(90);\n  delay(1000);\n}\n"
+        },
+        {
+          "id": "wheel",
+          "definitionId": "continuous-servo",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "vplus": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "a26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "signal-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "read-the-meter",
+  "order": 1009,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "meter",
+          "definitionId": "electricity-meter",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "price": 0.25 }
+        },
+        {
+          "id": "heater",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 1000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "meter-in",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "meter-live-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-neutral-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "heater-out",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "meter-live-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-neutral-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-live",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-neutral",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-earth",
+            "a": { "part": { "kind": "appliance" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "count",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "meter-live-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-neutral-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-live",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-neutral",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-earth",
+            "a": { "part": { "kind": "appliance" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "meter-still",
+            "part": { "kind": "electricity-meter" },
+            "band": { "min": 4 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "double-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "meter-live-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lin" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-neutral-in",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nin" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-live",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Lout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-neutral",
+            "a": { "part": { "kind": "electricity-meter" }, "pin": "Nout" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "heater-earth",
+            "a": { "part": { "kind": "appliance" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "meter-not-doubled",
+            "part": { "kind": "electricity-meter" },
+            "band": { "min": 8 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["smart-meters"],
+  "requires": ["missions/fill-a-tank"]
+}

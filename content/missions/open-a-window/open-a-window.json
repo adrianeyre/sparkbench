@@ -1,0 +1,771 @@
+{
+  "id": "open-a-window",
+  "order": 325,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_SGP30.h>\n\n// An SGP30 air quality sensor on I2C at 0x58.\nAdafruit_SGP30 sgp;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n  if (!sgp.begin()) {\n    Serial.println(\"No SGP30 found: check the wiring\");\n    while (1) delay(10);\n  }\n  Serial.println(\"Warming up for 15 s\");\n}\n\nvoid loop() {\n  // Read once a second: the sensor keeps track of clean air between readings.\n  if (sgp.IAQmeasure()) {\n    Serial.print(\"eCO2 \");\n    Serial.print(sgp.eCO2);\n    Serial.print(\" ppm  TVOC \");\n    Serial.print(sgp.TVOC);\n    Serial.println(\" ppb\");\n    // Green while the air is fresh, red above 1000 ppm: open a window.\n    digitalWrite(12, sgp.eCO2 <= 1000);\n    digitalWrite(13, sgp.eCO2 > 1000);\n  }\n  delay(1000);\n}\n"
+        },
+        {
+          "id": "fresh-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "fresh",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j35"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "stuffy-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i38"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "stuffy",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f38"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "stuffy-b20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-a27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "scl-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c38"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "v5-a31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d36"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "fresh-h20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h40"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "fresh-a-g36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g44"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "sgp30"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vin-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sda-not-on-a4",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scl-not-on-a5",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "sgp30",
+          "boardId": "bb",
+          "pins": {
+            "vin": "a36",
+            "gnd": "a37",
+            "scl": "a38",
+            "sda": "a39"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "fresh-air",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "sgp30"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vin-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sda-not-on-a4",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scl-not-on-a5",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-reading",
+            "text": "eCO2 "
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "fresh-lit",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003,
+              "max": 0.03
+            },
+            "tooLow": "not-fresh"
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "stuffy-air",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "sgp30"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vin-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sda-not-on-a4",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "scl-not-on-a5",
+            "a": {
+              "part": {
+                "kind": "sgp30"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "stuffy-lit",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003,
+              "max": 0.03
+            },
+            "tooLow": "not-stuffy"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["estimated-co2", "baseline"],
+  "programs": {
+    "board": {
+      "c": "#include <Wire.h>\n#include <Adafruit_SGP30.h>\n\n// An SGP30 air quality sensor on I2C at 0x58.\nAdafruit_SGP30 sgp;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n  if (!sgp.begin()) {\n    Serial.println(\"No SGP30 found: check the wiring\");\n    while (1) delay(10);\n  }\n  Serial.println(\"Warming up for 15 s\");\n}\n\nvoid loop() {\n  // Read once a second: the sensor keeps track of clean air between readings.\n  if (sgp.IAQmeasure()) {\n    Serial.print(\"eCO2 \");\n    Serial.print(sgp.eCO2);\n    Serial.print(\" ppm  TVOC \");\n    Serial.print(sgp.TVOC);\n    Serial.println(\" ppb\");\n    // Green while the air is fresh, red above 1000 ppm: open a window.\n    digitalWrite(12, sgp.eCO2 <= 1000);\n    digitalWrite(13, sgp.eCO2 > 1000);\n  }\n  delay(1000);\n}\n"
+    }
+  }
+}

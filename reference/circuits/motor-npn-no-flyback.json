@@ -1,0 +1,87 @@
+{
+  "name": "motor-npn-no-flyback",
+  "description": "A running 6 V DC motor (30 Ω, 10 mH, back-EMF as 3.6 mF ∥ 170 Ω) switched off by an NPN (100 pF from collector to emitter, as wiring and the transistor itself have) at 10 µs with no flyback diode: the winding's current forces a spike of tens of volts at the collector",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vcc", "0"],
+        "voltage": 6
+      },
+      {
+        "id": "VIN",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 5,
+        "waveform": {
+          "shape": "square",
+          "frequency": 10000,
+          "amplitude": 2.5,
+          "offset": 2.5,
+          "duty": 0.1
+        }
+      },
+      {
+        "id": "RB",
+        "kind": "resistor",
+        "nodes": ["in", "b"],
+        "resistance": 1000
+      },
+      {
+        "id": "M1/armature",
+        "kind": "resistor",
+        "nodes": ["vcc", "m1"],
+        "resistance": 30
+      },
+      {
+        "id": "M1/winding",
+        "kind": "inductor",
+        "nodes": ["m1", "m2"],
+        "inductance": 0.01,
+        "initialCurrent": 0.028
+      },
+      {
+        "id": "M1/loss",
+        "kind": "resistor",
+        "nodes": ["m1", "m2"],
+        "resistance": 2200
+      },
+      {
+        "id": "M1/emf",
+        "kind": "capacitor",
+        "nodes": ["m2", "c"],
+        "capacitance": 0.0036,
+        "initialVoltage": 4.9
+      },
+      {
+        "id": "M1/friction",
+        "kind": "resistor",
+        "nodes": ["m2", "c"],
+        "resistance": 170
+      },
+      {
+        "id": "Q1/q",
+        "kind": "bjt",
+        "nodes": ["c", "b", "0"],
+        "polarity": "npn",
+        "saturationCurrent": 6.734e-15,
+        "forwardBeta": 200,
+        "reverseBeta": 0.7371
+      },
+      {
+        "id": "CCE",
+        "kind": "capacitor",
+        "nodes": ["c", "0"],
+        "capacitance": 1e-10,
+        "initialVoltage": 0.064
+      }
+    ]
+  },
+  "tran": {
+    "stop": 6e-5,
+    "sampleInterval": 2.5e-7,
+    "nodes": ["c"]
+  }
+}

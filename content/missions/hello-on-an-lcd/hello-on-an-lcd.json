@@ -1,0 +1,504 @@
+{
+  "id": "hello-on-an-lcd",
+  "order": 136,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c51"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c52"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c53"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c54"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c55"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c56"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c57"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h52"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h53"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h54"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h55"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h56"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h57"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin, I2C\nfrom i2c_lcd import I2cLcd\n\n# The cafe's door sign: a 16x2 LCD with an I2C backpack at 0x27.\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\nlcd = I2cLcd(i2c, 0x27, 2, 16)\n\nlcd.putstr('Bench Cafe')\nlcd.move_to(0, 1)\nlcd.putstr('We are OPEN')\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c7"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn2"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v3-e8",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-c9",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c9"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "scl-d10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-lcd",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lcd",
+            "part": {
+              "kind": "lcd-1602-i2c"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "lcd-1602-i2c",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a7",
+            "vcc": "a8",
+            "sda": "a9",
+            "scl": "a10"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lcd",
+            "part": {
+              "kind": "lcd-1602-i2c"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602-i2c"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "lcd-blank",
+            "text": "OPEN",
+            "part": {
+              "kind": "lcd-1602-i2c"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["backpack", "three-volts"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, I2C\nfrom i2c_lcd import I2cLcd\n\n# The cafe's door sign: a 16x2 LCD with an I2C backpack at 0x27.\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\nlcd = I2cLcd(i2c, 0x27, 2, 16)\n\nlcd.putstr('Bench Cafe')\nlcd.move_to(0, 1)\nlcd.putstr('We are OPEN')\n",
+      "c": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\n// The cafe's door sign: a 16x2 LCD with an I2C backpack at 0x27.\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Bench Cafe\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"We are OPEN\");\n}\n\nvoid loop() {}\n"
+    }
+  }
+}

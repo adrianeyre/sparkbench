@@ -1,0 +1,252 @@
+{
+  "id": "open-collector-outputs",
+  "order": 12,
+  "topic": "op-amps-and-comparators",
+  "requires": [],
+  "deeper": ["why-open-collector"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "comparator",
+          "definitionId": "comparator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "out1": { "type": "hole", "holeId": "e25" },
+              "in1m": { "type": "hole", "holeId": "e26" },
+              "in1p": { "type": "hole", "holeId": "e27" },
+              "gnd": { "type": "hole", "holeId": "e28" },
+              "in2p": { "type": "hole", "holeId": "f28" },
+              "in2m": { "type": "hole", "holeId": "f27" },
+              "out2": { "type": "hole", "holeId": "f26" },
+              "vcc": { "type": "hole", "holeId": "f25" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "knob",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a31" },
+              "2": { "type": "hole", "holeId": "a29" },
+              "wiper": { "type": "hole", "holeId": "a30" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 10000, "wiper": 0.5 }
+        },
+        {
+          "id": "ref-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a37" },
+              "2": { "type": "hole", "holeId": "a33" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 10000 }
+        },
+        {
+          "id": "ref-bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c34" },
+              "2": { "type": "hole", "holeId": "c38" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 10000 }
+        },
+        {
+          "id": "switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "j29" },
+              "2": { "type": "hole", "holeId": "j31" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "on": false }
+        },
+        {
+          "id": "pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "f31" },
+              "2": { "type": "hole", "holeId": "f35" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 1000 }
+        },
+        {
+          "id": "source-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "g35" },
+              "2": { "type": "hole", "holeId": "g39" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 470 }
+        },
+        {
+          "id": "source-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "e32" },
+              "cathode": { "type": "hole", "holeId": "e31" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "colour": "green" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "out-a25",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a25" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h35" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "ref-c26",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c26" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "c33" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "ref-b33",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b33" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "b34" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "in-b27",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b27" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "b30" },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-b28",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b28" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn22" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn28" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a38",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a38" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn31" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j25",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j25" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tp20" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp17" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-h29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "h29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tp24" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b37",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b37" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp30" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "source-a-c32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "f39" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

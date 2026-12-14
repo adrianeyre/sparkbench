@@ -1,0 +1,815 @@
+{
+  "id": "motor-and-flyback-diode",
+  "order": 9,
+  "topic": "motors-and-movement",
+  "requires": ["missions/traffic-light"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 4,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 6
+          }
+        },
+        {
+          "id": "motor",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 40,
+              "y": 0,
+              "z": -55
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "on": false
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h42"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "motor-plus",
+          "from": {
+            "type": "pin",
+            "componentId": "motor",
+            "pinId": "positive"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i47"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "motor-minus",
+          "from": {
+            "type": "pin",
+            "componentId": "motor",
+            "pinId": "negative"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i43"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j47"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "switch-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "emitter-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-transistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "collector-not-to-motor",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "base-not-to-resistor",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "base"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "max": 10000
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "npn-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "g41",
+            "base": "g42",
+            "collector": "g43"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "switch-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-motor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 10000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.01
+            },
+            "reason": "motor-current",
+            "tooLow": "motor-not-spinning",
+            "settle": 0.005
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-off",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-motor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 10000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "damaged",
+            "reason": "not-damaged-yet",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "add-diode",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-motor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 10000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-diode",
+                "part": {
+                  "kind": "diode"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "diode-backwards",
+                "a": {
+                  "part": {
+                    "kind": "diode"
+                  },
+                  "pin": "anode"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "diode-backwards",
+                "a": {
+                  "part": {
+                    "kind": "diode"
+                  },
+                  "pin": "cathode"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "positive"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "diode",
+          "boardId": "bb",
+          "pins": {
+            "anode": "h43",
+            "cathode": "h47"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "switch-on-again",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-motor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 10000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-diode",
+                "part": {
+                  "kind": "diode"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "diode-backwards",
+                "a": {
+                  "part": {
+                    "kind": "diode"
+                  },
+                  "pin": "anode"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "diode-backwards",
+                "a": {
+                  "part": {
+                    "kind": "diode"
+                  },
+                  "pin": "cathode"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "positive"
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "min": 0.01
+            },
+            "reason": "motor-current",
+            "tooLow": "motor-not-spinning",
+            "settle": 0.005
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-off-safely",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-transistor",
+                "part": {
+                  "kind": "npn-transistor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "emitter-not-to-minus",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "emitter"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "collector-not-to-motor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "collector"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "base-not-to-resistor",
+                "a": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 10000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-diode",
+                "part": {
+                  "kind": "diode"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "diode-backwards",
+                "a": {
+                  "part": {
+                    "kind": "diode"
+                  },
+                  "pin": "anode"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "negative"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "diode-backwards",
+                "a": {
+                  "part": {
+                    "kind": "diode"
+                  },
+                  "pin": "cathode"
+                },
+                "b": {
+                  "part": {
+                    "kind": "dc-motor"
+                  },
+                  "pin": "positive"
+                }
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "reason": "transistor-damaged",
+            "check": {
+              "type": "damaged",
+              "reason": "transistor-damaged",
+              "part": {
+                "kind": "npn-transistor"
+              }
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "max": 0.001
+            },
+            "reason": "motor-current",
+            "tooHigh": "motor-still-on",
+            "settle": 0.005
+          }
+        ]
+      }
+    }
+  ],
+  "deeper": ["why-the-spike"]
+}

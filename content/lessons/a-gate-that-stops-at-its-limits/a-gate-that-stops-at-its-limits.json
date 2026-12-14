@@ -1,0 +1,157 @@
+{
+  "id": "a-gate-that-stops-at-its-limits",
+  "order": 17,
+  "topic": "household-wiring",
+  "requires": [],
+  "deeper": ["two-limits"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 12,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "limit",
+          "definitionId": "limit-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c35" },
+              "2": { "type": "hole", "holeId": "c37" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "relay",
+          "definitionId": "relay",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "coil1": { "type": "hole", "holeId": "e27" },
+              "coil2": { "type": "hole", "holeId": "e31" },
+              "com": { "type": "hole", "holeId": "f27" },
+              "nc": { "type": "hole", "holeId": "f29" },
+              "no": { "type": "hole", "holeId": "f31" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "flyback",
+          "definitionId": "diode",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "i32" },
+              "cathode": { "type": "hole", "holeId": "i28" }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "a28" },
+              "negative": { "type": "hole", "holeId": "a31" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "hit-c27",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c27" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h28" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "hit-b27",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b27" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "a37" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn31" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn26" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j27",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j27" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tp22" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a35",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a35" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp29" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "drive-h29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "h29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "c28" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "id": "a-cross-on-an-led-grid",
+  "order": 300,
+  "topic": "screens-and-displays",
+  "requires": ["missions/a-bar-that-follows-a-knob"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "usb-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g47"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Adafruit_NeoPixel.h>\n\n// An 8x8 grid of addressable LEDs, wired as a snake (serpentine).\nAdafruit_NeoPixel grid(64, 6, NEO_GRB + NEO_KHZ800);\n\nint at(int x, int y) {\n  return y % 2 == 0 ? y * 8 + x : y * 8 + 7 - x;\n}\n\nvoid setup() {\n  grid.begin();\n  grid.setBrightness(20);\n  for (int i = 0; i < 8; i++) {\n    grid.setPixelColor(at(i, i), grid.Color(255, 0, 0));\n    grid.setPixelColor(at(7 - i, i), grid.Color(0, 0, 255));\n  }\n  grid.show();\n}\n\nvoid loop() {}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-j18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp15"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-e19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp5"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp36"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-j19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn16"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "data-j39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e22"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-grid",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-grid",
+            "part": {
+              "family": "addressable-leds"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "grid-not-powered",
+            "a": {
+              "part": {
+                "family": "addressable-leds"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "grid-not-powered",
+            "a": {
+              "part": {
+                "family": "addressable-leds"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c22",
+            "2": "c18"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "f18",
+            "negative": "f19"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led-matrix-8x8",
+          "boardId": "bb",
+          "pins": {
+            "din": "a18",
+            "vcc": "a19",
+            "gnd": "a20",
+            "dout": "a21"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-grid",
+            "part": {
+              "family": "addressable-leds"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "grid-not-powered",
+            "a": {
+              "part": {
+                "family": "addressable-leds"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "grid-not-powered",
+            "a": {
+              "part": {
+                "family": "addressable-leds"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          },
+          {
+            "type": "ledsLit",
+            "reason": "grid-dark",
+            "count": 15,
+            "part": {
+              "kind": "led-matrix-8x8"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["snake"]
+}

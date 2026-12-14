@@ -1,0 +1,496 @@
+{
+  "id": "find-weather-flow-and-touch-parts",
+  "type": "find-the-part",
+  "order": 220,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "dht11",
+          "definitionId": "dht11",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "data": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "nc": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "i37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "dht22",
+          "definitionId": "dht22",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "data": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "nc": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pulse",
+          "definitionId": "max30102-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "int": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "ird": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "rd": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "d32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "flow",
+          "definitionId": "water-flow-sensor",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 133,
+              "y": 0,
+              "z": 22
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "keypad",
+          "definitionId": "touch-keypad-mpr121",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 217,
+              "y": 0,
+              "z": 26
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "sda-pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "scl-pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 4700
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-c34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "sda-b27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "scl-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i28"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "flow-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "flow",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "flow-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "flow",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "keypad-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "keypad-scl",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "scl"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "keypad-sda",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "sda"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "keypad-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "keypad",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "touch-keypad-mpr121",
+      "answer": "keypad"
+    },
+    {
+      "id": "dht22",
+      "answer": "dht22"
+    },
+    {
+      "id": "water-flow-sensor",
+      "answer": "flow"
+    },
+    {
+      "id": "max30102-module",
+      "answer": "pulse"
+    },
+    {
+      "id": "dht11",
+      "answer": "dht11"
+    }
+  ]
+}

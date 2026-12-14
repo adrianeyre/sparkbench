@@ -1,0 +1,5 @@
+# Operating a Component versus editing it on the Bench
+
+A press on the Bench can operate a Component (turn a potentiometer, hold a push button, flip a toggle switch) or edit the layout (select it, drag it to move it). The part of the model you press on decides which. A drag that starts on a potentiometer's knob turns it, and a press on a push button's cap holds it down. A press anywhere else on a Component selects it, and dragging it moves it (#26). A click (no drag) on a toggle switch flips it and selects it. Shift-click and long-press add to the selection and never operate anything. Explain mode turns operating off: a click only selects, so you can read a Component without changing it.
+
+Operating changes a Setting through a command, with a knob drag merged into one undo step, or sends a Stimulus. Neither is a structural edit, so neither ends the Run ([ADR-0022](0022-settings-versus-stimuli.md)). Moving a Component is structural, so it ends the Run. Every operation can also be done from the Properties panel with the keyboard, so the gestures are a shortcut and never the only way.

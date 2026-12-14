@@ -1,0 +1,660 @@
+{
+  "id": "quiet-stepper-tmc2208",
+  "order": 414,
+  "topic": "motors-and-movement",
+  "requires": ["missions/one-motor-l9110s"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d23"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <AccelStepper.h>\n\n// STEP on D3, DIR on D4. MS1 and MS2 low: 8 microsteps, 1600 a turn.\nAccelStepper stepper(AccelStepper::DRIVER, 3, 4);\n\nvoid setup() {\n  Serial.begin(9600);\n  stepper.setMaxSpeed(3200);\n  stepper.setAcceleration(4000);\n  stepper.moveTo(800);  // half a turn\n}\n\nvoid loop() {\n  if (stepper.distanceToGo() == 0) {\n    Serial.print(\"At \");\n    Serial.println(stepper.currentPosition());\n    stepper.moveTo(-stepper.currentPosition());\n  }\n  stepper.run();\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "logic-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "minus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp38"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "dir-i31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "step-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-tmc2208",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tmc2208",
+            "part": {
+              "kind": "tmc2208-driver"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "step-not-on-3",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "step"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dir-not-on-4",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "dir"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-logic-supply",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "vio"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-motor-supply",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "vm"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tmc2208-ground",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-enabled",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "en"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tmc2208-driver",
+          "boardId": "bb",
+          "pins": {
+            "en": "f46",
+            "ms1": "f45",
+            "ms2": "f44",
+            "pdn": "f43",
+            "clk": "f41",
+            "step": "f40",
+            "dir": "f39",
+            "vm": "c46",
+            "gnd": "c45",
+            "b2": "c44",
+            "b1": "c43",
+            "a1": "c42",
+            "a2": "c41",
+            "vio": "c40",
+            "gnd2": "c39"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b19",
+          "to": "b42"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b20",
+          "to": "b41"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c21",
+          "to": "a43"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c22",
+          "to": "b44"
+        }
+      ]
+    },
+    {
+      "id": "add-stepper",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tmc2208",
+            "part": {
+              "kind": "tmc2208-driver"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "step-not-on-3",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "step"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dir-not-on-4",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "dir"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-logic-supply",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "vio"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-motor-supply",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "vm"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tmc2208-ground",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "not-enabled",
+            "a": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "en"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-stepper",
+            "part": {
+              "kind": "nema17-stepper"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-a",
+            "a": {
+              "part": {
+                "kind": "nema17-stepper"
+              },
+              "pin": "a1"
+            },
+            "b": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "a1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-b",
+            "a": {
+              "part": {
+                "kind": "nema17-stepper"
+              },
+              "pin": "b1"
+            },
+            "b": {
+              "part": {
+                "kind": "tmc2208-driver"
+              },
+              "pin": "b1"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "never-arrived",
+            "text": "At 800"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "nema17-stepper",
+          "boardId": "bb",
+          "pins": {
+            "a1": "a19",
+            "a2": "a20",
+            "b1": "a21",
+            "b2": "a22"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["microsteps", "why-quiet"]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "a-lit-corridor",
+  "order": 1005,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "first",
+          "definitionId": "two-way-switch",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "middle",
+          "definitionId": "intermediate-switch",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "last",
+          "definitionId": "two-way-switch",
+          "placement": { "type": "bench", "position": { "x": 67.34, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 128 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "first", "pinId": "COM" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "last", "pinId": "COM" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "first-strappers",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-1",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-2",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L2" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A2" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "last-strappers",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-1",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-2",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L2" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "last-strapper-1",
+            "a": { "part": { "kind": "intermediate-switch" }, "pin": "B1" },
+            "b": { "part": { "kind": "two-way-switch" }, "pin": "L2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "last-strapper-2",
+            "a": { "part": { "kind": "intermediate-switch" }, "pin": "B2" },
+            "b": { "part": { "kind": "two-way-switch" }, "pin": "L1" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "flip-the-middle",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-1",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-2",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L2" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "last-strapper-1",
+            "a": { "part": { "kind": "intermediate-switch" }, "pin": "B1" },
+            "b": { "part": { "kind": "two-way-switch" }, "pin": "L2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "last-strapper-2",
+            "a": { "part": { "kind": "intermediate-switch" }, "pin": "B2" },
+            "b": { "part": { "kind": "two-way-switch" }, "pin": "L1" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "flip-the-first",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-1",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "first-strapper-2",
+            "a": { "part": { "kind": "two-way-switch" }, "pin": "L2" },
+            "b": { "part": { "kind": "intermediate-switch" }, "pin": "A2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "last-strapper-1",
+            "a": { "part": { "kind": "intermediate-switch" }, "pin": "B1" },
+            "b": { "part": { "kind": "two-way-switch" }, "pin": "L2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "last-strapper-2",
+            "a": { "part": { "kind": "intermediate-switch" }, "pin": "B2" },
+            "b": { "part": { "kind": "two-way-switch" }, "pin": "L1" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-still-lit",
+            "part": { "kind": "lamp-holder" },
+            "band": { "max": 0.01 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["more-switches"],
+  "requires": ["missions/add-a-socket"]
+}

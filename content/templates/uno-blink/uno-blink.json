@@ -1,0 +1,142 @@
+{
+  "id": "uno-blink",
+  "order": 415,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n",
+          "valueChips": [
+            {
+              "id": "on-time",
+              "kind": "number",
+              "label": "onTime",
+              "match": {
+                "before": "delay(",
+                "occurrence": 1
+              },
+              "unit": "milliseconds",
+              "min": 50,
+              "max": 2000,
+              "step": 50,
+              "componentId": "led"
+            },
+            {
+              "id": "off-time",
+              "kind": "number",
+              "label": "offTime",
+              "match": {
+                "before": "delay(",
+                "occurrence": 2
+              },
+              "unit": "milliseconds",
+              "min": 50,
+              "max": 2000,
+              "step": 50,
+              "componentId": "led"
+            }
+          ]
+        },
+        {
+          "id": "r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D13"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        }
+      ]
+    }
+  }
+}

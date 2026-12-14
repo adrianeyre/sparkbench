@@ -1,0 +1,623 @@
+{
+  "id": "turn-a-knob-to-dim",
+  "order": 287,
+  "topic": "switches-and-buttons",
+  "requires": ["missions/four-keys-four-lamps"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Encoder.h>\n\n// The Encoder library counts 4 steps for each click of the knob.\nEncoder knob(2, 3);\nlong shown = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(4, INPUT_PULLUP);\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  long clicks = knob.read() / 4;\n  if (clicks < 0) {\n    clicks = 0;\n    knob.write(0);\n  }\n  if (clicks > 10) {\n    clicks = 10;\n    knob.write(40);\n  }\n  // Press the knob to go back to 0.\n  if (digitalRead(4) == LOW) {\n    clicks = 0;\n    knob.write(0);\n  }\n  if (clicks != shown) {\n    shown = clicks;\n    Serial.print(\"Brightness: \");\n    Serial.println(clicks);\n    analogWrite(9, clicks * 25);\n  }\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-b33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "d9-i25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c37"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sw-h30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h39"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "dt-i31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "clk-h32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "led-a-h42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e41"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-encoder",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-encoder",
+            "part": {
+              "kind": "rotary-encoder"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "clk-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "clk"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dt-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "dt"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sw-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "sw"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "rotary-encoder",
+          "boardId": "bb",
+          "pins": {
+            "clk": "j37",
+            "dt": "j38",
+            "sw": "j39",
+            "vcc": "j40",
+            "gnd": "j41"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "turn-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-encoder",
+            "part": {
+              "kind": "rotary-encoder"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "clk-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "clk"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dt-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "dt"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sw-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "sw"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "rotary-encoder"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "turn-not-seen",
+            "text": "Brightness: 3"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["quadrature"]
+}

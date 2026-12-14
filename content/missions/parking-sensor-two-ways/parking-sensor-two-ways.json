@@ -1,0 +1,959 @@
+{
+  "id": "parking-sensor-two-ways",
+  "order": 336,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d21"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d22"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d23"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_VL53L0X.h>\n\n// A parking sensor two ways: a VL53L0X laser on I2C (red LED on 13)\n// and a GP2Y0A21 IR sensor on A0 (yellow LED on 12).\nAdafruit_VL53L0X lox = Adafruit_VL53L0X();\nbool haveLaser = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(12, OUTPUT);\n  pinMode(13, OUTPUT);\n  haveLaser = lox.begin();\n  if (!haveLaser) {\n    Serial.println(\"No laser sensor found\");\n  }\n}\n\nvoid loop() {\n  if (haveLaser) {\n    VL53L0X_RangingMeasurementData_t measure;\n    lox.rangingTest(&measure, false);\n    if (measure.RangeStatus != 4) {\n      Serial.print(\"Laser: \");\n      Serial.print(measure.RangeMilliMeter);\n      Serial.print(\" mm   \");\n      // Closer than 20 cm.\n      digitalWrite(13, measure.RangeMilliMeter < 200);\n    } else {\n      Serial.print(\"Laser: out of range   \");\n      digitalWrite(13, LOW);\n    }\n  }\n  // The IR sensor's voltage rises as things come closer.\n  float volts = analogRead(A0) * 5.0 / 1023.0;\n  Serial.print(\"IR: \");\n  Serial.print(volts);\n  Serial.println(\" V\");\n  // Closer than about 20 cm: 1.3 V or more.\n  digitalWrite(12, volts > 1.3);\n  delay(100);\n}\n"
+        },
+        {
+          "id": "red-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "red",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f37"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "yellow-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "yellow",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "i39"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "vo-b18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn5"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "laser-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sda-b28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "scl-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c38"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "plus-c35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp24"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "ir-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h42"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "red-a-h37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e46"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "yellow-a-g40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g46"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-laser",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-laser",
+            "part": {
+              "kind": "vl53l0x-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "laser-silent",
+            "text": "Laser:",
+            "part": {
+              "kind": "microcontroller"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "laser-led-dark",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "vl53l0x-module",
+          "boardId": "bb",
+          "pins": {
+            "vin": "a36",
+            "gnd": "a37",
+            "scl": "a38",
+            "sda": "a39",
+            "gpio1": "a40",
+            "xshut": "a41"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-ir",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-laser",
+            "part": {
+              "kind": "vl53l0x-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ir",
+            "part": {
+              "kind": "gp2y0a21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ir-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y0a21"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ir-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y0a21"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ir-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "gp2y0a21"
+              },
+              "pin": "vo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "ir-led-dark",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["yellow"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "gp2y0a21",
+          "boardId": "bb",
+          "pins": {
+            "vo": "a18",
+            "gnd": "a19",
+            "vcc": "a20"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "too-close",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-laser",
+            "part": {
+              "kind": "vl53l0x-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-wired",
+            "a": {
+              "part": {
+                "kind": "vl53l0x-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ir",
+            "part": {
+              "kind": "gp2y0a21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ir-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y0a21"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ir-not-wired",
+            "a": {
+              "part": {
+                "kind": "gp2y0a21"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ir-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "gp2y0a21"
+              },
+              "pin": "vo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "ir-still-lit",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["yellow"]
+                }
+              }
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["time-of-flight", "ir-curve"]
+}

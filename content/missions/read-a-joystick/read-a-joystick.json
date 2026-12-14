@@ -1,0 +1,712 @@
+{
+  "id": "read-a-joystick",
+  "order": 288,
+  "topic": "switches-and-buttons",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The joystick gives two voltages: X on A0 and Y on A1.\n// The LEDs brighten as you push the stick right and up.\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  pinMode(9, OUTPUT);\n  pinMode(10, OUTPUT);\n}\n\nvoid loop() {\n  int x = analogRead(A0);\n  int y = analogRead(A1);\n  bool pressed = digitalRead(2) == LOW;\n  analogWrite(9, x / 4);\n  analogWrite(10, y / 4);\n  Serial.print(\"X: \");\n  Serial.print(x);\n  Serial.print(\"  Y: \");\n  Serial.print(y);\n  Serial.println(pressed ? \"  pressed\" : \"\");\n  delay(200);\n}\n"
+        },
+        {
+          "id": "ledx-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "ledx",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f20"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f21"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "ledy-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d45"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "ledy",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-c23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "vrx-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "vry-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sw-e20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i35"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp32"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "d10-i27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "d9-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "ledx-a-i20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i44"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-stick",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-stick",
+            "part": {
+              "kind": "joystick-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vrx-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "vrx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vry-not-on-a1",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "vry"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sw-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "sw"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "joystick-module",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a24",
+            "vcc": "a23",
+            "vrx": "a22",
+            "vry": "a21",
+            "sw": "a20"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "press-stick",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-stick",
+            "part": {
+              "kind": "joystick-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "vrx-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "vrx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vry-not-on-a1",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "vry"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sw-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "sw"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vcc-not-on-5v",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "joystick-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "press-not-seen",
+            "text": "pressed"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-pots"]
+}

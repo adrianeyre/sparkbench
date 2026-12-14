@@ -1,0 +1,133 @@
+{
+  "id": "superposition",
+  "order": 9,
+  "topic": "circuit-laws",
+  "requires": [],
+  "deeper": ["linearity"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "supply-a",
+          "definitionId": "dc-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9, "currentLimit": 1 }
+        },
+        {
+          "id": "supply-b",
+          "definitionId": "dc-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "a36" },
+              "negative": { "type": "hole", "holeId": "a35" }
+            }
+          },
+          "rotation": 270,
+          "settings": { "voltage": 5 }
+        },
+        {
+          "id": "ra",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a28" },
+              "2": { "type": "hole", "holeId": "a32" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 1000 }
+        },
+        {
+          "id": "rb",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "b36" },
+              "2": { "type": "hole", "holeId": "b32" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 1000 }
+        },
+        {
+          "id": "load",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c33" },
+              "2": { "type": "hole", "holeId": "c29" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 1000 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b28",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b28" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp23" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "node-d32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "d32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "d33" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-b29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn24" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e35",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e35" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn30" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

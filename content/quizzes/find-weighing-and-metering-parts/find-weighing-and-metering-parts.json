@@ -1,0 +1,517 @@
+{
+  "id": "find-weighing-and-metering-parts",
+  "type": "find-the-part",
+  "order": 219,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "amplifier",
+          "definitionId": "hx711-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "dt": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "ep": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "em": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "am": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "ap": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "bm": {
+                "type": "hole",
+                "holeId": "f26"
+              },
+              "bp": {
+                "type": "hole",
+                "holeId": "f27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "cell",
+          "definitionId": "load-cell",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 141,
+              "y": 0,
+              "z": 23
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "power",
+          "definitionId": "ina219-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "j30"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j31"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "j32"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "j33"
+              },
+              "vinm": {
+                "type": "hole",
+                "holeId": "j34"
+              },
+              "vinp": {
+                "type": "hole",
+                "holeId": "j35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "load",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "current",
+          "definitionId": "acs712-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 238,
+              "y": 0,
+              "z": 13
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor-load",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g38"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "volts",
+          "definitionId": "voltage-sensor-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 281,
+              "y": 0,
+              "z": 11
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp17"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp36"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "cell-ep",
+          "from": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "ep"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i22"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "cell-em",
+          "from": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "em"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i23"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "cell-am",
+          "from": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "am"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i24"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "cell-ap",
+          "from": {
+            "type": "pin",
+            "componentId": "cell",
+            "pinId": "ap"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i25"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "current-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "current-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "current-ipp",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "ipp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "current-ipm",
+          "from": {
+            "type": "pin",
+            "componentId": "current",
+            "pinId": "ipm"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i42"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "volts-vin",
+          "from": {
+            "type": "pin",
+            "componentId": "volts",
+            "pinId": "vin"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "volts-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "volts",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "voltage-sensor-module",
+      "answer": "volts"
+    },
+    {
+      "id": "load-cell",
+      "answer": "cell"
+    },
+    {
+      "id": "acs712-module",
+      "answer": "current"
+    },
+    {
+      "id": "hx711-module",
+      "answer": "amplifier"
+    },
+    {
+      "id": "ina219-module",
+      "answer": "power"
+    }
+  ]
+}

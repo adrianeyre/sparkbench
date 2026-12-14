@@ -1,0 +1,1022 @@
+{
+  "id": "log-the-temperature",
+  "order": 146,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h17"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h18"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin, SPI\nimport dht, sdcard, os, time\n\n# A greenhouse logger: a DHT22 on GP15 and a microSD card on SPI0.\nsensor = dht.DHT22(Pin(15))\nspi = SPI(0, baudrate=1000000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\nsd = sdcard.SDCard(spi, Pin(17, Pin.OUT))\nos.mount(sd, '/sd')\n\n# 'w' starts a new file, with a heading line.\nwith open('/sd/temp.csv', 'w') as f:\n    f.write('seconds,celsius\\n')\n\nseconds = 0\nwhile True:\n    sensor.measure()\n    temp = sensor.temperature()\n    # 'a' adds a line to the end. It reaches the card when the file closes.\n    with open('/sd/temp.csv', 'a') as f:\n        f.write(str(seconds) + ',' + str(temp) + '\\n')\n    print(seconds, 's:', temp, 'C')\n    seconds += 10\n    time.sleep(10)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "data-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h46"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-j17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v3-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i47"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "mosi-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h41"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "sck-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h40"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "cs-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g39"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "miso-j36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f42"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-card",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-card",
+            "part": {
+              "kind": "microsd-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP16"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "microsd-module",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "j44",
+            "vcc": "j43",
+            "miso": "j42",
+            "mosi": "j41",
+            "sck": "j40",
+            "cs": "j39"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-card",
+            "part": {
+              "kind": "microsd-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP16"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dht22",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "f47",
+            "data": "f46",
+            "nc": "f45",
+            "gnd": "f44"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "log-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-card",
+            "part": {
+              "kind": "microsd-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP16"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sdCardHolds",
+            "reason": "log-short",
+            "path": "temp.csv",
+            "lines": 4,
+            "part": {
+              "kind": "microsd-module"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "warm-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-card",
+            "part": {
+              "kind": "microsd-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-powered",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP16"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "microsd-module"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sdCardHolds",
+            "reason": "not-warmer",
+            "path": "temp.csv",
+            "lines": 5,
+            "text": ",30.0",
+            "part": {
+              "kind": "microsd-module"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["csv", "buffer", "empty-card"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, SPI\nimport dht, sdcard, os, time\n\n# A greenhouse logger: a DHT22 on GP15 and a microSD card on SPI0.\nsensor = dht.DHT22(Pin(15))\nspi = SPI(0, baudrate=1000000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\nsd = sdcard.SDCard(spi, Pin(17, Pin.OUT))\nos.mount(sd, '/sd')\n\n# 'w' starts a new file, with a heading line.\nwith open('/sd/temp.csv', 'w') as f:\n    f.write('seconds,celsius\\n')\n\nseconds = 0\nwhile True:\n    sensor.measure()\n    temp = sensor.temperature()\n    # 'a' adds a line to the end. It reaches the card when the file closes.\n    with open('/sd/temp.csv', 'a') as f:\n        f.write(str(seconds) + ',' + str(temp) + '\\n')\n    print(seconds, 's:', temp, 'C')\n    seconds += 10\n    time.sleep(10)\n",
+      "c": "#include <SPI.h>\n#include <SD.h>\n#include <DHT.h>\n\n// A greenhouse logger: a DHT22 on GP15 and a microSD card on SPI0.\nDHT sensor(15, DHT22);\nint seconds = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  sensor.begin();\n  if (!SD.begin(17)) {\n    Serial.println(\"No SD card: check the wiring\");\n  }\n  // FILE_WRITE adds to the end, so start a new file by removing the old one.\n  SD.remove(\"temp.csv\");\n  File f = SD.open(\"temp.csv\", FILE_WRITE);\n  if (f) {\n    f.println(\"seconds,celsius\");\n    f.close();\n  }\n}\n\nvoid loop() {\n  float temp = sensor.readTemperature();\n  // The line reaches the card at close().\n  File f = SD.open(\"temp.csv\", FILE_WRITE);\n  if (f) {\n    f.print(seconds);\n    f.print(\",\");\n    f.println(temp, 1);\n    f.close();\n  }\n  Serial.print(seconds);\n  Serial.print(\" s: \");\n  Serial.print(temp, 1);\n  Serial.println(\" C\");\n  seconds += 10;\n  delay(10000);\n}\n"
+    }
+  }
+}

@@ -1,0 +1,1016 @@
+{
+  "id": "nixie-clock",
+  "order": 154,
+  "topic": "screens-and-displays",
+  "requires": ["missions/common-anode-scale"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c26"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// The hours' tens digit of a 24-hour nixie clock only ever shows 0, 1 or 2.\n// Each of those cathodes has its own MPSA42 transistor: HIGH on its base\n// lights that number. This one runs ten thousand times fast.\nconst int cathodes[3] = {2, 3, 4};   // the 0, 1 and 2 cathodes\n\nvoid setup() {\n  for (int i = 0; i < 3; i++) pinMode(cathodes[i], OUTPUT);\n}\n\nvoid loop() {\n  for (int n = 0; n < 3; n++) {\n    for (int i = 0; i < 3; i++) digitalWrite(cathodes[i], i == n ? HIGH : LOW);\n    delay(1000);\n  }\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-g17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-g18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp19"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "b2-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b51"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "b1-a31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b49"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "b0-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h44"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-supply",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-supply",
+            "part": {
+              "kind": "nixie-hv-supply"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "nixie-hv-supply",
+          "boardId": "bb",
+          "pins": {
+            "vin": "i18",
+            "gnd": "i17",
+            "hv": "i15"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "f15",
+          "to": "j41"
+        }
+      ]
+    },
+    {
+      "id": "add-tube",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-supply",
+            "part": {
+              "kind": "nixie-hv-supply"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-tube",
+            "part": {
+              "kind": "nixie-in14"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "no-anode-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "hv"
+            },
+            "to": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "a"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "nixie-in14",
+          "boardId": "bb",
+          "pins": {
+            "a": "a12",
+            "k0": "a13",
+            "k1": "a14",
+            "k2": "a15",
+            "k3": "a16",
+            "k4": "a17",
+            "k5": "a18",
+            "k6": "a19",
+            "k7": "a20",
+            "k8": "a21",
+            "k9": "a22",
+            "kl": "a23",
+            "kr": "a24"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i41",
+            "2": "i45"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e12",
+          "to": "g45"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d13",
+          "to": "g23"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c14",
+          "to": "e44"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c15",
+          "to": "a48"
+        }
+      ]
+    },
+    {
+      "id": "add-drivers",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-supply",
+            "part": {
+              "kind": "nixie-hv-supply"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-tube",
+            "part": {
+              "kind": "nixie-in14"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "no-anode-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "hv"
+            },
+            "to": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "a"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transistors",
+            "part": {
+              "kind": "mpsa42-transistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-switched",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "k0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-switched",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "k1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-switched",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "k2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-grounded",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-driven",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-driven",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            },
+            "to": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-driven",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            },
+            "to": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "base"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mpsa42-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "f25",
+            "base": "f24",
+            "collector": "f23"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f44",
+            "2": "f48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "mpsa42-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "a46",
+            "base": "a45",
+            "collector": "a44"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a49",
+            "2": "a53"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "mpsa42-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "c46",
+            "base": "c47",
+            "collector": "c48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e51",
+            "2": "e47"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h24",
+          "to": "h48"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d45",
+          "to": "d53"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-supply",
+            "part": {
+              "kind": "nixie-hv-supply"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "supply-not-powered",
+            "a": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-tube",
+            "part": {
+              "kind": "nixie-in14"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "no-anode-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "nixie-hv-supply"
+              },
+              "pin": "hv"
+            },
+            "to": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "a"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transistors",
+            "part": {
+              "kind": "mpsa42-transistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-switched",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "k0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-switched",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "k1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-switched",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "nixie-in14"
+              },
+              "pin": "k2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-grounded",
+            "a": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-driven",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-driven",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            },
+            "to": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-driven",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            },
+            "to": {
+              "part": {
+                "kind": "mpsa42-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "tube-dark",
+            "part": {
+              "kind": "nixie-in14"
+            },
+            "band": {
+              "min": 0.001,
+              "max": 0.004
+            },
+            "tooLow": "tube-dark",
+            "tooHigh": "tube-too-bright"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["high-voltage", "whole-clock"]
+}

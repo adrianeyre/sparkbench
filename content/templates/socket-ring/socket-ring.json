@@ -1,0 +1,137 @@
+{
+  "id": "socket-ring",
+  "order": 631,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "old-socket",
+          "definitionId": "socket",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "new-socket",
+          "definitionId": "socket",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "plug",
+          "definitionId": "plug",
+          "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": { "fuse": 5 }
+        },
+        {
+          "id": "heater",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 140.7 } },
+          "rotation": 0,
+          "settings": { "power": 1000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "old-socket", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "old-socket", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "old-socket", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "old-socket", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "new-socket", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "old-socket", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "new-socket", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "old-socket", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "new-socket", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "new-socket", "pinId": "outL" },
+          "to": { "type": "pin", "componentId": "plug", "pinId": "pinL" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w8",
+          "from": { "type": "pin", "componentId": "new-socket", "pinId": "outN" },
+          "to": { "type": "pin", "componentId": "plug", "pinId": "pinN" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w9",
+          "from": { "type": "pin", "componentId": "new-socket", "pinId": "outE" },
+          "to": { "type": "pin", "componentId": "plug", "pinId": "pinE" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w10",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w11",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w12",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Diagnostics and Bench aids are advice and view state, never edits
+
+"Why isn't it working?" (#86) is a set of rules over the Circuit's topology and, when there is one, the last Run's values and Faults: an LED with no resistor, both legs in one strip, a polarised part the wrong way round, an open switch, no 0 V reference and an unconnected Pin. It lives in the learning module, which may read the solver's types but not run it, so the solver stays out of the first-load bundle. Each probable cause names the Components, Pins and Wires to highlight, with an explanation and a fix. The rules never change the Circuit.
+
+The auto-wire assist (#115) follows the same line. A suggestion is data drawn as a Ghost Wire; accepting it applies `addWire` like any other edit (undoable), and dismissing it only remembers the dismissal. Its wider snap radius is a scene setting. Hide wires and the ghost board (#81) are view state, kept outside the Circuit, its save and share formats and the undo history, so toggling them never ends a Run. Pin callouts (#252) are the same: labels worked out from the netlist and drawn over the Bench (and as net labels in the Schematic), remembered on the device like a preference; a Mission Step or Lesson can switch them on, but never writes them into the Circuit.
+
+Exam mode (#120) turns off every aid that could give an answer away: Ghost hints, Explain mode's live values and auto-wire suggestions and snapping. An optional timer can run for Missions and Quizzes, and the Quiz ends with a summary of first-try results.

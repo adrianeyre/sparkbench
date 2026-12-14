@@ -1,0 +1,153 @@
+{
+  "id": "pi-zero-door-alert",
+  "order": 443,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pi",
+          "definitionId": "pi-zero-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 117,
+              "y": 0,
+              "z": -9
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from gpiozero import Button\nimport requests\n\n# The Pi Zero joined Wi-Fi when it booted: requests just works.\ndoor = Button(17)\n\nwhile True:\n    door.wait_for_press()\n    r = requests.post(\"http://sparkbench.local/door\", data=\"open\")\n    print(\"Door opened, answer\", r.status_code)\n    door.wait_for_release()\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "door",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f31"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "pi-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "pi-GPIO17",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

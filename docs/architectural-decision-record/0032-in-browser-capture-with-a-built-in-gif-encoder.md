@@ -1,0 +1,5 @@
+# Screenshots and GIFs are made in the browser, with a small built-in GIF encoder
+
+Users can save the Bench as a PNG or record a short GIF of a Run (#111, PRD WB-13). Both are made entirely in the browser; nothing is uploaded (ADR-0001). The scene controller renders the current view into a render target and reads the pixels back (`captureImage`), which works the same on WebGPU and WebGL 2. Reading the visible canvas was rejected: what it returns after a frame is presented differs between the two backends. The PNG is the size of the canvas.
+
+GIF encoding is a small module of our own (`src/ui/capture/gif.ts`, about 200 lines, unit-tested with a decoder) instead of a dependency. Every frame uses one fixed 6×7×6 colour cube with no dithering, which keeps frames stable and small. Recordings are capped at **5 seconds, 10 frames a second, 480 pixels wide and 8 MB**. The recording stops itself at whichever limit it reaches first, and the button shows these limits. Pressing Record starts the Run if it isn't already running.

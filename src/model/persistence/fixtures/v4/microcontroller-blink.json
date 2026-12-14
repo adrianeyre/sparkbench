@@ -1,0 +1,38 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 4,
+  "circuit": {
+    "boards": [
+      { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+    ],
+    "components": [
+      {
+        "id": "mcu",
+        "definitionId": "microcontroller",
+        "placement": {
+          "type": "board",
+          "boardId": "bb",
+          "pins": {
+            "D13": { "type": "hole", "holeId": "d10" },
+            "3V3": { "type": "hole", "holeId": "d11" },
+            "A0": { "type": "hole", "holeId": "d13" },
+            "GND": { "type": "hole", "holeId": "d23" },
+            "D12": { "type": "hole", "holeId": "h10" }
+          }
+        },
+        "rotation": 0,
+        "settings": {},
+        "program": "// Blink on pin 12\nvoid setup() {\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(12, HIGH);\n  delay(250);\n  digitalWrite(12, LOW);\n  delay(250);\n}\n"
+      },
+      {
+        "id": "board2",
+        "definitionId": "microcontroller",
+        "label": "Spare",
+        "placement": { "type": "bench", "position": { "x": 0, "y": 0, "z": 80 } },
+        "rotation": 0,
+        "settings": {}
+      }
+    ],
+    "wires": []
+  }
+}

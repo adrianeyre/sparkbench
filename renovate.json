@@ -1,0 +1,80 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Latest versions, pinned exactly, kept current automatically (ADR-0011).",
+  "extends": [
+    "config:best-practices",
+    "helpers:pinGitHubActionDigests",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "rangeStrategy": "pin",
+  "platformAutomerge": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Minor, patch, pin and digest updates merge themselves once the required CI checks pass.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Major updates need a human review: never auto-merged.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["dependencies"]
+    },
+    {
+      "description": "Node: only even-numbered (LTS) majors, in .nvmrc, engines and @types/node.",
+      "matchPackageNames": ["node", "@types/node"],
+      "allowedVersions": "/^\\d*[02468]\\./"
+    },
+    {
+      "description": "Keep .nvmrc, engines.node and the CI Node version in step.",
+      "matchDepNames": ["node"],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "pnpm (the packageManager field) and corepack stay current.",
+      "matchDepNames": ["pnpm", "corepack"],
+      "groupName": "pnpm and corepack"
+    },
+    {
+      "description": "Playwright's runner, browsers and axe integration move together.",
+      "matchPackageNames": [
+        "@playwright/test",
+        "playwright",
+        "playwright-core",
+        "@axe-core/playwright"
+      ],
+      "groupName": "Playwright"
+    },
+    {
+      "description": "ESLint, its plugins and configs move together.",
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/*",
+        "eslint-plugin-*",
+        "eslint-config-*",
+        "typescript-eslint",
+        "@typescript-eslint/*",
+        "svelte-eslint-parser",
+        "globals"
+      ],
+      "groupName": "ESLint"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Versions pinned in workflow files with a `# renovate:` comment, e.g. corepack.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/(workflows|actions)/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\S+:\\s*(?<currentValue>\\S+)"
+      ]
+    }
+  ]
+}
