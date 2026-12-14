@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { waitForBench, choose } from './helpers';
+import { waitForBench, choose, hasWebGL } from './helpers';
 
 /** Datasheet cards, the Components index and the compare table (#79). */
 
@@ -62,6 +62,7 @@ test.describe('placing from the Library (#79)', () => {
     page,
   }) => {
     await openLibrary(page);
+    test.skip(!(await hasWebGL(page)), 'Placing needs the 3D Bench');
     await entry(page, 'led').getByRole('button', { name: 'Place on Bench' }).click();
     await expect(page).toHaveURL(/\/$/);
     await waitForBench(page);
@@ -78,6 +79,7 @@ test.describe('placing from the Library (#79)', () => {
 
   test('choosing a row in the compare table places that Component', async ({ page }) => {
     await openLibrary(page);
+    test.skip(!(await hasWebGL(page)), 'Placing needs the 3D Bench');
     await page
       .getByTestId('compare-table')
       .locator('tr[data-definition="resistor"] td')

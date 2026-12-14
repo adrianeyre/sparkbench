@@ -113,7 +113,18 @@ test.describe('app shell (#13)', () => {
     test.setTimeout(180_000);
     for (const path of ['/', '/missions', '/lessons', '/quiz', '/library', '/settings']) {
       await page.goto(path);
-      await page.waitForLoadState('networkidle');
+      // Not 'networkidle': the service worker's precache of the whole build can keep the
+      // network busy for minutes on a slow machine. The page is ready once it has its heading.
+      await page.waitForLoadState('load');
+      await expect(page.locator('h1').first()).toBeAttached();
+      // Let fade-ins finish: colours part-way through one fail the contrast check.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .map((a) => (a.effect?.getTiming().iterations === Infinity ? null : a.finished)),
+        ),
+      );
       await expectNoSeriousAxeViolations(await new AxeBuilder({ page }).analyze());
     }
   });

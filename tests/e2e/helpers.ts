@@ -484,3 +484,8 @@ export async function softwareRendering(page: Page): Promise<boolean> {
     return /swiftshader|llvmpipe|software/i.test(renderer);
   });
 }
+
+/** Whether the browser has WebGL 2 (Firefox on CI runs without it; see playwright.config.ts). */
+export async function hasWebGL(page: Page): Promise<boolean> {
+  return page.evaluate(() => document.createElement('canvas').getContext('webgl2') !== null);
+}

@@ -103,12 +103,14 @@ test.describe('side menus', () => {
 });
 
 test('the Parts drawer shows a picture of each Board', async ({ page }) => {
+  // Board pictures are drawn after every part's: a couple of minutes in software (CI).
+  test.setTimeout(210_000);
   await page.goto('/');
   await waitForBench(page);
   for (const board of ['breadboard', 'perfboard'])
     await expect(
       page.getByTestId('parts-drawer').locator(`button[data-board="${board}"] img.thumb`),
-    ).toHaveAttribute('src', /^data:image\/png/, { timeout: 30_000 });
+    ).toHaveAttribute('src', /^data:image\/png/, { timeout: 180_000 });
 });
 
 test.describe('Run check column', () => {

@@ -18,7 +18,7 @@ const slowEngine = { timeout: 120_000, expect: { timeout: 30_000 } };
  * smoke and accessibility specs.
  */
 const benchSpecs =
-  /(renderer|bench-layout|camera|flow-chart|program-export|program-files|do-this-step|components|drawer|placement|touch|editing|wiring|undo|run-check|run-controls|settings|fault-visuals|led-brightness|multimeter|explain|challenges|missions|missions-content|exam|progress|lessons|lessons-content|quiz-find|quiz-bands|tour|semiconductors|logic|counter|timer555|servo|sensors|colour-stimulus|keyboard-build|mobile|fullscreen|embed|capture|pwa|perfboard|assembly|quiz-spot|quiz-predict|diagnostics|auto-wire|view-toggles|pin-callouts|daily-challenge|mission-sheet|exam-refinements|oscilloscope|function-generator|graphs|lesson-maths|schematic|pcb|actuators|quality|themes|preferences|microcontroller|templates|robot|pico-python|pi-board|arena|arena-editor|arena-performance|robot-learning|household|household-content|board-library|board-quiz|board-rebuild|board-family|board-missions|buses|part-info|view-dock|stripboard|start-card|arena-markings|value-chips|shields|screens|screens-performance|serial-plotter|ir-remote)\.spec\.ts$/;
+  /(renderer|bench-layout|camera|flow-chart|program-export|program-files|do-this-step|components|drawer|placement|touch|editing|wiring|undo|run-check|run-controls|settings|fault-visuals|led-brightness|multimeter|explain|challenges|missions|missions-content|exam|progress|lessons|lessons-content|quiz-find|quiz-bands|tour|semiconductors|logic|counter|timer555|servo|sensors|colour-stimulus|keyboard-build|mobile|fullscreen|embed|capture|pwa|perfboard|assembly|quiz-spot|quiz-predict|diagnostics|auto-wire|view-toggles|pin-callouts|daily-challenge|mission-sheet|exam-refinements|oscilloscope|function-generator|graphs|lesson-maths|schematic|pcb|actuators|quality|themes|preferences|microcontroller|templates|robot|pico-python|pi-board|arena|arena-editor|arena-performance|robot-learning|household|household-content|board-library|board-quiz|board-rebuild|board-family|board-missions|buses|part-info|view-dock|stripboard|start-card|arena-markings|value-chips|shields|screens|screens-performance|serial-plotter|ir-remote|input-parts|bench-summary)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -44,17 +44,20 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      // Fast with a GPU; on CI it draws WebGPU in software (SwiftShader).
+      // Fast with a GPU; on CI it draws in software (SwiftShader).
       ...(process.env.CI ? slowEngine : {}),
       use: {
         ...devices['Desktop Chrome'],
-        // Turn WebGPU on so both renderer backends are exercised (ADR-0012). Without
-        // `--use-angle=default`, headless Chromium on macOS loses the WebGPU device.
         launchOptions: {
           args: [
-            '--enable-unsafe-webgpu',
-            '--enable-features=Vulkan',
-            '--use-angle=default',
+            // With a GPU, turn WebGPU on so both renderer backends are exercised (ADR-0012).
+            // Without `--use-angle=default`, headless Chromium on macOS loses the WebGPU device.
+            // CI's runners have no GPU, and WebGPU on SwiftShader there loses its device
+            // ("Instance dropped in popErrorScope") part-way through a test, so CI uses the
+            // WebGL 2 backend, as a browser without WebGPU does.
+            ...(process.env.CI
+              ? []
+              : ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=default']),
             // Buzzers and relay clicks (#76) are tested through the audio system, never heard.
             '--mute-audio',
           ],
@@ -67,7 +70,15 @@ export default defineConfig({
       // Silent, like Chromium's --mute-audio: the Settings page can turn sound on (#76).
       use: {
         ...devices['Desktop Firefox'],
-        launchOptions: { firefoxUserPrefs: { 'media.volume_scale': '0.0' } },
+        launchOptions: {
+          firefoxUserPrefs: {
+            'media.volume_scale': '0.0',
+            // CI has no GPU, and Firefox's software WebGL takes over a minute to draw the
+            // Bench's first frames. Its specs don't need the Bench, so on CI it runs without
+            // WebGL, as the app does in any browser that lacks it.
+            ...(process.env.CI ? { 'webgl.disabled': true } : {}),
+          },
+        },
       },
       testIgnore: benchSpecs,
     },
