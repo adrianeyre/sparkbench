@@ -3,7 +3,14 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 import { ledCircuit, load, openWithHooks } from './circuits';
-import { blinker, EXPECTED_PERIOD_S, loadParts, softwareRendering } from './helpers';
+import {
+  blinker,
+  EXPECTED_PERIOD_S,
+  loadParts,
+  SOFTWARE_WEBGPU,
+  softwareRendering,
+  softwareWebGPU,
+} from './helpers';
 import { GIF_LIMITS, palette } from '../../src/ui/capture/gif';
 import { decodeGif } from '../../src/ui/capture/gif-decode.testing';
 
@@ -47,6 +54,7 @@ test.describe('Screenshot and GIF export (#111)', () => {
     // Slow to draw, read back and encode on a software renderer.
     test.setTimeout(240_000);
     await openWithHooks(page);
+    test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
     await load(page, ledCircuit());
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Save picture' }).click();

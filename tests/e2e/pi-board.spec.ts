@@ -65,14 +65,18 @@ test.describe('Pi-style single-board computer (#178)', () => {
 
     // The Wire tool joins its header Pins to the breadboard: GPIO 17 to the resistor, GND to the LED.
     await page.getByTestId('wire-tool').click();
-    for (const [pinId, hole] of [
-      ['GPIO17', 'a40'],
-      ['GND', 'a45'],
-    ] as const) {
+    for (const [n, [pinId, hole]] of (
+      [
+        ['GPIO17', 'a40'],
+        ['GND', 'a45'],
+      ] as const
+    ).entries()) {
       const from = await pinAt(page, id, pinId);
       await page.mouse.click(from.x, from.y);
       const to = await holeAt(page, hole);
       await page.mouse.click(to.x, to.y);
+      // Each Wire is made before the next starts (slow to land on a software renderer).
+      await expect.poll(async () => (await circuitNow(page)).wires.length).toBe(n + 1);
     }
     await page.keyboard.press('Escape');
     const wires = (await circuitNow(page)).wires;

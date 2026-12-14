@@ -491,6 +491,27 @@ export async function softwareRendering(page: Page): Promise<boolean> {
   });
 }
 
+/**
+ * Whether the page renders with WebGPU on a software adapter (Chromium on CI's GPU-less
+ * runners). That draws the Bench, but a second renderer (Parts drawer thumbnails, the
+ * part-info picture, a Board's datasheet stage) and reading pixels back (Save picture)
+ * never finish there.
+ */
+export const SOFTWARE_WEBGPU =
+  'A software WebGPU cannot draw a second renderer or read pixels back';
+export async function softwareWebGPU(page: Page): Promise<boolean> {
+  const hasAdapter = await page.evaluate(async () => {
+    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
+    if (!gpu) return false;
+    try {
+      return (await gpu.requestAdapter()) !== null;
+    } catch {
+      return false;
+    }
+  });
+  return hasAdapter && (await softwareRendering(page));
+}
+
 /** Whether the browser has WebGL 2 (Firefox on CI runs without it; see playwright.config.ts). */
 export async function hasWebGL(page: Page): Promise<boolean> {
   return page.evaluate(() => document.createElement('canvas').getContext('webgl2') !== null);

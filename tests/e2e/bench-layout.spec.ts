@@ -8,6 +8,8 @@ import {
   pin,
   topView,
   waitForBench,
+  SOFTWARE_WEBGPU,
+  softwareWebGPU,
   wire,
 } from './helpers';
 
@@ -107,6 +109,7 @@ test('the Parts drawer shows a picture of each Board', async ({ page }) => {
   test.setTimeout(210_000);
   await page.goto('/');
   await waitForBench(page);
+  test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
   for (const board of ['breadboard', 'perfboard'])
     await expect(
       page.getByTestId('parts-drawer').locator(`button[data-board="${board}"] img.thumb`),

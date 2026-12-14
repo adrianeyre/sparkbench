@@ -1,5 +1,5 @@
 diff --git a/build/three.webgpu.js b/build/three.webgpu.js
-index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..29913f77534571173b97ec1083e1c2e1a2d82c91 100644
+index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..f15f7ef577557f68a26b65f6b95793fe3b01a302 100644
 --- a/build/three.webgpu.js
 +++ b/build/three.webgpu.js
 @@ -6683,7 +6683,7 @@ class Attributes extends DataMap {
@@ -56,8 +56,30 @@ index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..29913f77534571173b97ec1083e1c2e1
  
  		backend.delete( bufferAttribute );
  
+@@ -47331,6 +47331,10 @@ class WebGPUPipelineUtils {
+ 
+ 				}
+ 
++			} ).catch( () => {
++
++				// The device went away (lost or destroyed) before the scope resolved.
++
+ 			} );
+ 
+ 		} else {
+@@ -47492,6 +47496,10 @@ class WebGPUPipelineUtils {
+ 
+ 				}
+ 
++			} ).catch( () => {
++
++				// The device went away (lost or destroyed) before the scope resolved.
++
+ 			} );
+ 
+ 		} else {
 diff --git a/build/three.webgpu.nodes.js b/build/three.webgpu.nodes.js
-index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..bd77f16c3bd729a0720204c3ee5f68db65e60c43 100644
+index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..5f69d9e11296f4f15367f17af6a03a18850157e2 100644
 --- a/build/three.webgpu.nodes.js
 +++ b/build/three.webgpu.nodes.js
 @@ -33217,7 +33217,7 @@ class Attributes extends DataMap {
@@ -114,6 +136,28 @@ index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..bd77f16c3bd729a0720204c3ee5f68db
  
  		backend.delete( bufferAttribute );
  
+@@ -88533,6 +88533,10 @@ class WebGPUPipelineUtils {
+ 
+ 				}
+ 
++			} ).catch( () => {
++
++				// The device went away (lost or destroyed) before the scope resolved.
++
+ 			} );
+ 
+ 		} else {
+@@ -88694,6 +88698,10 @@ class WebGPUPipelineUtils {
+ 
+ 				}
+ 
++			} ).catch( () => {
++
++				// The device went away (lost or destroyed) before the scope resolved.
++
+ 			} );
+ 
+ 		} else {
 diff --git a/src/renderers/common/Attributes.js b/src/renderers/common/Attributes.js
 index d054d0d1e855f2441be501616b89b02b69646075..ff77b5a069196f1b99719efc058055d6386f8552 100644
 --- a/src/renderers/common/Attributes.js
@@ -188,3 +232,29 @@ index 4806f614d86d877b353392f1223b2912386c92d3..38c9e19b357c35ddc6dfb76008ae2e24
  
  		backend.delete( bufferAttribute );
  
+diff --git a/src/renderers/webgpu/utils/WebGPUPipelineUtils.js b/src/renderers/webgpu/utils/WebGPUPipelineUtils.js
+index 1f9aea5b44b74c848bddb71d9dcd582c4c8ee25e..c1c18a21331a8e9ac8e2562ccbd61084308c562f 100644
+--- a/src/renderers/webgpu/utils/WebGPUPipelineUtils.js
++++ b/src/renderers/webgpu/utils/WebGPUPipelineUtils.js
+@@ -275,6 +275,10 @@ class WebGPUPipelineUtils {
+ 
+ 				}
+ 
++			} ).catch( () => {
++
++				// The device went away (lost or destroyed) before the scope resolved.
++
+ 			} );
+ 
+ 		} else {
+@@ -436,6 +440,10 @@ class WebGPUPipelineUtils {
+ 
+ 				}
+ 
++			} ).catch( () => {
++
++				// The device went away (lost or destroyed) before the scope resolved.
++
+ 			} );
+ 
+ 		} else {

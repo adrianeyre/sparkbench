@@ -160,8 +160,9 @@ test.describe('Oscilloscope (#62)', () => {
     page,
   }) => {
     await rcSetup(page);
-    // Slow every solver step, so the Run can't keep up with 1×.
-    await page.evaluate(() => window.__sparkbenchSim!.slowdown(5));
+    // Slow every solver step, so the Run can't keep up with 1×. 5 ms was not always enough:
+    // once the curve flattens the solver takes long steps and caught up again.
+    await page.evaluate(() => window.__sparkbenchSim!.slowdown(20));
     await pressRun(page);
     await expect(page.getByTestId('running-slow')).toContainText(/Running at 0\.\d+×/, {
       timeout: 15_000,

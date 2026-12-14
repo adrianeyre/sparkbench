@@ -1,6 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { clickHole, expectNoSeriousAxeViolations, holeAt, topView, waitForBench } from './helpers';
+import {
+  clickHole,
+  expectNoSeriousAxeViolations,
+  holeAt,
+  SOFTWARE_WEBGPU,
+  softwareWebGPU,
+  topView,
+  waitForBench,
+} from './helpers';
 
 const drawer = (page: Page) => page.getByTestId('parts-drawer');
 /** Built-in Components in the drawer. */
@@ -675,6 +683,7 @@ test.describe('parts drawer (#24)', () => {
     test.setTimeout(THUMBNAILS_TIMEOUT + 30_000);
     await page.goto('/');
     await waitForBench(page);
+    test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
     // One per Component, plus one per Board.
     const boards = await drawer(page).locator('button[data-board]').count();
     await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
@@ -805,11 +814,14 @@ test.describe('parts drawer (#24)', () => {
     test.setTimeout(THUMBNAILS_TIMEOUT + 30_000);
     await page.goto('/');
     await waitForBench(page);
-    // One per Component, plus one per Board.
-    const boards = await drawer(page).locator('button[data-board]').count();
-    await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
-      timeout: THUMBNAILS_TIMEOUT,
-    });
+    // Check the drawer with its thumbnails in, where they can be drawn.
+    if (!(await softwareWebGPU(page))) {
+      // One per Component, plus one per Board.
+      const boards = await drawer(page).locator('button[data-board]').count();
+      await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
+        timeout: THUMBNAILS_TIMEOUT,
+      });
+    }
     const results = await new AxeBuilder({ page })
       .include('[data-testid="parts-drawer"]')
       .analyze();
