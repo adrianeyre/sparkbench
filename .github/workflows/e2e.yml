@@ -1,14 +1,15 @@
 name: End-to-end
 
-# The Playwright suite, apart from CI so the blocking checks (ci.yml) finish in about
-# five minutes. It reports but does not block yet: the imported suite has known
-# failures, tracked in an issue. Make it blocking again (drop `continue-on-error`
-# and fail the gate job) once they are fixed.
+# The Playwright suite, apart from CI so the other checks (ci.yml) finish in about
+# five minutes. It blocks merging like CI does, and release.yml runs it before a
+# release, so nothing ships with a failing end-to-end test.
 
 on:
   pull_request:
   push:
     branches: [main]
+  # release.yml runs these same tests before releasing.
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -52,30 +53,22 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium firefox webkit
 
-      # Non-blocking for now (see the top of this file). One retry, not two, so the
-      # known failures don't triple the run. Playwright stops itself after 25 minutes,
-      # before the job's own timeout, so a slow shard reports rather than being cancelled.
+      # One retry, not two, so a real failure doesn't triple the run. Playwright stops
+      # itself after 25 minutes, before the job's own timeout, so a slow shard reports
+      # what it ran rather than being cancelled.
       - name: Run the end-to-end tests
-        id: e2e
-        continue-on-error: true
         run: pnpm test:e2e --shard=${{ matrix.shard }}/12 --retries=1 --global-timeout=1500000
 
-      - name: Report failures
-        if: steps.e2e.outcome == 'failure'
-        run: |
-          echo "::warning title=End-to-end tests (${{ matrix.shard }}/12)::Some end-to-end tests failed (non-blocking). See the log and the playwright-report-${{ matrix.shard }} artifact."
-          echo "### End-to-end tests (${{ matrix.shard }}/12) had failures (non-blocking)" >> "$GITHUB_STEP_SUMMARY"
-
       - name: Upload the Playwright report
-        if: steps.e2e.outcome == 'failure'
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 14
 
-  # One check named "End-to-end tests", whatever the shard count. It passes while the
-  # suite is non-blocking; a shard that could not run at all (setup or build) still fails it.
+  # One check named "End-to-end tests", whatever the shard count: it passes only when
+  # every shard passed.
   e2e:
     name: End-to-end tests
     needs: e2e-shard

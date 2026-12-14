@@ -1,6 +1,6 @@
 # A release, then a deployment, on every merge to main (ADR-0040).
 #
-# CI runs first. Then semantic-release reads the Conventional Commits since the
+# CI and the end-to-end tests run first. Then semantic-release reads the Conventional Commits since the
 # last tag and picks the next version and its notes; CHANGELOG.md and
 # package.json's version (the version the footer shows) are updated, committed
 # back with `[skip ci]`, tagged `v<version>` and published as a GitHub release.
@@ -32,9 +32,13 @@ jobs:
     name: CI
     uses: ./.github/workflows/ci.yml
 
+  e2e:
+    name: End-to-end
+    uses: ./.github/workflows/e2e.yml
+
   plan:
     name: Plan the release
-    needs: ci
+    needs: [ci, e2e]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

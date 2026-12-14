@@ -10,8 +10,14 @@ const baseURL = `http://localhost:${port}`;
  * They run in Chromium only; the other engines run the shell, save/share,
  * smoke and accessibility specs.
  */
+/**
+ * Firefox, WebKit and the emulated phone draw the Bench without WebGPU (and in software on
+ * CI), so opening a Template or starting the Bench takes several seconds: give them longer.
+ */
+const slowEngine = { timeout: 60_000, expect: { timeout: 15_000 } };
+
 const benchSpecs =
-  /(renderer|bench-layout|camera|flow-chart|program-export|program-files|do-this-step|components|drawer|placement|touch|editing|wiring|undo|run-check|run-controls|settings|fault-visuals|led-brightness|multimeter|explain|challenges|missions|missions-content|exam|progress|lessons|lessons-content|quiz-find|quiz-bands|tour|semiconductors|logic|counter|timer555|servo|sensors|colour-stimulus|keyboard-build|mobile|fullscreen|embed|capture|pwa|perfboard|assembly|quiz-spot|quiz-predict|diagnostics|auto-wire|view-toggles|pin-callouts|daily-challenge|mission-sheet|exam-refinements|oscilloscope|function-generator|graphs|lesson-maths|schematic|pcb|actuators|quality|themes|preferences|microcontroller|templates|robot|pico-python|pi-board|arena|arena-editor|arena-performance|robot-learning|household|household-content|board-library|board-quiz|board-rebuild|board-family|board-missions|buses|part-info|view-dock|stripboard|start-card)\.spec\.ts$/;
+  /(renderer|bench-layout|camera|flow-chart|program-export|program-files|do-this-step|components|drawer|placement|touch|editing|wiring|undo|run-check|run-controls|settings|fault-visuals|led-brightness|multimeter|explain|challenges|missions|missions-content|exam|progress|lessons|lessons-content|quiz-find|quiz-bands|tour|semiconductors|logic|counter|timer555|servo|sensors|colour-stimulus|keyboard-build|mobile|fullscreen|embed|capture|pwa|perfboard|assembly|quiz-spot|quiz-predict|diagnostics|auto-wire|view-toggles|pin-callouts|daily-challenge|mission-sheet|exam-refinements|oscilloscope|function-generator|graphs|lesson-maths|schematic|pcb|actuators|quality|themes|preferences|microcontroller|templates|robot|pico-python|pi-board|arena|arena-editor|arena-performance|robot-learning|household|household-content|board-library|board-quiz|board-rebuild|board-family|board-missions|buses|part-info|view-dock|stripboard|start-card|arena-markings|value-chips|shields|screens|screens-performance|serial-plotter|ir-remote)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -54,6 +60,7 @@ export default defineConfig({
     },
     {
       name: 'firefox',
+      ...slowEngine,
       // Silent, like Chromium's --mute-audio: the Settings page can turn sound on (#76).
       use: {
         ...devices['Desktop Firefox'],
@@ -61,8 +68,18 @@ export default defineConfig({
       },
       testIgnore: benchSpecs,
     },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: benchSpecs },
-    { name: 'mobile-chrome', use: { ...devices['Pixel 7'] }, testIgnore: benchSpecs },
+    {
+      name: 'webkit',
+      ...slowEngine,
+      use: { ...devices['Desktop Safari'] },
+      testIgnore: benchSpecs,
+    },
+    {
+      name: 'mobile-chrome',
+      ...slowEngine,
+      use: { ...devices['Pixel 7'] },
+      testIgnore: benchSpecs,
+    },
   ],
   webServer: {
     command: `pnpm preview --port ${port} --strictPort`,
