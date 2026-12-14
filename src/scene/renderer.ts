@@ -26,12 +26,26 @@ export function hasWebGL2(): boolean {
 }
 
 /**
+ * Whether WebGPU can give an adapter. `navigator.gpu` alone is not enough: a browser can
+ * offer the API with no adapter behind it, and three.js then falls back to WebGL 2, which
+ * throws (uncaught) when WebGL 2 is missing too.
+ */
+async function hasWebGPUAdapter(): Promise<boolean> {
+  const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
+  if (!gpu) return false;
+  try {
+    return (await gpu.requestAdapter()) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Creates three.js's WebGPURenderer, which falls back to WebGL 2 on its own
  * (ADR-0012). Throws UnsupportedRendererError when neither backend works.
  */
 export async function createRenderer(): Promise<RendererHandle> {
-  const gpu = (navigator as Navigator & { gpu?: unknown }).gpu;
-  if (!gpu && !hasWebGL2()) throw new UnsupportedRendererError();
+  if (!hasWebGL2() && !(await hasWebGPUAdapter())) throw new UnsupportedRendererError();
   const renderer = new WebGPURenderer({ antialias: true, alpha: false });
   try {
     await renderer.init();
