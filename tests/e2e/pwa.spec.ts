@@ -64,6 +64,8 @@ async function waitForServiceWorker(page: Page) {
 
 test.describe('Installable PWA (#108)', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'Service worker checks use Chromium');
+  // The service worker precaches the whole build (thousands of files) before it is ready.
+  test.describe.configure({ timeout: 240_000 });
 
   test('the manifest and service worker make the app installable', async ({ page }) => {
     await page.goto('/');

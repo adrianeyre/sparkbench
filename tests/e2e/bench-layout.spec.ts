@@ -262,7 +262,8 @@ test.describe("moving a Component's Pin to another Hole", () => {
     page,
   }) => {
     const bodyAt = () =>
-      page.evaluate(() => window.__sparkbench!.partClientPosition('bat', 'body'));
+      // The 9 V battery's label sleeve covers its case, so it is what the eye (and a ray) meets.
+      page.evaluate(() => window.__sparkbench!.partClientPosition('bat', 'label'));
     const body = await bodyAt();
     expect(body).not.toBeNull();
     await dragWireEnd(page, 'e20', 'b28');

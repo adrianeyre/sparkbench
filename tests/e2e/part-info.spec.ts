@@ -63,8 +63,8 @@ test.describe('part info from the parts drawer', () => {
     await entry.focus();
     await page.keyboard.press('?');
     await expect(dialog(page)).toBeVisible();
-    // The servo is in five Templates and two Quizzes, but no Lesson.
-    await expect(dialog(page).getByRole('tab')).toHaveText([/Templates\s*5/, /Quizzes\s*2/]);
+    // The servo is in eight Templates and four Quizzes, but no Lesson.
+    await expect(dialog(page).getByRole('tab')).toHaveText([/Templates\s*8/, /Quizzes\s*4/]);
     await page.keyboard.press('Escape');
     await expect(dialog(page)).toBeHidden();
     // Focus goes back to the entry it was opened from.

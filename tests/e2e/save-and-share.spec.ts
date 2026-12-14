@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 import { expect, test, type Page } from '@playwright/test';
 
+import { CURRENT_VERSION } from '../../src/model/persistence/migrations';
 import { waitForBenchSettled } from './helpers';
 
 const fixturePath = new URL(
@@ -52,9 +53,10 @@ async function importWithKeyboard(page: Page, path: string, browserName: string)
   const chooser = page.waitForEvent('filechooser');
   // Safari (WebKit) only tabs to buttons with Option+Tab by default.
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  // The open Parts drawer groups come first in the tab order, so this grows with the catalogue.
   for (
     let i = 0;
-    i < 200 && !(await importButton.evaluate((b) => b === document.activeElement));
+    i < 1000 && !(await importButton.evaluate((b) => b === document.activeElement));
     i++
   ) {
     await page.keyboard.press(tab);
@@ -108,7 +110,7 @@ test.describe('JSON export and import', () => {
 
     const exported = await exportJson(page);
     // The v2 file is upgraded on import, so it is exported at the current version.
-    expect(exported).toEqual({ ...fixture, version: 9 });
+    expect(exported).toEqual({ ...fixture, version: CURRENT_VERSION });
 
     // Change the Circuit, then bring the exported file back in.
     await page.getByRole('button', { name: 'Remove Main battery' }).click();

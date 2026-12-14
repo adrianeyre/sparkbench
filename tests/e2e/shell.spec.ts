@@ -157,7 +157,7 @@ test.describe('small screens (#13)', () => {
     await page.getByRole('button', { name: 'Parts', exact: true }).click();
     await expect(drawer).toBeVisible();
     expect(await drawer.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
-    await expect(drawer.getByRole('button', { name: /^Resistor/ })).toBeVisible();
+    await expect(drawer.locator('button[data-definition="resistor"]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
 

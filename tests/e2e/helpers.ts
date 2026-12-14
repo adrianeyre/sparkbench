@@ -283,7 +283,8 @@ export async function dragPart(page: Page, part: string, from: string, to: strin
 export async function tabTo(
   page: Page,
   target: Locator,
-  max = 200,
+  // The open Parts drawer groups come first in the tab order, so this grows with the catalogue.
+  max = 1000,
   key: 'Tab' | 'Shift+Tab' = 'Tab',
 ): Promise<void> {
   for (let i = 0; i < max && !(await target.evaluate((el) => el === document.activeElement)); i++)

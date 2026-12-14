@@ -37,7 +37,7 @@ test.describe('Robot chassis (#206)', () => {
     await page.keyboard.press('Enter');
     await expect(canvas(page)).toBeFocused();
     await expect(page.getByTestId('bench-focus')).toHaveText(
-      'Robot chassis: on the Bench beside the Board. Arrow keys move it; Enter places it.',
+      'Robot chassis, on the Bench beside the Board. Enter places it.',
     );
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');

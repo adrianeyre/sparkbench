@@ -21,7 +21,13 @@ async function simulatedTime(page: Page): Promise<number> {
 test.describe('solver worker', () => {
   test('during a Run of the RC circuit, the main thread keeps at least 55 fps', async ({
     page,
-  }) => {
+    browserName,
+  }, testInfo) => {
+    // Frame rate is measured on desktop Chromium, like the other Bench performance checks.
+    test.skip(
+      browserName !== 'chromium' || testInfo.project.name !== 'chromium',
+      'Frame rate is measured in desktop Chromium',
+    );
     await open(page);
     await page.evaluate(() => window.__sparkbenchSim!.run('rc'));
     await expect.poll(() => simulatedTime(page), { timeout: 15_000 }).toBeGreaterThan(0.2);

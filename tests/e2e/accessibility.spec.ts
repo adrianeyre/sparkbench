@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { reveal } from './helpers';
+import { TEMPLATE_COUNT } from './content-counts';
 
 /** Every WCAG 2.0, 2.1 and 2.2 rule at Levels A and AA that axe-core checks. */
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -96,7 +97,7 @@ for (const [label, colorScheme, theme] of [
       await page.goto('/');
       await page.getByTestId('templates-button').click();
       const dialog = page.getByTestId('templates-dialog');
-      await expect(dialog.locator('li[data-template]')).toHaveCount(347);
+      await expect(dialog.locator('li[data-template]')).toHaveCount(TEMPLATE_COUNT);
       await dialog.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
       await expectNoViolations(page, '[data-testid="templates-dialog"]');
     });
@@ -214,7 +215,7 @@ test.describe('touch targets on a phone (#106)', () => {
     await page.goto('/');
     await page.getByTestId('templates-button').click();
     await expect(page.getByTestId('templates-dialog').locator('li[data-template]')).toHaveCount(
-      347,
+      TEMPLATE_COUNT,
     );
     expect(await undersized(page)).toEqual([]);
   });

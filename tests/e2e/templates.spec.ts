@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openWithHooks, pressRun, selectInList } from './circuits';
 import { ledLevel, choose } from './helpers';
+import { TEMPLATE_COUNT } from './content-counts';
 
 /**
  * Templates (#97): a picker in the Sandbox opens six ready-made Circuits,
@@ -63,7 +64,7 @@ test.beforeEach(async ({ page }) => {
   await openWithHooks(page);
 });
 
-test('the picker lists 347 Templates in 20 categories, is keyboard operable and returns focus', async ({
+test('the picker lists every Template in 20 categories, is keyboard operable and returns focus', async ({
   page,
 }) => {
   const button = page.getByTestId('templates-button');
@@ -72,7 +73,7 @@ test('the picker lists 347 Templates in 20 categories, is keyboard operable and 
   const dialog = page.getByTestId('templates-dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('heading').first()).toBeVisible();
-  await expect(dialog.locator('li[data-template]')).toHaveCount(347);
+  await expect(dialog.locator('li[data-template]')).toHaveCount(TEMPLATE_COUNT);
   await expect(dialog.locator('details[data-category]')).toHaveCount(20);
   // Only the first category starts open.
   await expect(dialog.locator('details[data-category][open]')).toHaveCount(1);
