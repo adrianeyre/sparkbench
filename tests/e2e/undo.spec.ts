@@ -25,8 +25,8 @@ test.describe('undo and redo (#29)', () => {
     await page.keyboard.press('Control+z');
     await page.keyboard.press('Control+z');
     await expect.poll(() => circuitNow(page)).toEqual({ ...built, components: [], wires: [] });
-    await page.keyboard.press('Control+Shift+z');
-    await page.keyboard.press('Control+Shift+z');
+    await page.keyboard.press('Control+Shift+KeyZ');
+    await page.keyboard.press('Control+Shift+KeyZ');
     await expect.poll(() => circuitNow(page)).toEqual(built);
     // Ctrl+Y redoes too, and Meta+Z (Cmd on a Mac) undoes.
     await page.keyboard.press('Meta+z');

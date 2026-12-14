@@ -20,6 +20,8 @@ async function openInfo(page: Page, id: string) {
 
 test.describe('part info from the parts drawer', () => {
   test('the ? under a star shows the part, what it is and where it is used', async ({ page }) => {
+    // The picture is the part's drawer thumbnail: minutes in coming on a software renderer.
+    test.setTimeout(240_000);
     await page.goto('/');
     await waitForBench(page);
     const info = drawer(page).locator('section.group button[data-info="led"]');
@@ -28,7 +30,7 @@ test.describe('part info from the parts drawer', () => {
 
     const d = dialog(page);
     await expect(d.getByRole('heading', { level: 2 })).toHaveText('LED');
-    await expect(d.getByTestId('part-info-image')).toBeVisible();
+    await expect(d.getByTestId('part-info-image')).toBeVisible({ timeout: 180_000 });
     await expect(d.getByTestId('part-info-about')).toContainText(/LED/);
     await expect(d.getByTestId('part-info-facts')).toContainText('Pins');
 
