@@ -544,7 +544,7 @@ describe('transformer (#198)', () => {
 });
 
 describe('electricity meter (#202)', () => {
-  it('adds 1 kWh for a 1 kW load over one simulated hour', () => {
+  it('adds 0.1 kWh for a 1 kW load over six simulated minutes', () => {
     // The appliance draws exactly 1 kW once the supply's 0.35 Ω and the meter's
     // own 0.01 Ω are allowed for: solve P = (230 R / (R + r))² / R for R.
     const r = 0.36;
@@ -570,9 +570,10 @@ describe('electricity meter (#202)', () => {
       ),
       { sampleInterval: 60 },
     );
-    run.advance(3600, undefined, { exact: true });
-    expect(run.meterKWh('meter')).toBeGreaterThan(0.99);
-    expect(run.meterKWh('meter')).toBeLessThan(1.01);
-    // A whole hour of 50 Hz mains: about 100 s alone, longer beside the other test files.
-  }, 400_000);
+    // The meter sums v·i·dt each step, so a tenth of an hour checks the same counting to
+    // the same 1 %. A whole hour of 50 Hz mains took over 400 s in CI.
+    run.advance(360, undefined, { exact: true });
+    expect(run.meterKWh('meter')).toBeGreaterThan(0.099);
+    expect(run.meterKWh('meter')).toBeLessThan(0.101);
+  }, 120_000);
 });
