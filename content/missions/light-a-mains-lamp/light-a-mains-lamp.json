@@ -1,0 +1,124 @@
+{
+  "id": "light-a-mains-lamp",
+  "order": 1001,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "switch",
+          "definitionId": "one-way-switch",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-live",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-switch",
+            "a": { "supply": "+" },
+            "b": { "part": { "kind": "one-way-switch" }, "pin": "COM" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-to-lamp",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "wire-the-neutral",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-switch",
+            "a": { "supply": "+" },
+            "b": { "part": { "kind": "one-way-switch" }, "pin": "COM" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-to-lamp",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "neutral-to-lamp",
+            "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+            "b": { "supply": "-" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "switch-it-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "live-to-switch",
+            "a": { "supply": "+" },
+            "b": { "part": { "kind": "one-way-switch" }, "pin": "COM" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-to-lamp",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "neutral-to-lamp",
+            "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["single-pole"],
+  "requires": []
+}

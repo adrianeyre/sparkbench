@@ -1,0 +1,413 @@
+{
+  "id": "find-converters-and-the-radio",
+  "type": "find-the-part",
+  "order": 305,
+  "topic": "logic-and-digital",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 3.3
+          }
+        },
+        {
+          "id": "adc",
+          "definitionId": "ads1115-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "addr": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "alrt": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "a0": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "a1": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "a2": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "a3": {
+                "type": "hole",
+                "holeId": "a42"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "dac",
+          "definitionId": "mcp4725-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "j38"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j37"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "j35"
+              },
+              "a0": {
+                "type": "hole",
+                "holeId": "j34"
+              },
+              "out": {
+                "type": "hole",
+                "holeId": "j33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "radio",
+          "definitionId": "nrf24l01",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 112,
+              "y": 0,
+              "z": 13
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "shifter",
+          "definitionId": "level-shifter-txs0108",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "va": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "a1": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "a2": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "a3": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "a4": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "a5": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "a6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "a7": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "a8": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "oe": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "vb": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "b1": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "b2": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "b3": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "b4": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "b5": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "b6": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "b7": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "b8": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "h31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp18"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp34"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "radio-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "radio",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "radio-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "radio",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "mcp4725-module",
+      "answer": "dac"
+    },
+    {
+      "id": "level-shifter-txs0108",
+      "answer": "shifter"
+    },
+    {
+      "id": "nrf24l01",
+      "answer": "radio"
+    },
+    {
+      "id": "ads1115-module",
+      "answer": "adc"
+    }
+  ]
+}

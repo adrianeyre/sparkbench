@@ -1,0 +1,551 @@
+{
+  "id": "pick-a-piezo-disc",
+  "order": 245,
+  "topic": "sound-and-music",
+  "requires": ["missions/pick-a-speaker"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "timer",
+          "definitionId": "timer-555",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e21"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f21"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "timer-r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g25"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "timer-r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 3300
+          }
+        },
+        {
+          "id": "timer-c",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a21"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 1e-7
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn35"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "timer-thr-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h23"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "timer-thr-i23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "out-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp17"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "timer-dis-j22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "timer-dis-h25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h40"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-piezo",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-piezo",
+            "part": {
+              "family": "piezo-discs"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "piezo-not-on-output",
+            "a": {
+              "part": {
+                "family": "piezo-discs"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "piezo-not-to-minus",
+            "a": {
+              "part": {
+                "family": "piezo-discs"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "voltage",
+                "reason": "keep-running",
+                "part": {
+                  "family": "piezo-discs"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.1
+              },
+              {
+                "type": "not",
+                "reason": "no-sound",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "no-sound",
+                  "part": {
+                    "family": "piezo-discs"
+                  },
+                  "band": {
+                    "max": 3
+                  },
+                  "window": 0.1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "stuck-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "voltage",
+                  "reason": "stuck-on",
+                  "part": {
+                    "family": "piezo-discs"
+                  },
+                  "band": {
+                    "min": 0.5
+                  },
+                  "window": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "piezo-tweeter",
+          "boardId": "bb",
+          "pins": {
+            "positive": "e31",
+            "negative": "e34"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b31",
+          "to": "c40"
+        }
+      ]
+    },
+    {
+      "id": "add-second",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-piezo",
+            "part": {
+              "family": "piezo-discs"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "piezo-not-on-output",
+            "a": {
+              "part": {
+                "family": "piezo-discs"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "piezo-not-to-minus",
+            "a": {
+              "part": {
+                "family": "piezo-discs"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-second",
+            "part": {
+              "family": "piezo-discs"
+            },
+            "count": 2
+          },
+          {
+            "type": "parallel",
+            "reason": "discs-not-parallel",
+            "parts": [
+              {
+                "family": "piezo-discs"
+              },
+              {
+                "family": "piezo-discs"
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "second-not-to-minus",
+            "a": {
+              "part": {
+                "family": "piezo-discs"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "large-piezo-disc",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a40",
+            "negative": "a43"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["a-tiny-capacitor"]
+}

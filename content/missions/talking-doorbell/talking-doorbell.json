@@ -1,0 +1,536 @@
+{
+  "id": "talking-doorbell",
+  "order": 184,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/button-lamp-on-a-prototyping-shield"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "d29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// A talking doorbell: the ISD1820 records for 2 seconds (REC on D3),\n// then each press of the doorbell (D2) plays the message (PLAYE on D4).\nconst int BELL = 2;\nconst int REC = 3;\nconst int PLAYE = 4;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BELL, INPUT_PULLUP);\n  pinMode(REC, OUTPUT);\n  pinMode(PLAYE, OUTPUT);\n  Serial.println(\"Recording...\");\n  digitalWrite(REC, HIGH);\n  delay(2000);\n  digitalWrite(REC, LOW);\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n  if (digitalRead(BELL) == LOW) {\n    Serial.println(\"Ding dong!\");\n    digitalWrite(PLAYE, HIGH);\n    delay(10);\n    digitalWrite(PLAYE, LOW);\n    delay(2500);\n  }\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "bell-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-c23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rec-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "playe-b26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp24"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-recorder",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-recorder",
+            "part": {
+              "kind": "isd1820"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "recorder-not-powered",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "recorder-not-powered",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rec-not-wired",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "rec"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "playe-not-wired",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "playe"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-ready",
+            "text": "Ready"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "isd1820",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a23",
+            "gnd": "a24",
+            "rec": "a25",
+            "playe": "a26",
+            "playl": "a27",
+            "ft": "a28"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-bell",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-recorder",
+            "part": {
+              "kind": "isd1820"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "recorder-not-powered",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "recorder-not-powered",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rec-not-wired",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "rec"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "playe-not-wired",
+            "a": {
+              "part": {
+                "kind": "isd1820"
+              },
+              "pin": "playe"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bell-not-wired",
+            "a": {
+              "part": {
+                "kind": "push-button"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "bell-not-wired",
+            "a": {
+              "part": {
+                "kind": "push-button"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-ding",
+            "text": "Ding dong!"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e22",
+            "2": "e24",
+            "1b": "f22",
+            "2b": "f24"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["how-it-records", "edge-or-level"]
+}

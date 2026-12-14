@@ -1,0 +1,260 @@
+{
+  "id": "find-the-network-module",
+  "type": "find-the-part",
+  "order": 195,
+  "topic": "logic-and-digital",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "rs485",
+          "definitionId": "max485-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 110,
+              "y": 0,
+              "z": 4
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "can",
+          "definitionId": "mcp2515-can",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 184,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "ethernet",
+          "definitionId": "w5500-ethernet",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 266,
+              "y": 0,
+              "z": 27
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "gsm",
+          "definitionId": "sim800l-gsm",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 317,
+              "y": 0,
+              "z": 7
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "rs485-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rs485-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "can-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "can-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "can",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "ethernet-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "ethernet",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "ethernet-v5",
+          "from": {
+            "type": "pin",
+            "componentId": "ethernet",
+            "pinId": "v5"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp45"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "gsm-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "gsm",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn46"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "max485-module",
+      "answer": "rs485"
+    },
+    {
+      "id": "mcp2515-can",
+      "answer": "can"
+    },
+    {
+      "id": "w5500-ethernet",
+      "answer": "ethernet"
+    },
+    {
+      "id": "sim800l-gsm",
+      "answer": "gsm"
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "add-a-switch",
+  "order": 2,
+  "topic": "switches-and-buttons",
+  "requires": ["missions/light-an-led"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp5"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j10"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn10"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-switch",
+            "part": {
+              "kind": "toggle-switch"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "switch-not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              },
+              {
+                "kind": "toggle-switch"
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "toggle-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "g15",
+            "2": "g17"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "switch-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "switch-not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              },
+              {
+                "kind": "toggle-switch"
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "switch-is-off",
+            "part": {
+              "kind": "toggle-switch",
+              "settings": {
+                "on": {
+                  "oneOf": [true]
+                }
+              }
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.02
+            },
+            "reason": "led-current",
+            "tooLow": "too-dim",
+            "tooHigh": "too-bright",
+            "settle": 0.005
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-off",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "switch-not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              },
+              {
+                "kind": "toggle-switch"
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "switch-is-on",
+            "part": {
+              "kind": "toggle-switch",
+              "settings": {
+                "on": {
+                  "oneOf": [false]
+                }
+              }
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.0005
+            },
+            "reason": "led-still-on"
+          }
+        ]
+      }
+    }
+  ],
+  "deeper": ["open-and-closed"]
+}

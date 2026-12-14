@@ -1,0 +1,381 @@
+{
+  "id": "isd1820-talking-doorbell",
+  "order": 600,
+  "topic": "sound-and-music",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "d29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// A talking doorbell: an ISD1820 records a 2 second message, then the\n// doorbell button (D2) plays it once with a pulse on PLAYE (D4).\nconst int BELL = 2;\nconst int REC = 3;\nconst int PLAYE = 4;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BELL, INPUT_PULLUP);\n  pinMode(REC, OUTPUT);\n  pinMode(PLAYE, OUTPUT);\n  Serial.println(\"Recording...\");\n  digitalWrite(REC, HIGH);   // hold REC to record what the microphone hears\n  delay(2000);\n  digitalWrite(REC, LOW);\n  Serial.println(\"Ready: press the doorbell\");\n}\n\nvoid loop() {\n  if (digitalRead(BELL) == LOW) {\n    Serial.println(\"Ding dong!\");\n    digitalWrite(PLAYE, HIGH);   // a short pulse plays the whole message\n    delay(10);\n    digitalWrite(PLAYE, LOW);\n    delay(2500);   // let it finish before it can start again\n  }\n}\n"
+        },
+        {
+          "id": "doorbell",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "recorder",
+          "definitionId": "isd1820",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "rec": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "playe": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "playl": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "ft": {
+                "type": "hole",
+                "holeId": "a28"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "bell-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-b23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp14"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rec-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "playe-b26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

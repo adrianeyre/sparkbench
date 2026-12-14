@@ -1,0 +1,310 @@
+{
+  "id": "door-sensor-override",
+  "order": 47,
+  "topic": "switches-and-buttons",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "blue"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-e29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "closed-b33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-reed",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-reed",
+            "part": {
+              "kind": "reed-switch"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "reed-not-in-loop",
+            "parts": [
+              {
+                "kind": "reed-switch"
+              },
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.03
+            },
+            "tooLow": "led-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "reed-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "a29",
+            "2": "a33"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e33",
+          "to": "i33"
+        }
+      ]
+    },
+    {
+      "id": "add-override",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "parallel",
+            "reason": "override-not-beside-reed",
+            "parts": [
+              {
+                "kind": "reed-switch"
+              },
+              {
+                "kind": "toggle-switch"
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "override-off",
+            "part": {
+              "kind": "toggle-switch",
+              "settings": {
+                "on": {
+                  "oneOf": [true]
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.03
+            },
+            "tooLow": "led-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "toggle-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "f31",
+            "2": "f33"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["reed"]
+}

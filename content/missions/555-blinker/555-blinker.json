@@ -1,0 +1,755 @@
+{
+  "id": "555-blinker",
+  "order": 7,
+  "topic": "555-timer",
+  "requires": ["missions/build-a-night-light"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 4,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "timer",
+          "definitionId": "timer-555",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h23"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "j23"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "j27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c28"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp40"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "vcc",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "gnd",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "reset",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "r1-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "threshold",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g24"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "trigger",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h24"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "capacitor-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-capacitor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "capacitor-plus",
+            "a": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "timer-555"
+              },
+              "pin": "6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "capacitor-minus",
+            "a": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "i27",
+            "negative": "i28"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-capacitor",
+                "part": {
+                  "kind": "capacitor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "capacitor-plus",
+                "a": {
+                  "part": {
+                    "kind": "capacitor"
+                  },
+                  "pin": "positive"
+                },
+                "b": {
+                  "part": {
+                    "kind": "timer-555"
+                  },
+                  "pin": "6"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "capacitor-minus",
+                "a": {
+                  "part": {
+                    "kind": "capacitor"
+                  },
+                  "pin": "negative"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-led",
+                "part": {
+                  "kind": "led"
+                }
+              },
+              {
+                "type": "series",
+                "reason": "led-not-on-output",
+                "parts": [
+                  {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 2000
+                      }
+                    }
+                  },
+                  {
+                    "kind": "led"
+                  }
+                ],
+                "from": {
+                  "part": {
+                    "kind": "timer-555"
+                  },
+                  "pin": "3"
+                },
+                "to": {
+                  "supply": "-"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "d28",
+            "cathode": "d29"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-capacitor",
+                "part": {
+                  "kind": "capacitor"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "capacitor-plus",
+                "a": {
+                  "part": {
+                    "kind": "capacitor"
+                  },
+                  "pin": "positive"
+                },
+                "b": {
+                  "part": {
+                    "kind": "timer-555"
+                  },
+                  "pin": "6"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "capacitor-minus",
+                "a": {
+                  "part": {
+                    "kind": "capacitor"
+                  },
+                  "pin": "negative"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-led",
+                "part": {
+                  "kind": "led"
+                }
+              },
+              {
+                "type": "series",
+                "reason": "led-not-on-output",
+                "parts": [
+                  {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 2000
+                      }
+                    }
+                  },
+                  {
+                    "kind": "led"
+                  }
+                ],
+                "from": {
+                  "part": {
+                    "kind": "timer-555"
+                  },
+                  "pin": "3"
+                },
+                "to": {
+                  "supply": "-"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "part": {
+                  "kind": "led"
+                },
+                "band": {
+                  "min": 0
+                },
+                "reason": "keep-running",
+                "window": 1.5
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "max": 0.0005
+                  },
+                  "reason": "never-on",
+                  "window": 1.5
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "min": 0.002
+                  },
+                  "reason": "never-off",
+                  "window": 1.5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "speed-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "capacitor-too-big",
+                "part": {
+                  "kind": "capacitor",
+                  "settings": {
+                    "capacitance": {
+                      "max": 5e-5
+                    }
+                  }
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "capacitor-plus",
+                "a": {
+                  "part": {
+                    "kind": "capacitor",
+                    "settings": {
+                      "capacitance": {
+                        "max": 5e-5
+                      }
+                    }
+                  },
+                  "pin": "positive"
+                },
+                "b": {
+                  "part": {
+                    "kind": "timer-555"
+                  },
+                  "pin": "6"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "capacitor-minus",
+                "a": {
+                  "part": {
+                    "kind": "capacitor",
+                    "settings": {
+                      "capacitance": {
+                        "max": 5e-5
+                      }
+                    }
+                  },
+                  "pin": "negative"
+                },
+                "b": {
+                  "supply": "-"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-led",
+                "part": {
+                  "kind": "led"
+                }
+              },
+              {
+                "type": "series",
+                "reason": "led-not-on-output",
+                "parts": [
+                  {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "max": 2000
+                      }
+                    }
+                  },
+                  {
+                    "kind": "led"
+                  }
+                ],
+                "from": {
+                  "part": {
+                    "kind": "timer-555"
+                  },
+                  "pin": "3"
+                },
+                "to": {
+                  "supply": "-"
+                }
+              }
+            ]
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "part": {
+                  "kind": "led"
+                },
+                "band": {
+                  "min": 0
+                },
+                "reason": "keep-running",
+                "window": 1
+              },
+              {
+                "type": "not",
+                "reason": "never-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "max": 0.0005
+                  },
+                  "reason": "never-on",
+                  "window": 1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "never-off",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "part": {
+                    "kind": "led"
+                  },
+                  "band": {
+                    "min": 0.002
+                  },
+                  "reason": "never-off",
+                  "window": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deeper": ["timing"]
+}

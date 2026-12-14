@@ -1,0 +1,147 @@
+{
+  "id": "esp01-wifi-hello",
+  "order": 437,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "esp",
+          "definitionId": "esp01-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 112,
+              "y": 0,
+              "z": 11
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <ESP8266WiFi.h>\n#include <ESP8266HTTPClient.h>\n\n// The ESP-01 only runs with CH_PD pulled up to 3.3 V.\nHTTPClient http;\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  WiFi.begin(\"Sparkbench\", \"password\");\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(250);\n  }\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, LOW);   // LOW lights the blue LED\n  http.begin(\"http://sparkbench.local/hello\");\n  http.POST(\"ESP-01 awake\");\n  http.end();\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(3000);\n}\n",
+          "programLanguage": "c"
+        },
+        {
+          "id": "pullup",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "esp-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "esp",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "esp-CH_PD",
+          "from": {
+            "type": "pin",
+            "componentId": "esp",
+            "pinId": "CH_PD"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "esp-VCC",
+          "from": {
+            "type": "pin",
+            "componentId": "esp",
+            "pinId": "VCC"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

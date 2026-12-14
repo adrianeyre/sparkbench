@@ -1,0 +1,120 @@
+{
+  "id": "hall-effect-sensors",
+  "order": 9,
+  "topic": "sensors",
+  "requires": [],
+  "deeper": ["hysteresis"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 5 }
+        },
+        {
+          "id": "hall",
+          "definitionId": "hall-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": { "type": "hole", "holeId": "a30" },
+              "gnd": { "type": "hole", "holeId": "a31" },
+              "out": { "type": "hole", "holeId": "a32" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "i34" },
+              "2": { "type": "hole", "holeId": "i30" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 220 }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "f30" },
+              "cathode": { "type": "hole", "holeId": "f31" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "colour": "green" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-e30",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e30" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp22" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-c31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn31" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn25" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "field-e32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "f34" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

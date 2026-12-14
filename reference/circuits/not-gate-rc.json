@@ -1,0 +1,348 @@
+{
+  "name": "not-gate-rc",
+  "description": "74HC04 inverter on 5 V driven by a 100 Hz square wave (50 Ω), driving 1 kΩ into 1 µF",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "Vcc",
+        "kind": "voltageSource",
+        "nodes": ["vcc", "0"],
+        "voltage": 5
+      },
+      {
+        "id": "Vgen",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 5,
+        "seriesResistance": 50,
+        "waveform": {
+          "shape": "square",
+          "frequency": 100,
+          "amplitude": 2.5,
+          "offset": 2.5
+        }
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["out", "rc"],
+        "resistance": 1000
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["rc", "0"],
+        "capacitance": 0.000001
+      },
+      {
+        "id": "U1/g1:y#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g1:y#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "out"],
+        "current": 0
+      },
+      {
+        "id": "U1/g2:y#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:4", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g2:y#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "U1:4"],
+        "current": 0
+      },
+      {
+        "id": "U1/g3:y#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:6", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g3:y#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "U1:6"],
+        "current": 0
+      },
+      {
+        "id": "U1/g4:y#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:8", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g4:y#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "U1:8"],
+        "current": 0
+      },
+      {
+        "id": "U1/g5:y#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:10", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g5:y#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "U1:10"],
+        "current": 0
+      },
+      {
+        "id": "U1/g6:y#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:12", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g6:y#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "U1:12"],
+        "current": 0
+      },
+      {
+        "id": "U1/g1:leak:14",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["vcc", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g1:leak:1",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["in", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g1:leak:2",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g2:leak:3",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:3", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g2:leak:4",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:4", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g3:leak:5",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:5", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g3:leak:6",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:6", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g4:leak:9",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:9", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g4:leak:8",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:8", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g5:leak:11",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:11", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g5:leak:10",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:10", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g6:leak:13",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:13", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/g6:leak:12",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:12", "0"],
+        "resistance": 1000000000
+      }
+    ],
+    "digital": [
+      {
+        "id": "U1/g1",
+        "component": "U1",
+        "logic": "not",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "a": {
+            "node": "in"
+          }
+        },
+        "outputs": {
+          "y": {
+            "type": "pushPull",
+            "resistor": "U1/g1:y#r",
+            "source": "U1/g1:y#i"
+          }
+        },
+        "propagationDelay": 1e-8,
+        "outputResistance": 50
+      },
+      {
+        "id": "U1/g2",
+        "component": "U1",
+        "logic": "not",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "a": {
+            "node": "U1:3"
+          }
+        },
+        "outputs": {
+          "y": {
+            "type": "pushPull",
+            "resistor": "U1/g2:y#r",
+            "source": "U1/g2:y#i"
+          }
+        },
+        "propagationDelay": 1e-8,
+        "outputResistance": 50
+      },
+      {
+        "id": "U1/g3",
+        "component": "U1",
+        "logic": "not",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "a": {
+            "node": "U1:5"
+          }
+        },
+        "outputs": {
+          "y": {
+            "type": "pushPull",
+            "resistor": "U1/g3:y#r",
+            "source": "U1/g3:y#i"
+          }
+        },
+        "propagationDelay": 1e-8,
+        "outputResistance": 50
+      },
+      {
+        "id": "U1/g4",
+        "component": "U1",
+        "logic": "not",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "a": {
+            "node": "U1:9"
+          }
+        },
+        "outputs": {
+          "y": {
+            "type": "pushPull",
+            "resistor": "U1/g4:y#r",
+            "source": "U1/g4:y#i"
+          }
+        },
+        "propagationDelay": 1e-8,
+        "outputResistance": 50
+      },
+      {
+        "id": "U1/g5",
+        "component": "U1",
+        "logic": "not",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "a": {
+            "node": "U1:11"
+          }
+        },
+        "outputs": {
+          "y": {
+            "type": "pushPull",
+            "resistor": "U1/g5:y#r",
+            "source": "U1/g5:y#i"
+          }
+        },
+        "propagationDelay": 1e-8,
+        "outputResistance": 50
+      },
+      {
+        "id": "U1/g6",
+        "component": "U1",
+        "logic": "not",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "a": {
+            "node": "U1:13"
+          }
+        },
+        "outputs": {
+          "y": {
+            "type": "pushPull",
+            "resistor": "U1/g6:y#r",
+            "source": "U1/g6:y#i"
+          }
+        },
+        "propagationDelay": 1e-8,
+        "outputResistance": 50
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.028,
+    "sampleInterval": 0.00007,
+    "nodes": ["in", "out", "rc"]
+  }
+}

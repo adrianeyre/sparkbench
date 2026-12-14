@@ -1,0 +1,63 @@
+{
+  "id": "fridges-move-heat",
+  "order": 26,
+  "topic": "household-wiring",
+  "requires": [],
+  "deeper": ["heat-pumps"],
+  "related": ["missions/fridge-thermostat-build", "quizzes/heat-and-thermostat-faults"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 12,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "thermostat",
+          "definitionId": "thermostat",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "setTemperature": 4, "differential": 2, "mode": "cooling" }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 25, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "thermostat", "pinId": "1" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "thermostat", "pinId": "2" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        }
+      ]
+    }
+  }
+}

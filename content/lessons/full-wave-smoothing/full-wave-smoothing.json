@@ -1,0 +1,142 @@
+{
+  "id": "full-wave-smoothing",
+  "order": 8,
+  "topic": "capacitors",
+  "requires": [],
+  "deeper": ["two-drops"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "generator",
+          "definitionId": "function-generator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "waveform": "sine", "frequency": 50, "amplitude": 8, "offset": 0 }
+        },
+        {
+          "id": "bridge",
+          "definitionId": "bridge-rectifier",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "a29" },
+              "ac1": { "type": "hole", "holeId": "a31" },
+              "ac2": { "type": "hole", "holeId": "a33" },
+              "negative": { "type": "hole", "holeId": "a35" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "capacitor",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "f29" },
+              "negative": { "type": "hole", "holeId": "f30" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "capacitance": 0.00047 }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "i29" },
+              "2": { "type": "hole", "holeId": "i33" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 1000 }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "f33" },
+              "cathode": { "type": "hole", "holeId": "f32" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "colour": "green" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "dc-e29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h29" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-c31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp24" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-c33",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c33" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn27" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "gnd-e35",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e35" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "j32" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "gnd-h32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "h32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h30" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

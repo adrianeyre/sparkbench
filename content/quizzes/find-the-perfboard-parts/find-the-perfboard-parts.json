@@ -1,0 +1,209 @@
+{
+  "id": "find-the-perfboard-parts",
+  "type": "find-the-part",
+  "order": 317,
+  "topic": "basics",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 10,
+    "circuit": {
+      "boards": [
+        {
+          "id": "pb",
+          "kind": "perfboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "bat",
+          "definitionId": "battery",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -95,
+              "y": 0,
+              "z": 70
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "pb",
+            "pins": {
+              "1": {
+                "type": "pad",
+                "padId": "a1"
+              },
+              "2": {
+                "type": "pad",
+                "padId": "a5"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "pb",
+            "pins": {
+              "anode": {
+                "type": "pad",
+                "padId": "a6"
+              },
+              "cathode": {
+                "type": "pad",
+                "padId": "a7"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "d1",
+          "definitionId": "diode",
+          "placement": {
+            "type": "board",
+            "boardId": "pb",
+            "pins": {
+              "anode": {
+                "type": "pad",
+                "padId": "d1"
+              },
+              "cathode": {
+                "type": "pad",
+                "padId": "d5"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "lead-plus",
+          "from": {
+            "type": "pin",
+            "componentId": "bat",
+            "pinId": "positive"
+          },
+          "to": {
+            "type": "pad",
+            "boardId": "pb",
+            "padId": "b1"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "lead-minus",
+          "from": {
+            "type": "pin",
+            "componentId": "bat",
+            "pinId": "negative"
+          },
+          "to": {
+            "type": "pad",
+            "boardId": "pb",
+            "padId": "b7"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        }
+      ],
+      "joints": [
+        {
+          "id": "j1",
+          "componentId": "r1",
+          "pinId": "1"
+        },
+        {
+          "id": "j2",
+          "componentId": "r1",
+          "pinId": "2"
+        },
+        {
+          "id": "j3",
+          "componentId": "led",
+          "pinId": "anode"
+        },
+        {
+          "id": "j4",
+          "componentId": "led",
+          "pinId": "cathode"
+        },
+        {
+          "id": "j5",
+          "componentId": "d1",
+          "pinId": "anode"
+        },
+        {
+          "id": "j6",
+          "componentId": "d1",
+          "pinId": "cathode"
+        }
+      ],
+      "bridges": [
+        {
+          "id": "br1",
+          "boardId": "pb",
+          "from": "b1",
+          "to": "a1"
+        },
+        {
+          "id": "br2",
+          "boardId": "pb",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "id": "br3",
+          "boardId": "pb",
+          "from": "a7",
+          "to": "b7"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "battery",
+      "answer": "bat"
+    },
+    {
+      "id": "resistor",
+      "answer": "r1"
+    },
+    {
+      "id": "led",
+      "answer": "led"
+    },
+    {
+      "id": "diode",
+      "answer": "d1"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "solar-roof-lamps",
+  "order": 1016,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "panel",
+          "definitionId": "solar-panel",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 300 }
+        },
+        {
+          "id": "inverter",
+          "definitionId": "inverter",
+          "placement": { "type": "bench", "position": { "x": -74.38, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "voltage": "24", "supply": "230V50Hz" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "panel", "pinId": "positive" },
+          "to": { "type": "pin", "componentId": "inverter", "pinId": "dcPositive" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "panel", "pinId": "negative" },
+          "to": { "type": "pin", "componentId": "inverter", "pinId": "dcNegative" },
+          "bendPoints": [],
+          "colour": "#889988"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-kitchen",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "inverter" }, "pin": "live" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "inverter" }, "pin": "neutral" }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder", "settings": { "wattage": { "min": 100 } } },
+            "band": { "min": 0.9 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-hall",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "inverter" }, "pin": "live" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "inverter" }, "pin": "neutral" }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "one-lamp",
+            "part": { "kind": "lamp-holder", "settings": { "wattage": { "min": 100 } } },
+            "count": 2
+          },
+          {
+            "type": "parallel",
+            "reason": "one-lamp",
+            "parts": [{ "kind": "lamp-holder" }, { "kind": "lamp-holder" }]
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder", "settings": { "wattage": { "min": 100 } } },
+            "band": { "min": 0.9 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["budget"],
+  "requires": []
+}

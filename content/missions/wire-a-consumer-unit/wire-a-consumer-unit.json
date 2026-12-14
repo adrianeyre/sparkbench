@@ -1,0 +1,243 @@
+{
+  "id": "wire-a-consumer-unit",
+  "order": 1006,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "consumer-unit",
+          "definitionId": "consumer-unit",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 95.24 } },
+          "rotation": 0,
+          "settings": { "mainSwitch": true, "mcb1": 6, "mcb2": 16, "mcb3": 32 }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 26.96, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        },
+        {
+          "id": "cooker",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 82.58, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 3000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "feed-the-unit",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "unit-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "lighting-circuit",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "unit-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "N" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "cooker-circuit",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "unit-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cooker-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L3" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cooker-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N3" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cooker-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E3" },
+            "b": { "part": { "kind": "appliance" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "power-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "unit-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "unit-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N1" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cooker-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L3" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cooker-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N3" },
+            "b": { "part": { "kind": "appliance" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "cooker-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E3" },
+            "b": { "part": { "kind": "appliance" }, "pin": "E" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "cooker-cold",
+            "part": { "kind": "appliance" },
+            "band": { "min": 12 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["main-switch"],
+  "requires": ["missions/a-lit-corridor"]
+}

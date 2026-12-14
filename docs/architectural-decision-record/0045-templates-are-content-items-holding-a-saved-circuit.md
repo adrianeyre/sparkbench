@@ -1,0 +1,7 @@
+# Templates are content items holding a saved Circuit
+
+A Template (#97) is a ready-made Circuit that opens in the Sandbox ready to Run. Templates live with the other learning content, in `content/templates/<id>/`: the JSON holds the Circuit in the save format (`{ format, version, circuit }`) and the per-language Markdown holds its `title`, `summary` and a `run` line saying what to try once it is running (ADR-0018). They load through the same lazy content index, so the Template picker costs nothing until it is opened, and `pnpm content:check` validates each Circuit with the save format's migrations and validation, exactly as an imported file is loaded.
+
+Keeping the Circuit in the save format, rather than in a looser authoring shape, means a Template is checked by the same code that reads a user's saved Circuit, and it keeps loading when the format version changes: an old Template is migrated forward like an old save. A unit test bumps the format version with a no-op migration and checks every Template still loads, and the Templates Run without a Fault in the unit and end-to-end tests.
+
+Opening a Template replaces the Circuit on the Bench as one undoable edit. The Components are ordinary Components, so they can be swapped, moved and changed like any other. Templates are not progress: nothing is completed, unlocked or awarded by opening one, so the progress record ignores the kind.

@@ -1,0 +1,113 @@
+{
+  "id": "neon-mains-indicator",
+  "order": 47,
+  "topic": "leds-and-diodes",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 151,
+              "y": 0,
+              "z": 47
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "ballast",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220000
+          }
+        },
+        {
+          "id": "neon",
+          "definitionId": "ne2-neon-lamp",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "mains-L",
+          "from": {
+            "type": "pin",
+            "componentId": "mains",
+            "pinId": "L"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#7a4a21"
+        },
+        {
+          "id": "mains-N",
+          "from": {
+            "type": "pin",
+            "componentId": "mains",
+            "pinId": "N"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "bendPoints": [],
+          "colour": "#2456c8"
+        }
+      ]
+    }
+  }
+}

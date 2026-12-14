@@ -1,0 +1,1045 @@
+{
+  "id": "bakery-queue-on-a-bare-lcd",
+  "order": 137,
+  "topic": "screens-and-displays",
+  "requires": ["missions/hello-on-an-lcd"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c51"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c52"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c53"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c54"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c55"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c56"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c57"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h52"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h53"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h54"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h55"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h56"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h57"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin\nfrom gpio_lcd import GpioLcd\nimport time\n\n# A bakery's queue sign: the bare 16x2 LCD on six wires, no backpack.\nlcd = GpioLcd(rs_pin=Pin(6), enable_pin=Pin(7),\n              d4_pin=Pin(8), d5_pin=Pin(9), d6_pin=Pin(10), d7_pin=Pin(11),\n              num_lines=2, num_columns=16)\n\n# A custom character: 8 rows of 5 dots, 1 lights a dot.\nlcd.custom_char(0, bytearray([0, 10, 31, 31, 14, 4, 0, 0]))\nlcd.putstr('Now serving ' + chr(0))\nticket = 1\nwhile True:\n    lcd.move_to(0, 1)\n    lcd.putstr('Ticket ' + str(ticket) + '  ')\n    ticket += 1\n    time.sleep(1)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c7"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn2"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e11",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn1"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-e25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rs-c10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "e-e12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "d4-e17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a48"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "d5-e18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a49"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "d6-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a51"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "d7-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a52"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-lcd",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lcd",
+            "part": {
+              "kind": "lcd-1602"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "vss"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "vdd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "rw"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "rs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "e"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d4"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d5"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d6"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d7"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP11"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "lcd-1602",
+          "boardId": "bb",
+          "pins": {
+            "vss": "a7",
+            "vdd": "a8",
+            "v0": "a9",
+            "rs": "a10",
+            "rw": "a11",
+            "e": "a12",
+            "d0": "a13",
+            "d1": "a14",
+            "d2": "a15",
+            "d3": "a16",
+            "d4": "a17",
+            "d5": "a18",
+            "d6": "a19",
+            "d7": "a20",
+            "a": "a21",
+            "k": "a22"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e8",
+          "to": "f8"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d8",
+          "to": "d25"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e9",
+          "to": "f9"
+        }
+      ]
+    },
+    {
+      "id": "add-contrast",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lcd",
+            "part": {
+              "kind": "lcd-1602"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "vss"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "vdd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "rw"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "rs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "e"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d4"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d5"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d6"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d7"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-contrast",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "v0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-backlight",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "k"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "g8",
+            "2": "g10",
+            "wiper": "g9"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c25",
+            "2": "c21"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lcd",
+            "part": {
+              "kind": "lcd-1602"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "vss"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "vdd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "VBUS"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-powered",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "rw"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "rs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "e"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d4"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d5"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d6"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lcd-not-wired",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "d7"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-contrast",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "v0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-backlight",
+            "a": {
+              "part": {
+                "kind": "lcd-1602"
+              },
+              "pin": "k"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "lcd-blank",
+            "text": "Now serving",
+            "part": {
+              "kind": "lcd-1602"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["four-bit", "logic-levels"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin\nfrom gpio_lcd import GpioLcd\nimport time\n\n# A bakery's queue sign: the bare 16x2 LCD on six wires, no backpack.\nlcd = GpioLcd(rs_pin=Pin(6), enable_pin=Pin(7),\n              d4_pin=Pin(8), d5_pin=Pin(9), d6_pin=Pin(10), d7_pin=Pin(11),\n              num_lines=2, num_columns=16)\n\n# A custom character: 8 rows of 5 dots, 1 lights a dot.\nlcd.custom_char(0, bytearray([0, 10, 31, 31, 14, 4, 0, 0]))\nlcd.putstr('Now serving ' + chr(0))\nticket = 1\nwhile True:\n    lcd.move_to(0, 1)\n    lcd.putstr('Ticket ' + str(ticket) + '  ')\n    ticket += 1\n    time.sleep(1)\n",
+      "c": "#include <LiquidCrystal.h>\n\n// A bakery's queue sign: the bare 16x2 LCD on six wires, no backpack.\n// RS GP6, E GP7, D4-D7 on GP8-GP11.\nLiquidCrystal lcd(6, 7, 8, 9, 10, 11);\n\n// A custom character: 8 rows of 5 dots, 1 lights a dot.\nbyte heart[8] = {0, 10, 31, 31, 14, 4, 0, 0};\nint ticket = 1;\n\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.createChar(0, heart);\n  // createChar leaves the LCD writing to its character memory: move back to the screen.\n  lcd.setCursor(0, 0);\n  lcd.print(\"Now serving \");\n  lcd.write(0);\n}\n\nvoid loop() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"Ticket \");\n  lcd.print(ticket);\n  lcd.print(\"  \");\n  ticket++;\n  delay(1000);\n}\n"
+    }
+  }
+}

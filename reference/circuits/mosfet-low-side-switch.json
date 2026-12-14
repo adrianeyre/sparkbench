@@ -1,0 +1,44 @@
+{
+  "name": "mosfet-low-side-switch",
+  "description": "N-channel MOSFET (2N7000-style, Level 1) as a low-side switch: 5 V on the gate through 100 \u03a9 turns on a 100 \u03a9 load from 12 V",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 12,
+        "seriesResistance": 0.05
+      },
+      {
+        "id": "VG",
+        "kind": "voltageSource",
+        "nodes": ["gin", "0"],
+        "voltage": 5
+      },
+      {
+        "id": "RG",
+        "kind": "resistor",
+        "nodes": ["gin", "g"],
+        "resistance": 100
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["vdd", "d"],
+        "resistance": 100
+      },
+      {
+        "id": "M1/m",
+        "kind": "mosfet",
+        "nodes": ["d", "g", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 2.1,
+        "transconductance": 0.1,
+        "channelLengthModulation": 0.02
+      }
+    ]
+  },
+  "op": true
+}

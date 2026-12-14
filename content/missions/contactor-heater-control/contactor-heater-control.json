@@ -1,0 +1,126 @@
+{
+  "id": "contactor-heater-control",
+  "order": 1023,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-contactor",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-contactor", "part": { "kind": "contactor" } },
+          {
+            "type": "sameNet",
+            "reason": "no-contactor",
+            "a": { "part": { "kind": "contactor" }, "pin": "l1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-neutral",
+            "a": { "part": { "kind": "contactor" }, "pin": "A2" },
+            "b": { "supply": "-" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-heater",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-contactor", "part": { "kind": "contactor" } },
+          {
+            "type": "sameNet",
+            "reason": "no-contactor",
+            "a": { "part": { "kind": "contactor" }, "pin": "l1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-neutral",
+            "a": { "part": { "kind": "contactor" }, "pin": "A2" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-heater",
+            "a": { "part": { "kind": "appliance" }, "pin": "L" },
+            "b": { "part": { "kind": "contactor" }, "pin": "t1" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "heater-on",
+            "part": { "kind": "appliance" },
+            "band": { "max": 0.01 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-contactor", "part": { "kind": "contactor" } },
+          {
+            "type": "sameNet",
+            "reason": "no-contactor",
+            "a": { "part": { "kind": "contactor" }, "pin": "l1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-neutral",
+            "a": { "part": { "kind": "contactor" }, "pin": "A2" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-heater",
+            "a": { "part": { "kind": "appliance" }, "pin": "L" },
+            "b": { "part": { "kind": "contactor" }, "pin": "t1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-switch",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "contactor" }, "pin": "A1" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "heater-off",
+            "part": { "kind": "appliance" },
+            "band": { "min": 12 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["wrong-coil"],
+  "requires": ["missions/usb-socket-light"]
+}

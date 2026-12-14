@@ -1,0 +1,186 @@
+{
+  "id": "consumer-unit-three-circuits",
+  "order": 625,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "consumer-unit",
+          "definitionId": "consumer-unit",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 95.24 } },
+          "rotation": 0,
+          "settings": { "mainSwitch": true, "mcb1": 6, "mcb2": 16, "mcb3": 32 }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 26.96, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        },
+        {
+          "id": "socket",
+          "definitionId": "socket",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 155.94 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "plug",
+          "definitionId": "plug",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 155.94 } },
+          "rotation": 0,
+          "settings": { "fuse": 13 }
+        },
+        {
+          "id": "kettle",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 143.24 } },
+          "rotation": 0,
+          "settings": { "power": 2000, "kind": "kettle", "fault": "none" }
+        },
+        {
+          "id": "cooker",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 143.24 } },
+          "rotation": 0,
+          "settings": { "power": 3000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "consumer-unit", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "consumer-unit", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "consumer-unit", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "L1" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "N1" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "L2" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "N2" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w8",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "E2" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w9",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "outL" },
+          "to": { "type": "pin", "componentId": "plug", "pinId": "pinL" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w10",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "outN" },
+          "to": { "type": "pin", "componentId": "plug", "pinId": "pinN" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w11",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "outE" },
+          "to": { "type": "pin", "componentId": "plug", "pinId": "pinE" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w12",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "kettle", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w13",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "kettle", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w14",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "kettle", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w15",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "L3" },
+          "to": { "type": "pin", "componentId": "cooker", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w16",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "N3" },
+          "to": { "type": "pin", "componentId": "cooker", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w17",
+          "from": { "type": "pin", "componentId": "consumer-unit", "pinId": "E3" },
+          "to": { "type": "pin", "componentId": "cooker", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  }
+}

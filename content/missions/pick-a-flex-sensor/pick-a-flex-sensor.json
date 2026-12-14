@@ -1,0 +1,274 @@
+{
+  "id": "pick-a-flex-sensor",
+  "order": 222,
+  "topic": "sensors",
+  "requires": ["missions/ptc-cuts-the-current"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-flex",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flex",
+            "part": {
+              "family": "flex-sensors"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "flex-not-to-plus",
+            "a": {
+              "part": {
+                "family": "flex-sensors"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "flex-not-at-mid",
+            "a": {
+              "part": {
+                "family": "flex-sensors"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "flat-voltage",
+            "at": {
+              "part": {
+                "family": "flex-sensors"
+              },
+              "pin": "2"
+            },
+            "band": {
+              "min": 1,
+              "max": 3
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "flex-sensor-short",
+          "boardId": "bb",
+          "pins": {
+            "1": "c32",
+            "2": "c30"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "bend-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flex",
+            "part": {
+              "family": "flex-sensors"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "flex-not-to-plus",
+            "a": {
+              "part": {
+                "family": "flex-sensors"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "flex-not-at-mid",
+            "a": {
+              "part": {
+                "family": "flex-sensors"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "bent-voltage",
+            "at": {
+              "part": {
+                "family": "flex-sensors"
+              },
+              "pin": "2"
+            },
+            "band": {
+              "max": 1.2
+            },
+            "tooHigh": "still-flat"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-it-bends"]
+}

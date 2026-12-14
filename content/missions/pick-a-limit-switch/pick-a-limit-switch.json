@@ -1,0 +1,263 @@
+{
+  "id": "pick-a-limit-switch",
+  "order": 282,
+  "topic": "switches-and-buttons",
+  "requires": ["missions/pick-a-changeover-switch"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f32"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "b-e32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-c34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-limit",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-limit",
+            "part": {
+              "family": "limit-switches"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "limit-not-in-place",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "family": "limit-switches"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "limit-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "a30",
+            "2": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "press-lever",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-limit",
+            "part": {
+              "family": "limit-switches"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "limit-not-in-place",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "family": "limit-switches"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.004,
+              "max": 0.025
+            },
+            "tooLow": "led-dark"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["end-stops"]
+}

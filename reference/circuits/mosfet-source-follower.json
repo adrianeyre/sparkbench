@@ -1,0 +1,37 @@
+{
+  "name": "mosfet-source-follower",
+  "description": "N-channel MOSFET source follower: drain on 9 V, gate at 5 V, 1 k\u03a9 from source to 0 V (the source sits a threshold and a bit below the gate)",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 9
+      },
+      {
+        "id": "VG",
+        "kind": "voltageSource",
+        "nodes": ["g", "0"],
+        "voltage": 5
+      },
+      {
+        "id": "M1/m",
+        "kind": "mosfet",
+        "nodes": ["vdd", "g", "s"],
+        "polarity": "nmos",
+        "thresholdVoltage": 2.1,
+        "transconductance": 0.1,
+        "channelLengthModulation": 0.02
+      },
+      {
+        "id": "RS",
+        "kind": "resistor",
+        "nodes": ["s", "0"],
+        "resistance": 1000
+      }
+    ]
+  },
+  "op": true
+}

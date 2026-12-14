@@ -1,0 +1,383 @@
+{
+  "id": "adjustable-bench-supply-lm317",
+  "order": 392,
+  "topic": "power-supplies-and-batteries",
+  "requires": ["missions/surge-guard"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 240
+          }
+        },
+        {
+          "id": "r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 720
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "adj-e28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "out-d29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-e30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "led-a-h28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-lm317",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lm317",
+            "part": {
+              "kind": "regulator-lm317"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "regulator-lm317"
+              },
+              "pin": "input"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adj-not-on-resistor",
+            "a": {
+              "part": {
+                "kind": "regulator-lm317"
+              },
+              "pin": "adj"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 200,
+                    "max": 280
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "not-five-volts",
+            "at": {
+              "part": {
+                "kind": "regulator-lm317"
+              },
+              "pin": "output"
+            },
+            "band": {
+              "min": 4.7,
+              "max": 5.4
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "regulator-lm317",
+          "boardId": "bb",
+          "pins": {
+            "adj": "a28",
+            "output": "a29",
+            "input": "a30"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "turn-it-up",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-lm317",
+            "part": {
+              "kind": "regulator-lm317"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "regulator-lm317"
+              },
+              "pin": "input"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "adj-not-on-resistor",
+            "a": {
+              "part": {
+                "kind": "regulator-lm317"
+              },
+              "pin": "adj"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 200,
+                    "max": 280
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "not-nine-volts",
+            "at": {
+              "part": {
+                "kind": "regulator-lm317"
+              },
+              "pin": "output"
+            },
+            "band": {
+              "min": 8.6,
+              "max": 9.6
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["the-formula"]
+}

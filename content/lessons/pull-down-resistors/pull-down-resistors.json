@@ -1,0 +1,93 @@
+{
+  "id": "pull-down-resistors",
+  "order": 4,
+  "topic": "switches-and-buttons",
+  "requires": [],
+  "deeper": ["choosing-the-value"],
+  "related": ["missions/add-a-switch"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "e29" },
+              "2": { "type": "hole", "holeId": "e31" },
+              "1b": { "type": "hole", "holeId": "f29" },
+              "2b": { "type": "hole", "holeId": "f31" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pull-down",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a31" },
+              "2": { "type": "hole", "holeId": "a35" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 10000 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp24" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b35",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b35" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn29" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

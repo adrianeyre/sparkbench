@@ -1,0 +1,704 @@
+{
+  "id": "big-motor-bts7960",
+  "order": 407,
+  "topic": "motors-and-movement",
+  "requires": ["missions/scrapyard-crane"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "h52"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "d52"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "d51"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "d50"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "d49"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "d48"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "d47"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "d46"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "d45"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "d44"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "d38"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "const int RPWM = 5;  // BTS7960: RPWM pushes the rod out\nconst int LPWM = 6;  // and LPWM pulls it in\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RPWM, OUTPUT);\n  pinMode(LPWM, OUTPUT);\n}\n\nvoid loop() {\n  Serial.println(\"Rod out\");\n  digitalWrite(LPWM, LOW);\n  analogWrite(RPWM, 255);\n  delay(6000);\n  Serial.println(\"Rod in\");\n  digitalWrite(RPWM, LOW);\n  analogWrite(LPWM, 255);\n  delay(6000);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "rpwm-c33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c45"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "lpwm-c32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c46"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "logic-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "minus-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn9"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn7"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp4"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp8"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-driver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-bts7960",
+            "part": {
+              "kind": "bts7960-driver"
+            }
+          },
+          {
+            "type": "not",
+            "reason": "too-small-drv8833",
+            "check": {
+              "type": "exists",
+              "reason": "too-small-drv8833",
+              "part": {
+                "kind": "drv8833-driver"
+              }
+            }
+          },
+          {
+            "type": "not",
+            "reason": "too-small-l9110s",
+            "check": {
+              "type": "exists",
+              "reason": "too-small-l9110s",
+              "part": {
+                "kind": "l9110s-driver"
+              }
+            }
+          },
+          {
+            "type": "not",
+            "reason": "stepper-driver",
+            "check": {
+              "type": "exists",
+              "reason": "stepper-driver",
+              "part": {
+                "kind": "tmc2208-driver"
+              }
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rpwm-not-on-5",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "rpwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lpwm-not-on-6",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "lpwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-logic-supply",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "enable-not-high",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "ren"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "battery-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "bplus"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "battery-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "bminus"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "bts7960-driver",
+          "boardId": "bb",
+          "pins": {
+            "rpwm": "e33",
+            "lpwm": "e32",
+            "ren": "e31",
+            "len": "e30",
+            "ris": "e29",
+            "lis": "e28",
+            "vcc": "e27",
+            "gnd": "e26",
+            "mplus": "e24",
+            "mminus": "e23",
+            "bplus": "e22",
+            "bminus": "e21"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c12",
+          "to": "c24"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d13",
+          "to": "d23"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c31",
+          "to": "c30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d30",
+          "to": "d27"
+        }
+      ]
+    },
+    {
+      "id": "add-actuator",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-bts7960",
+            "part": {
+              "kind": "bts7960-driver"
+            }
+          },
+          {
+            "type": "not",
+            "reason": "too-small-drv8833",
+            "check": {
+              "type": "exists",
+              "reason": "too-small-drv8833",
+              "part": {
+                "kind": "drv8833-driver"
+              }
+            }
+          },
+          {
+            "type": "not",
+            "reason": "too-small-l9110s",
+            "check": {
+              "type": "exists",
+              "reason": "too-small-l9110s",
+              "part": {
+                "kind": "l9110s-driver"
+              }
+            }
+          },
+          {
+            "type": "not",
+            "reason": "stepper-driver",
+            "check": {
+              "type": "exists",
+              "reason": "stepper-driver",
+              "part": {
+                "kind": "tmc2208-driver"
+              }
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rpwm-not-on-5",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "rpwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lpwm-not-on-6",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "lpwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-logic-supply",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "enable-not-high",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "ren"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "battery-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "bplus"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "battery-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "bminus"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-actuator",
+            "part": {
+              "kind": "linear-actuator"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "actuator-red",
+            "a": {
+              "part": {
+                "kind": "linear-actuator"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "mplus"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "actuator-black",
+            "a": {
+              "part": {
+                "kind": "linear-actuator"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "bts7960-driver"
+              },
+              "pin": "mminus"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "actuator-current",
+            "part": {
+              "kind": "linear-actuator"
+            },
+            "band": {
+              "min": 0.2
+            },
+            "tooLow": "actuator-still"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "linear-actuator",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a12",
+            "negative": "a13"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["half-bridges"]
+}

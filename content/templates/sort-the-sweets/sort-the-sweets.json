@@ -1,0 +1,211 @@
+{
+  "id": "sort-the-sweets",
+  "order": 426,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Servo.h>\n#include \"Adafruit_TCS34725.h\"\n\n// The colour sensor looks at the sweet on the tray; the servo turns the chute.\nAdafruit_TCS34725 tcs = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\nServo chute;\nString last = \"\";\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  chute.attach(9);\n  chute.write(90);\n  if (!tcs.begin()) {\n    Serial.println(\"No colour sensor: check the wiring\");\n  }\n}\n\nvoid loop() {\n  uint16_t r, g, b, c;\n  tcs.getRawData(&r, &g, &b, &c);\n  float total = r;\n  total = total + g + b;\n  // Which colour is most of the light? Each colour has its own bin.\n  String colour = \"empty\";\n  int angle = 90;\n  if (r > 0.6 * total) {\n    colour = \"red\";\n    angle = 20;\n  } else if (g > 0.6 * total) {\n    colour = \"green\";\n    angle = 110;\n  } else if (b > 0.6 * total) {\n    colour = \"blue\";\n    angle = 160;\n  } else if (r > 0.3 * total && g > 0.3 * total && b < 0.1 * total) {\n    colour = \"yellow\";\n    angle = 65;\n  }\n  if (colour != last) {\n    chute.write(angle);\n    if (colour == \"empty\") {\n      Serial.println(\"Tray empty\");\n    } else {\n      Serial.print(\"A \");\n      Serial.print(colour);\n      Serial.println(\" sweet: the chute turns to its bin\");\n    }\n    last = colour;\n  }\n}\n"
+        },
+        {
+          "id": "sensor",
+          "definitionId": "tcs34725",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "a10"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a11"
+              },
+              "v3": {
+                "type": "hole",
+                "holeId": "a12"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a13"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "int": {
+                "type": "hole",
+                "holeId": "a15"
+              },
+              "led": {
+                "type": "hole",
+                "holeId": "a16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "chute",
+          "definitionId": "servo",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "vplus": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "g32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "5V"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b11"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "wire-3",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b13"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "A5"
+          },
+          "bendPoints": [],
+          "colour": "#16a34a"
+        },
+        {
+          "id": "wire-4",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b14"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "A4"
+          },
+          "bendPoints": [],
+          "colour": "#f59e0b"
+        },
+        {
+          "id": "wire-5",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c11"
+          },
+          "bendPoints": [],
+          "colour": "#7c3aed"
+        },
+        {
+          "id": "wire-6",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c10"
+          },
+          "bendPoints": [],
+          "colour": "#0891b2"
+        },
+        {
+          "id": "wire-7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D9"
+          },
+          "bendPoints": [],
+          "colour": "#db2777"
+        }
+      ]
+    }
+  }
+}

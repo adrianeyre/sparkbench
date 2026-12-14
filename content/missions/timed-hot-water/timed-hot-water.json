@@ -1,0 +1,119 @@
+{
+  "id": "timed-hot-water",
+  "order": 1012,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "heater",
+          "definitionId": "heating-element",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 3000, "maxTemperature": 80, "warmUpTime": 3 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "neutral" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-time-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-timer", "part": { "kind": "time-switch" } },
+          {
+            "type": "sameNet",
+            "reason": "no-timer",
+            "a": { "part": { "kind": "time-switch" }, "pin": "1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-timer",
+            "a": { "part": { "kind": "time-switch" }, "pin": "2" },
+            "b": { "part": { "kind": "heating-element" }, "pin": "live" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-timer", "part": { "kind": "time-switch" } },
+          {
+            "type": "sameNet",
+            "reason": "no-timer",
+            "a": { "part": { "kind": "time-switch" }, "pin": "1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-timer",
+            "a": { "part": { "kind": "time-switch" }, "pin": "2" },
+            "b": { "part": { "kind": "heating-element" }, "pin": "live" }
+          },
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-lamp", "part": { "kind": "lamp-holder" } },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+                "b": { "part": { "kind": "heating-element" }, "pin": "live" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-lamp",
+                "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+                "b": { "part": { "kind": "mains-supply" }, "pin": "N" }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "brightness",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.54 }
+          },
+          {
+            "type": "measure",
+            "quantity": "temperature",
+            "reason": "water-cold",
+            "part": { "kind": "heating-element" },
+            "band": { "min": 70 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["timing"],
+  "requires": ["missions/make-toast"]
+}

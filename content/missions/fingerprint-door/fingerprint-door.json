@@ -1,0 +1,601 @@
+{
+  "id": "fingerprint-door",
+  "order": 198,
+  "topic": "sensors",
+  "requires": ["missions/weather-station-wind-and-rain"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "d44"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <Adafruit_Fingerprint.h>\n#include <SoftwareSerial.h>\n#include <Servo.h>\n\n// A fingerprint door lock: the reader's TX on D2 and RX on D3 at 57600 baud,\n// the lock's servo on D9 and a green LED on D7.\nSoftwareSerial mySerial(2, 3);\nAdafruit_Fingerprint finger = Adafruit_Fingerprint(&mySerial);\nServo lock;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(7, OUTPUT);\n  lock.attach(9);\n  lock.write(0);\n  finger.begin(57600);\n  if (finger.verifyPassword()) {\n    Serial.println(\"Found the fingerprint reader\");\n  } else {\n    Serial.println(\"No fingerprint reader: check TX and RX\");\n    while (1) delay(1);\n  }\n  finger.getTemplateCount();\n  Serial.print(\"Fingers enrolled: \");\n  Serial.println(finger.templateCount);\n}\n\nvoid loop() {\n  if (finger.getImage() != FINGERPRINT_OK) return;\n  if (finger.image2Tz() != FINGERPRINT_OK) return;\n  if (finger.fingerFastSearch() == FINGERPRINT_OK) {\n    Serial.print(\"Welcome, finger #\");\n    Serial.println(finger.fingerID);\n    // Unlock for three seconds.\n    digitalWrite(7, HIGH);\n    lock.write(90);\n    delay(3000);\n    lock.write(0);\n    digitalWrite(7, LOW);\n  } else {\n    Serial.println(\"Not a finger I know\");\n    delay(1000);\n  }\n}\n"
+        },
+        {
+          "id": "servo",
+          "definitionId": "servo",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "d22"
+              },
+              "vplus": {
+                "type": "hole",
+                "holeId": "d21"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "d20"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d52"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d48"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a48"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-b18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "ftx-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "frx-b16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-b15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn43"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "servo-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c41"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "open-b39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b52"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-reader",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-reader",
+            "part": {
+              "kind": "fingerprint-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-powered",
+            "a": {
+              "part": {
+                "kind": "fingerprint-sensor"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-wired",
+            "a": {
+              "part": {
+                "kind": "fingerprint-sensor"
+              },
+              "pin": "tx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-wired",
+            "a": {
+              "part": {
+                "kind": "fingerprint-sensor"
+              },
+              "pin": "rx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-reader",
+            "text": "Found the fingerprint reader"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "fingerprint-sensor",
+          "boardId": "bb",
+          "pins": {
+            "vin": "a18",
+            "tx": "a17",
+            "rx": "a16",
+            "gnd": "a15",
+            "wakeup": "a14",
+            "vt": "a13"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "open-the-door",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-reader",
+            "part": {
+              "kind": "fingerprint-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-powered",
+            "a": {
+              "part": {
+                "kind": "fingerprint-sensor"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-wired",
+            "a": {
+              "part": {
+                "kind": "fingerprint-sensor"
+              },
+              "pin": "tx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-wired",
+            "a": {
+              "part": {
+                "kind": "fingerprint-sensor"
+              },
+              "pin": "rx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "door-locked",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "min": 1.5
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "door-locked",
+            "text": "Welcome"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["enrol"]
+}

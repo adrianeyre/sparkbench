@@ -1,0 +1,423 @@
+{
+  "id": "pico-vl53l0x-ruler",
+  "order": 182,
+  "topic": "sensors",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import I2C, Pin\nfrom vl53l0x import VL53L0X\nimport time\n\n# A VL53L0X laser distance sensor on I2C0: SDA on GP4, SCL on GP5.\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\ntof = VL53L0X(i2c)\nled = Pin(15, Pin.OUT)\n\nwhile True:\n    mm = tof.range\n    print(\"Range:\", mm, \"mm\")\n    # Closer than 20 cm lights the LED.\n    led.value(mm < 200)\n    time.sleep(0.1)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "tof",
+          "definitionId": "vl53l0x-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "gpio1": {
+                "type": "hole",
+                "holeId": "a45"
+              },
+              "xshut": {
+                "type": "hole",
+                "holeId": "a46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i44"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sda-a24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "scl-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "near-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f44"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "v33-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e41"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

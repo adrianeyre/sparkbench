@@ -1,0 +1,7 @@
+# Named saves sit alongside the auto-save; opening one is undoable
+
+Named saves (#114, PRD SAVE-5) live in the same IndexedDB database as the auto-save ([ADR-0009](0009-share-and-save-format.md)). Database version 2 adds an object store `saves` (key path `id`) next to the existing `circuits` store, whose `autosave` record is untouched; the upgrade only creates stores that are missing. Each record holds an id, a name, a last-modified time, an optional small PNG thumbnail of the Bench, and the Circuit as save-format JSON text. Storing the text rather than a Circuit object means opening a save goes through `parseSavedCircuit`, the same validation and step-by-step migration as an import, so a save written by an older version of Sparkbench opens as the current format.
+
+Opening a named save is an undoable `replaceCircuit` command, like an import ([ADR-0007](0007-command-based-model-mutation.md)): nothing on the Bench is lost by opening the wrong save. The auto-save is unchanged: it keeps whatever Circuit is on the Bench, including an opened save and edits to it, safe across reloads. A named save changes only when the user chooses Save (or Save as new), never on its own, so a save is a deliberate snapshot. The app remembers which save is open (in localStorage, as a small setting) so Save can write over it after a reload; importing a file or opening a share link forgets it, so Save can't overwrite a save with an unrelated Circuit.
+
+Cloud sync is out of scope.

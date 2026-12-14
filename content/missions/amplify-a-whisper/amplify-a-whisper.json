@@ -1,0 +1,820 @@
+{
+  "id": "amplify-a-whisper",
+  "order": 100,
+  "topic": "sound-and-music",
+  "requires": ["missions/drive-a-speaker"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "timer",
+          "definitionId": "timer-555",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e28"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e29"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "timer-r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g27"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "timer-r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 15000
+          }
+        },
+        {
+          "id": "timer-c",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a37"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 1e-7
+          }
+        },
+        {
+          "id": "divider-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b28"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 47000
+          }
+        },
+        {
+          "id": "divider-bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn12"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "timer-thr-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "timer-thr-d27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp15"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-h36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "timer-dis-h27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "signal-d36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "signal-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-amplifier",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-amplifier",
+            "part": {
+              "kind": "audio-amplifier"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-power",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "6"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-ground",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-input",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "audio-amplifier",
+          "boardId": "bb",
+          "pins": {
+            "1": "e34",
+            "2": "e35",
+            "3": "e36",
+            "4": "e37",
+            "5": "f37",
+            "6": "f36",
+            "7": "f35",
+            "8": "f34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-capacitor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-amplifier",
+            "part": {
+              "kind": "audio-amplifier"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-power",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "6"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-ground",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-input",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor",
+              "settings": {
+                "capacitance": {
+                  "min": 0.0001
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "sameNet",
+            "reason": "capacitor-not-on-output",
+            "a": {
+              "part": {
+                "kind": "capacitor",
+                "settings": {
+                  "capacitance": {
+                    "min": 0.0001
+                  }
+                }
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "5"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "j37",
+            "negative": "j38"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e30",
+          "to": "f38"
+        }
+      ]
+    },
+    {
+      "id": "add-speaker",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-amplifier",
+            "part": {
+              "kind": "audio-amplifier"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-power",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "6"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-ground",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "4"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-input",
+            "a": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor",
+              "settings": {
+                "capacitance": {
+                  "min": 0.0001
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "sameNet",
+            "reason": "capacitor-not-on-output",
+            "a": {
+              "part": {
+                "kind": "capacitor",
+                "settings": {
+                  "capacitance": {
+                    "min": 0.0001
+                  }
+                }
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-speaker",
+            "part": {
+              "kind": "speaker"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "speaker-not-after-capacitor",
+            "parts": [
+              {
+                "kind": "capacitor"
+              },
+              {
+                "kind": "speaker"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "audio-amplifier"
+              },
+              "pin": "5"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "netVoltage",
+                "reason": "keep-running",
+                "at": {
+                  "part": {
+                    "kind": "speaker"
+                  },
+                  "pin": "positive"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.1
+              },
+              {
+                "type": "not",
+                "reason": "no-sound",
+                "check": {
+                  "type": "measure",
+                  "quantity": "netVoltage",
+                  "reason": "no-sound",
+                  "at": {
+                    "part": {
+                      "kind": "speaker"
+                    },
+                    "pin": "positive"
+                  },
+                  "band": {
+                    "max": 0.2
+                  },
+                  "window": 0.1
+                }
+              },
+              {
+                "type": "not",
+                "reason": "stuck-on",
+                "check": {
+                  "type": "measure",
+                  "quantity": "netVoltage",
+                  "reason": "stuck-on",
+                  "at": {
+                    "part": {
+                      "kind": "speaker"
+                    },
+                    "pin": "positive"
+                  },
+                  "band": {
+                    "min": -0.2
+                  },
+                  "window": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "speaker",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a30",
+            "negative": "a26"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["gain"]
+}

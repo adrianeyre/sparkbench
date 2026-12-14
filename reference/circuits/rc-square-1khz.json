@@ -1,0 +1,32 @@
+{
+  "name": "rc-square-1khz",
+  "description": "RC low-pass (1 kΩ, 100 nF, τ = 100 µs) driven by a 0–5 V, 1 kHz square wave from a function generator (#63), 0 to 3 ms",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 5,
+        "waveform": { "shape": "square", "frequency": 1000, "amplitude": 2.5, "offset": 2.5 }
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["in", "out"],
+        "resistance": 1000
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["out", "0"],
+        "capacitance": 1e-7
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.003,
+    "sampleInterval": 0.00001
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "id": "half-steps-on-a-drv8825",
+  "order": 271,
+  "topic": "motors-and-movement",
+  "requires": ["missions/step-stick-stepper"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d23"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h37"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <AccelStepper.h>\n\n// STEP on D3, DIR on D4. M0 is joined to 5 V: half steps, 400 a turn.\nAccelStepper stepper(AccelStepper::DRIVER, 3, 4);\nlong turns = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  stepper.setMaxSpeed(800);\n  stepper.setSpeed(600);  // half steps a second: one and a half turns a second\n}\n\nvoid loop() {\n  stepper.runSpeed();\n  if (stepper.currentPosition() >= 400 * (turns + 1)) {\n    turns++;\n    Serial.print(\"Turns: \");\n    Serial.println(turns);\n  }\n}\n"
+        },
+        {
+          "id": "motor",
+          "definitionId": "nema17-stepper",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a1": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "a2": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "b1": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "b2": {
+                "type": "hole",
+                "holeId": "a22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "a1-b19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "a2-b20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b41"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "b1-c21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "b2-c22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b44"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp38"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "dir-i31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "step-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-driver",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "kind": "drv8825-driver"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "step-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "step"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dir-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "dir"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vmot-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "vmot"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "drv8825-driver",
+          "boardId": "bb",
+          "pins": {
+            "en": "f46",
+            "m0": "f45",
+            "m1": "f44",
+            "m2": "f43",
+            "rst": "f42",
+            "slp": "f41",
+            "step": "f40",
+            "dir": "f39",
+            "vmot": "c46",
+            "gnd": "c45",
+            "b2": "c44",
+            "b1": "c43",
+            "a1": "c42",
+            "a2": "c41",
+            "fault": "c40",
+            "gnd2": "c39"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "join-m0",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-driver",
+            "part": {
+              "kind": "drv8825-driver"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "step-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "step"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dir-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "dir"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vmot-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "vmot"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gnd-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "m0-not-high",
+            "a": {
+              "part": {
+                "kind": "drv8825-driver"
+              },
+              "pin": "m0"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "nema17-stepper"
+            },
+            "band": {
+              "min": 0.05
+            },
+            "tooLow": "motor-still"
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-turns",
+            "text": "Turns: 1"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "g45",
+          "to": "c34"
+        }
+      ]
+    }
+  ],
+  "deeper": ["m-pins"]
+}

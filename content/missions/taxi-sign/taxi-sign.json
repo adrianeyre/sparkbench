@@ -1,0 +1,443 @@
+{
+  "id": "taxi-sign",
+  "order": 156,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-display",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "sixteen-segment"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "com-not-grounded",
+            "a": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "com"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "sixteen-segment",
+          "boardId": "bb",
+          "pins": {
+            "e": "c23",
+            "d1": "c24",
+            "d2": "c25",
+            "c": "c26",
+            "dp": "c27",
+            "m": "c28",
+            "l": "c29",
+            "k": "c30",
+            "g2": "c31",
+            "b": "g31",
+            "a2": "g30",
+            "a1": "g29",
+            "f": "g28",
+            "h": "g27",
+            "i": "g26",
+            "j": "g25",
+            "g1": "g24",
+            "com": "g23"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a29",
+          "to": "g42"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j30",
+          "to": "j37"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "i26",
+          "to": "g34"
+        }
+      ]
+    },
+    {
+      "id": "add-resistors",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "sixteen-segment"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "com-not-grounded",
+            "a": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "com"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 4
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "a1"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "a2"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "i"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "l"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i33",
+            "2": "i29"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f33",
+            "2": "f37"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "h38",
+            "2": "h34"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f38",
+            "2": "f42"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "sixteen-segment"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "com-not-grounded",
+            "a": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "com"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 4
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "a1"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "a2"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "i"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "sixteen-segment"
+              },
+              "pin": "l"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "letter-dark",
+            "part": {
+              "kind": "sixteen-segment"
+            },
+            "band": {
+              "min": 0.004
+            },
+            "tooLow": "letter-dark"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["sixteen-not-fourteen"]
+}

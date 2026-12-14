@@ -1,0 +1,286 @@
+{
+  "id": "usb-serial-ch340",
+  "order": 555,
+  "topic": "communication-and-wireless",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "int count = 0;\n\nvoid setup() {\n  Serial.begin(9600);  // match the module's baud rate\n}\n\nvoid loop() {\n  Serial.print(\"Count: \");\n  Serial.println(count);\n  count++;\n  delay(500);\n}\n"
+        },
+        {
+          "id": "usb",
+          "definitionId": "ch340-usb-serial",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "5v": {
+                "type": "hole",
+                "holeId": "d22"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "d23"
+              },
+              "3v3": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "txd": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "rxd": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "d27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "usb-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rx-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "tx-b26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-a27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

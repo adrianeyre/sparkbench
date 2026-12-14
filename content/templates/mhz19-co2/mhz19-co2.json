@@ -1,0 +1,294 @@
+{
+  "id": "mhz19-co2",
+  "order": 255,
+  "topic": "sensors",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "mega-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <MHZ19.h>\n\n// An MH-Z19 on Serial1: its TX to RX1 (pin 19), its RX to TX1 (pin 18).\nMHZ19 myMHZ19;\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);\n  myMHZ19.begin(Serial1);\n  myMHZ19.autoCalibration();\n  pinMode(13, OUTPUT);\n  Serial.println(\"Preheating for a minute: it reads 400 ppm until then\");\n}\n\nvoid loop() {\n  int co2 = myMHZ19.getCO2();\n  if (myMHZ19.errorCode != RESULT_OK) {\n    Serial.println(\"No answer: check TX, RX and 5 V\");\n  } else {\n    Serial.print(\"CO2: \");\n    Serial.print(co2);\n    Serial.print(\" ppm  Temperature: \");\n    Serial.print(myMHZ19.getTemperature());\n    Serial.println(\" C\");\n    // Stuffy: open a window above 1000 ppm.\n    digitalWrite(13, co2 > 1000);\n  }\n  delay(2000);\n}\n"
+        },
+        {
+          "id": "sensor",
+          "definitionId": "mh-z19",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vin": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "tx": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "rx": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "pwm": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "hd": {
+                "type": "hole",
+                "holeId": "a35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-e31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "board-5V",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "5V"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "board-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "board-VIN",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "board-D13",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "board-D18",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e33"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "board-D19",
+          "from": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

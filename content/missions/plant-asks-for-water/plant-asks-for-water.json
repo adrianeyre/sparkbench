@@ -1,0 +1,232 @@
+{
+  "id": "plant-asks-for-water",
+  "order": 119,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The soil sensor on A0 reads lower the wetter the soil is.\nconst int DRY = 330;  // drier than about 30 %\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  int soil = analogRead(A0);\n  Serial.print(\"Soil: \");\n  Serial.println(soil);\n  if (soil > DRY) {\n    digitalWrite(13, HIGH);  // please water me\n  } else {\n    digitalWrite(13, LOW);\n  }\n  delay(500);\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "capacitive-soil-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "capacitive-soil-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "capacitive-soil-sensor"
+              },
+              "pin": "aout"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A0"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "capacitive-soil-sensor",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "c10",
+            "vcc": "c11",
+            "aout": "c12"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b10",
+          "definitionId": "uno-board",
+          "pin": "GND"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b11",
+          "definitionId": "uno-board",
+          "pin": "5V"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b12",
+          "definitionId": "uno-board",
+          "pin": "A0"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "uno-board"
+          },
+          "pin": "D13"
+        },
+        "to": {
+          "part": {
+            "kind": "uno-board"
+          },
+          "pin": "GND_2"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f20",
+            "2": "f24"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j24",
+            "cathode": "j25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j20",
+          "definitionId": "uno-board",
+          "pin": "D13"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "i25",
+          "definitionId": "uno-board",
+          "pin": "GND_2"
+        }
+      ]
+    },
+    {
+      "id": "dry",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "not-asking",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "min": 0.002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    },
+    {
+      "id": "water",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "still-thirsty",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "max": 0.0002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["capacitive", "threshold"]
+}

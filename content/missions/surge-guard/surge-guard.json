@@ -1,0 +1,558 @@
+{
+  "id": "surge-guard",
+  "order": 375,
+  "topic": "power-supplies-and-batteries",
+  "requires": ["missions/full-wave-centre-tap"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "reservoir",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.001
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "line-d28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "line-e28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "line-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-e29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "led-a-d35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-ntc",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ntc",
+            "part": {
+              "kind": "inrush-ntc"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ntc-not-in-line",
+            "a": {
+              "part": {
+                "kind": "inrush-ntc"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ntc-not-in-line",
+            "a": {
+              "part": {
+                "kind": "inrush-ntc"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "inrush-ntc",
+          "boardId": "bb",
+          "pins": {
+            "1": "e33",
+            "2": "e31"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-varistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ntc",
+            "part": {
+              "kind": "inrush-ntc"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ntc-not-in-line",
+            "a": {
+              "part": {
+                "kind": "inrush-ntc"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ntc-not-in-line",
+            "a": {
+              "part": {
+                "kind": "inrush-ntc"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-varistor",
+            "part": {
+              "kind": "varistor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "varistor-not-across",
+            "a": {
+              "part": {
+                "kind": "varistor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "not-clamped",
+            "at": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            },
+            "band": {
+              "max": 30
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "varistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f32",
+            "2": "f35"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-gdt",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ntc",
+            "part": {
+              "kind": "inrush-ntc"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ntc-not-in-line",
+            "a": {
+              "part": {
+                "kind": "inrush-ntc"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ntc-not-in-line",
+            "a": {
+              "part": {
+                "kind": "inrush-ntc"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-varistor",
+            "part": {
+              "kind": "varistor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "varistor-not-across",
+            "a": {
+              "part": {
+                "kind": "varistor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-gdt",
+            "part": {
+              "kind": "gas-discharge-tube"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gdt-not-across",
+            "a": {
+              "part": {
+                "kind": "gas-discharge-tube"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-off",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "gas-discharge-tube",
+          "boardId": "bb",
+          "pins": {
+            "1": "g28",
+            "2": "g30"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-both"]
+}

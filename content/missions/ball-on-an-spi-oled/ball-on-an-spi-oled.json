@@ -1,0 +1,630 @@
+{
+  "id": "ball-on-an-spi-oled",
+  "order": 293,
+  "topic": "screens-and-displays",
+  "requires": ["missions/frame-on-the-big-oled"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\n// The 7-pin OLED on hardware SPI: DC on 9, RES on 8, CS on 10.\nAdafruit_SSD1306 display(128, 64, &SPI, 9, 8, 10);\nint x = 0;\n\nvoid setup() {\n  display.begin(SSD1306_SWITCHCAPVCC);\n}\n\nvoid loop() {\n  display.clearDisplay();\n  display.fillCircle(x, 32, 8, SSD1306_WHITE);\n  display.display();\n  x = (x + 4) % 128;\n  delay(30);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "sck-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "mosi-i22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g41"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "cs-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "dc-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g39"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "res-i25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f40"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-power",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-oled",
+            "part": {
+              "kind": "oled-spi"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-powered",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-powered",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "oled-spi",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "i44",
+            "vcc": "i43",
+            "sck": "i42",
+            "mosi": "i41",
+            "res": "i40",
+            "dc": "i39",
+            "cs": "i38"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-oled",
+            "part": {
+              "kind": "oled-spi"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-powered",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-powered",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "oled-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-spi"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "oled-blank",
+            "part": {
+              "kind": "oled-spi"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["spi"]
+}

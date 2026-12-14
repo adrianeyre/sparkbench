@@ -1,0 +1,619 @@
+{
+  "id": "barrier-gate",
+  "order": 361,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// The KY-008 laser on D7 shines across the road onto the receiver on D2.\n// A car breaks the beam: the receiver's OUT goes LOW and the gate's arm lifts.\nServo gate;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(7, OUTPUT);\n  digitalWrite(7, HIGH);\n  pinMode(2, INPUT);\n  gate.attach(9);\n  gate.write(0);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    Serial.println(\"Car! Gate up\");\n    gate.write(90);\n    delay(1000);\n  } else {\n    gate.write(0);\n  }\n  delay(50);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn10"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-b22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "d9-c23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "d7-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f41"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "d2-i34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-laser",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-laser",
+            "part": {
+              "kind": "ky008-laser-module"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-receiver",
+            "part": {
+              "kind": "laser-receiver-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-on-d7",
+            "a": {
+              "part": {
+                "kind": "ky008-laser-module"
+              },
+              "pin": "s"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-gnd",
+            "a": {
+              "part": {
+                "kind": "ky008-laser-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "laser-receiver-module"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-vcc",
+            "a": {
+              "part": {
+                "kind": "laser-receiver-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "beam-not-seen",
+            "at": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            },
+            "band": {
+              "min": 3
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ky008-laser-module",
+          "boardId": "bb",
+          "pins": {
+            "s": "i41",
+            "nc": "i42",
+            "gnd": "i43"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "laser-receiver-module",
+          "boardId": "bb",
+          "pins": {
+            "out": "a43",
+            "vcc": "a42",
+            "gnd": "a41"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-gate",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-laser",
+            "part": {
+              "kind": "ky008-laser-module"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-receiver",
+            "part": {
+              "kind": "laser-receiver-module"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-not-on-d7",
+            "a": {
+              "part": {
+                "kind": "ky008-laser-module"
+              },
+              "pin": "s"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "laser-gnd",
+            "a": {
+              "part": {
+                "kind": "ky008-laser-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-not-on-d2",
+            "a": {
+              "part": {
+                "kind": "laser-receiver-module"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "receiver-vcc",
+            "a": {
+              "part": {
+                "kind": "laser-receiver-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-servo",
+            "part": {
+              "kind": "servo"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "gate-not-up",
+            "text": "Gate up"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "servo",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a21",
+            "vplus": "a22",
+            "signal": "a23"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-a-laser", "fail-safe"]
+}

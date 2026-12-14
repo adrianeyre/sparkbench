@@ -1,0 +1,183 @@
+{
+  "id": "light-an-led",
+  "order": 1,
+  "topic": "leds-and-diodes",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp5"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j10"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn10"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-resistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-resistor",
+            "part": {
+              "kind": "resistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i10",
+            "2": "i14"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.02
+            },
+            "reason": "led-current",
+            "tooHigh": "too-bright",
+            "tooLow": "too-dim",
+            "settle": 0.005
+          }
+        ]
+      }
+    }
+  ],
+  "deeper": ["why-470"]
+}

@@ -1,0 +1,728 @@
+{
+  "id": "pico-max485-modbus",
+  "order": 378,
+  "topic": "logic-and-digital",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "master",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c11"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c12"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c13"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c14"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c15"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c16"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h11"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h12"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h13"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h14"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h15"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h16"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h17"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h18"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from umodbus.serial import Serial as ModbusRTUMaster\nfrom machine import Pin\nimport time\n\n# The master on UART0 (TX GP0 to DI, RX GP1 from RO); GP6 switches DE and RE.\nhost = ModbusRTUMaster(pins=(Pin(0), Pin(1)), baudrate=9600, uart_id=0, ctrl_pin=6)\n\non = False\nwhile True:\n    on = not on\n    try:\n        host.write_single_register(slave_addr=1, register_address=1, register_value=int(on))\n        light = host.read_holding_registers(slave_addr=1, starting_addr=0, register_qty=1)\n        print('Seconds on the other board:', light[0])\n    except OSError:\n        print('No answer from slave 1')\n    time.sleep(1)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "rde",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a50"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a54"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "rs485m",
+          "definitionId": "max485-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 110,
+              "y": 0,
+              "z": 4
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "slave",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "f46"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "f45"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "f44"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "f43"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "f41"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "f39"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "f38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "f37"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "f35"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "f32"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "b46"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "b45"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "b44"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "b43"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "b42"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "b41"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "b40"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "b39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "b38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "b37"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "b36"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "b33"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "b32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <ModbusRTUSlave.h>\n\n// Slave 1 counts the seconds since it started in register 0; register 1 is its LED.\n#define DE_RE 4\n\nModbusRTUSlave modbus(Serial, DE_RE);\nuint16_t registers[2] = {0, 0};\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  modbus.configureHoldingRegisters(registers, 2);\n  modbus.begin(1, 9600);\n}\n\nvoid loop() {\n  registers[0] = millis() / 1000;\n  modbus.poll();\n  digitalWrite(LED_BUILTIN, registers[1] != 0);\n}\n"
+        },
+        {
+          "id": "rdes",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h51"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "rs485s",
+          "definitionId": "max485-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 184,
+              "y": 0,
+              "z": 4
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn10"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "mde-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e50"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "sde-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g47"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rs485m-ro",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "ro"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a12"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rs485m-re",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "re"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e54"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rs485m-de",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "de"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c54"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rs485m-di",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "di"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a11"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rs485m-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rs485m-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rs485s-ro",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "ro"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rs485s-re",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "re"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f51"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rs485s-de",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "de"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j51"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rs485s-di",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "di"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rs485s-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rs485s-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rs485m-b-rs485s",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "b"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "b"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rs485m-a-rs485s",
+          "from": {
+            "type": "pin",
+            "componentId": "rs485m",
+            "pinId": "a"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "rs485s",
+            "pinId": "a"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

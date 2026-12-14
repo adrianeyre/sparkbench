@@ -1,0 +1,531 @@
+{
+  "id": "plug-in-power-and-leads",
+  "order": 405,
+  "topic": "power-supplies-and-batteries",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c9"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c13"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led1",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a13"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        },
+        {
+          "id": "r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "led2",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "croc",
+          "definitionId": "crocodile-clip-leads",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 10,
+              "y": 0,
+              "z": 60
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "jack-feed",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d9"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "jack-return",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e5"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "green-return",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i4"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "common-ground",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g4"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d5"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "jack",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-jack",
+            "part": {
+              "kind": "dc-barrel-jack"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "red-dark",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dc-barrel-jack",
+          "boardId": "bb",
+          "pins": {
+            "tip": "c3",
+            "sleeve": "c5",
+            "switch": "a4"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "usb",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-jack",
+            "part": {
+              "kind": "dc-barrel-jack"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-usb",
+            "part": {
+              "kind": "usb-c-breakout"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "usb-not-joined",
+            "a": {
+              "part": {
+                "kind": "usb-c-breakout"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "sleeve"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "usb-c-breakout",
+          "boardId": "bb",
+          "pins": {
+            "vbus": "j3",
+            "gnd": "j4",
+            "cc1": "j5",
+            "cc2": "j6",
+            "dp": "j7",
+            "dm": "j8"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "meter",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-jack",
+            "part": {
+              "kind": "dc-barrel-jack"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-usb",
+            "part": {
+              "kind": "usb-c-breakout"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "usb-not-joined",
+            "a": {
+              "part": {
+                "kind": "usb-c-breakout"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "sleeve"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-banana",
+            "part": {
+              "kind": "banana-sockets"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "banana-not-on-supply",
+            "a": {
+              "part": {
+                "kind": "banana-sockets"
+              },
+              "pin": "red"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "tip"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "banana-not-on-supply",
+            "a": {
+              "part": {
+                "kind": "banana-sockets"
+              },
+              "pin": "black"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "sleeve"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "banana-sockets",
+          "boardId": "bb",
+          "pins": {
+            "red": "a40",
+            "black": "a48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b9",
+          "to": "b40"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c48",
+          "to": "c14"
+        }
+      ]
+    },
+    {
+      "id": "clip",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-jack",
+            "part": {
+              "kind": "dc-barrel-jack"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-usb",
+            "part": {
+              "kind": "usb-c-breakout"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "usb-not-joined",
+            "a": {
+              "part": {
+                "kind": "usb-c-breakout"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "sleeve"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-banana",
+            "part": {
+              "kind": "banana-sockets"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "banana-not-on-supply",
+            "a": {
+              "part": {
+                "kind": "banana-sockets"
+              },
+              "pin": "red"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "tip"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "banana-not-on-supply",
+            "a": {
+              "part": {
+                "kind": "banana-sockets"
+              },
+              "pin": "black"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-barrel-jack"
+              },
+              "pin": "sleeve"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-clip",
+            "part": {
+              "kind": "crocodile-clip-leads"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "clip-not-on-usb",
+            "a": {
+              "part": {
+                "kind": "usb-c-breakout"
+              },
+              "pin": "vbus"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "max": 300
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "green-dark",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "f3",
+          "definitionId": "crocodile-clip-leads",
+          "pin": "end1"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "f10",
+          "definitionId": "crocodile-clip-leads",
+          "pin": "end2"
+        }
+      ]
+    }
+  ],
+  "deeper": ["centre-positive", "usb-c"]
+}

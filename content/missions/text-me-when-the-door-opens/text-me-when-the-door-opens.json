@@ -1,0 +1,502 @@
+{
+  "id": "text-me-when-the-door-opens",
+  "order": 343,
+  "topic": "logic-and-digital",
+  "requires": ["missions/two-boards-over-rs485"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "lipo-battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 3.8
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import UART, Pin\nimport time\n\n# A SIM800L on UART0 (GP0 TX to its RXD, GP1 RX from its TXD).\n# The door's reed switch holds GP15 LOW while the door is shut.\ngsm = UART(0, baudrate=9600, tx=Pin(0), rx=Pin(1))\ndoor = Pin(15, Pin.IN, Pin.PULL_UP)\n\ndef command(text, wait=0.3):\n    gsm.write(text + '\\r\\n')\n    time.sleep(wait)\n    if gsm.any():\n        print(gsm.read().decode())\n\nprint('Waiting for the network...')\ntime.sleep(5)\ncommand('AT+CMGF=1')\n\nwas_open = door.value() == 1\nwhile True:\n    is_open = door.value() == 1\n    if is_open and not was_open:\n        print('Door opened: texting')\n        gsm.write('AT+CMGS=\"+447700900123\"\\r\\n')\n        time.sleep(0.3)\n        gsm.write('The door just opened!')\n        gsm.write(bytes([26]))\n        time.sleep(2)\n        if gsm.any():\n            print(gsm.read().decode())\n    was_open = is_open\n    time.sleep(0.05)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "gsm",
+          "definitionId": "sim800l-gsm",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 111,
+              "y": 0,
+              "z": 7
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "door-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "gsm-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "gsm",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "gsm-rxd",
+          "from": {
+            "type": "pin",
+            "componentId": "gsm",
+            "pinId": "rxd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a20"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "gsm-txd",
+          "from": {
+            "type": "pin",
+            "componentId": "gsm",
+            "pinId": "txd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "gsm-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "gsm",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-modem",
+            "part": {
+              "kind": "sim800l-gsm"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "modem-not-powered",
+            "a": {
+              "part": {
+                "kind": "sim800l-gsm"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-switch",
+            "part": {
+              "kind": "reed-switch"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-not-wired",
+            "a": {
+              "part": {
+                "kind": "reed-switch"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "reed-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "a41",
+            "2": "a45"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "open-the-door",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-modem",
+            "part": {
+              "kind": "sim800l-gsm"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "modem-not-powered",
+            "a": {
+              "part": {
+                "kind": "sim800l-gsm"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-switch",
+            "part": {
+              "kind": "reed-switch"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-not-wired",
+            "a": {
+              "part": {
+                "kind": "reed-switch"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-text",
+            "text": "+CMGS"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["at-commands", "burst-current"],
+  "programs": {
+    "pico": {
+      "python": "from machine import UART, Pin\nimport time\n\n# A SIM800L on UART0 (GP0 TX to its RXD, GP1 RX from its TXD).\n# The door's reed switch holds GP15 LOW while the door is shut.\ngsm = UART(0, baudrate=9600, tx=Pin(0), rx=Pin(1))\ndoor = Pin(15, Pin.IN, Pin.PULL_UP)\n\ndef command(text, wait=0.3):\n    gsm.write(text + '\\r\\n')\n    time.sleep(wait)\n    if gsm.any():\n        print(gsm.read().decode())\n\nprint('Waiting for the network...')\ntime.sleep(5)\ncommand('AT+CMGF=1')\n\nwas_open = door.value() == 1\nwhile True:\n    is_open = door.value() == 1\n    if is_open and not was_open:\n        print('Door opened: texting')\n        gsm.write('AT+CMGS=\"+447700900123\"\\r\\n')\n        time.sleep(0.3)\n        gsm.write('The door just opened!')\n        gsm.write(bytes([26]))\n        time.sleep(2)\n        if gsm.any():\n            print(gsm.read().decode())\n    was_open = is_open\n    time.sleep(0.05)\n",
+      "c": "// A SIM800L on Serial1 (GP0 to its RXD, GP1 from its TXD).\n// The door's reed switch holds GP15 LOW while the door is shut.\nconst int DOOR = 15;\nbool wasOpen = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial1.begin(9600);\n  pinMode(DOOR, INPUT_PULLUP);\n  Serial.println(\"Waiting for the network...\");\n  delay(5000);\n  Serial1.println(\"AT+CMGF=1\");\n  delay(300);\n  while (Serial1.available()) Serial.write(Serial1.read());\n  wasOpen = digitalRead(DOOR) == HIGH;\n}\n\nvoid loop() {\n  bool open = digitalRead(DOOR) == HIGH;\n  if (open && !wasOpen) {\n    Serial.println(\"Door opened: texting\");\n    Serial1.println(\"AT+CMGS=\\\"+447700900123\\\"\");\n    delay(300);\n    Serial1.print(\"The door just opened!\");\n    Serial1.write(26);\n    delay(2000);\n    while (Serial1.available()) Serial.write(Serial1.read());\n  }\n  wasOpen = open;\n  delay(50);\n}\n"
+    }
+  }
+}

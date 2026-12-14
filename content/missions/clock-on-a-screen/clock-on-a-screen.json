@@ -1,0 +1,536 @@
+{
+  "id": "clock-on-a-screen",
+  "order": 148,
+  "topic": "screens-and-displays",
+  "requires": ["missions/spirit-level-on-a-screen"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g17"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <RTClib.h>\n\n// A DS1307 clock and a 128x64 OLED screen share the I2C bus (0x68 and 0x3C).\nRTC_DS1307 rtc;\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid setup() {\n  Serial.begin(9600);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  if (!rtc.begin()) {\n    Serial.println(\"Couldn't find the RTC\");\n  }\n  // A clock that has lost its time (no coin cell) starts stopped: set it to when the Program was built.\n  if (!rtc.isrunning()) {\n    Serial.println(\"RTC isn't running: setting the time\");\n    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  }\n}\n\n// Two digits, with a leading zero: 09, not 9.\nvoid two(int n) {\n  if (n < 10) display.print('0');\n  display.print(n);\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  display.clearDisplay();\n  display.setTextSize(2);\n  display.setCursor(16, 8);\n  two(now.hour());\n  display.print(':');\n  two(now.minute());\n  display.print(':');\n  two(now.second());\n  display.setTextSize(1);\n  display.setCursor(34, 40);\n  two(now.day());\n  display.print('/');\n  two(now.month());\n  display.print('/');\n  display.print(now.year());\n  display.display();\n  Serial.println(now.timestamp());\n  delay(1000);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "sda-a24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "scl-b25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v5-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn43"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-b31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-rtc",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rtc",
+            "part": {
+              "kind": "ds1307-rtc"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-powered",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-powered",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-on-i2c",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-on-i2c",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ds1307-rtc",
+          "boardId": "bb",
+          "pins": {
+            "sqw": "a44",
+            "scl": "a45",
+            "sda": "a46",
+            "vcc": "a47",
+            "gnd": "a48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b36",
+          "to": "b46"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b37",
+          "to": "b45"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b38",
+          "to": "c47"
+        }
+      ]
+    },
+    {
+      "id": "add-screen",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rtc",
+            "part": {
+              "kind": "ds1307-rtc"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-powered",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-powered",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-on-i2c",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rtc-not-on-i2c",
+            "a": {
+              "part": {
+                "kind": "ds1307-rtc"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "screen-blank",
+            "text": ":",
+            "part": {
+              "kind": "oled-screen"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "oled-screen",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "d39",
+            "vcc": "d38",
+            "scl": "d37",
+            "sda": "d36"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["two-on-one-bus", "coin-cell"]
+}

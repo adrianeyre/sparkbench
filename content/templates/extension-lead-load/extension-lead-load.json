@@ -1,0 +1,165 @@
+{
+  "id": "extension-lead-load",
+  "order": 622,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "socket",
+          "definitionId": "socket",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lead",
+          "definitionId": "extension-lead",
+          "placement": { "type": "bench", "position": { "x": -3.52, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": { "rating": 13 }
+        },
+        {
+          "id": "appliance-1",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 107.98, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 800, "kind": "toaster", "fault": "none" }
+        },
+        {
+          "id": "appliance-2",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 140.7 } },
+          "rotation": 0,
+          "settings": { "power": 1000, "kind": "heater", "fault": "none" }
+        },
+        {
+          "id": "appliance-3",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 140.7 } },
+          "rotation": 0,
+          "settings": { "power": 500, "kind": "washer", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "socket", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "outL" },
+          "to": { "type": "pin", "componentId": "lead", "pinId": "pinL" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "outN" },
+          "to": { "type": "pin", "componentId": "lead", "pinId": "pinN" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "socket", "pinId": "outE" },
+          "to": { "type": "pin", "componentId": "lead", "pinId": "pinE" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out1L" },
+          "to": { "type": "pin", "componentId": "appliance-1", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w8",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out1N" },
+          "to": { "type": "pin", "componentId": "appliance-1", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w9",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out1E" },
+          "to": { "type": "pin", "componentId": "appliance-1", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w10",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out2L" },
+          "to": { "type": "pin", "componentId": "appliance-2", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w11",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out2N" },
+          "to": { "type": "pin", "componentId": "appliance-2", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w12",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out2E" },
+          "to": { "type": "pin", "componentId": "appliance-2", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w13",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out3L" },
+          "to": { "type": "pin", "componentId": "appliance-3", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w14",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out3N" },
+          "to": { "type": "pin", "componentId": "appliance-3", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w15",
+          "from": { "type": "pin", "componentId": "lead", "pinId": "out3E" },
+          "to": { "type": "pin", "componentId": "appliance-3", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  }
+}

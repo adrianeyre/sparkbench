@@ -1,0 +1,213 @@
+{
+  "id": "d1-mini-deep-sleep",
+  "order": 168,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/wake-the-esp01"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "d1",
+          "definitionId": "d1-mini-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "RST": {
+                "type": "hole",
+                "holeId": "b29"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "b30"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "b31"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "b32"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "b33"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "b36"
+              },
+              "TX": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "RX": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "i36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <ESP8266WiFi.h>\n\n// Wakes, says so, and sleeps for 1 second to save the battery.\n// Only a wire from D0 to RST can wake it again.\nvoid setup() {\n  Serial.begin(115200);\n  Serial.print(\"Wake \");\n  ESP.deepSleep(1000000);   // microseconds\n}\n\nvoid loop() {}\n",
+          "programLanguage": "c"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-wake-wire",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "no-wake-wire",
+            "a": {
+              "part": {
+                "kind": "d1-mini-board"
+              },
+              "pin": "D0"
+            },
+            "b": {
+              "part": {
+                "kind": "d1-mini-board"
+              },
+              "pin": "RST"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a31",
+          "to": "a29"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "no-wake-wire",
+            "a": {
+              "part": {
+                "kind": "d1-mini-board"
+              },
+              "pin": "D0"
+            },
+            "b": {
+              "part": {
+                "kind": "d1-mini-board"
+              },
+              "pin": "RST"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "wakes-once",
+            "text": "Wake Wake"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["deep-sleep", "why-reset"],
+  "programs": {
+    "d1": {
+      "c": "#include <ESP8266WiFi.h>\n\n// Wakes, says so, and sleeps for 1 second to save the battery.\n// Only a wire from D0 to RST can wake it again.\nvoid setup() {\n  Serial.begin(115200);\n  Serial.print(\"Wake \");\n  ESP.deepSleep(1000000);   // microseconds\n}\n\nvoid loop() {}\n"
+    }
+  }
+}

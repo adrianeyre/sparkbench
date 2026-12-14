@@ -1,0 +1,459 @@
+{
+  "id": "i2s-chime",
+  "order": 185,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "i21"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "i22"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "i25"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i27"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "i28"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <ESP_I2S.h>\n\n// BCLK on GPIO 21, LRC on GPIO 22 and DIN on GPIO 23 go to the MAX98357.\nI2SClass i2s;\nuint8_t buffer[400];\n\nvoid playNote(int hz, int ms) {\n  int half = 8000 / hz / 2;\n  for (int i = 0; i < 200; i++) {\n    int sample = ((i / half) % 2 == 0) ? 4000 : -4000;\n    buffer[2 * i] = sample & 0xFF;\n    buffer[2 * i + 1] = (sample >> 8) & 0xFF;\n  }\n  for (int sent = 0; sent < ms; sent += 25) {\n    i2s.write(buffer, 400);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  i2s.setPins(21, 22, 23);\n  i2s.begin(I2S_MODE_STD, 8000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  Serial.println(\"Ding\");\n  playNote(800, 400);\n  Serial.println(\"Dong\");\n  playNote(400, 600);\n  delay(1000);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "din-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "lrc-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "bclk-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp37"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-amplifier",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-amplifier",
+            "part": {
+              "kind": "max98357"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-not-powered",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "clocks-not-wired",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "bclk"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "clocks-not-wired",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "lrc"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D22"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "data-not-wired",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "din"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D23"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "max98357",
+          "boardId": "bb",
+          "pins": {
+            "lrc": "f39",
+            "bclk": "f40",
+            "din": "f41",
+            "gain": "f42",
+            "sd": "f43",
+            "gnd": "f44",
+            "vin": "f45"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "share-ground",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-amplifier",
+            "part": {
+              "kind": "max98357"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "amp-not-powered",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "clocks-not-wired",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "bclk"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "clocks-not-wired",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "lrc"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D22"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "data-not-wired",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "din"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D23"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-common-ground",
+            "a": {
+              "part": {
+                "kind": "max98357"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "GND_2"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-chime",
+            "text": "Dong"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j44",
+          "to": "tn36"
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-digital", "class-d"]
+}

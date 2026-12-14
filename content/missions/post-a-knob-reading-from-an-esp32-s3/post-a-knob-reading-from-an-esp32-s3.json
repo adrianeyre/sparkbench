@@ -1,0 +1,442 @@
+{
+  "id": "post-a-knob-reading-from-an-esp32-s3",
+  "order": 317,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/blink-an-led-on-a-pico-w"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "board",
+          "definitionId": "esp32-s3-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "3V3": {
+                "type": "hole",
+                "holeId": "b19"
+              },
+              "3V3_2": {
+                "type": "hole",
+                "holeId": "b20"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "b21"
+              },
+              "IO4": {
+                "type": "hole",
+                "holeId": "b22"
+              },
+              "IO5": {
+                "type": "hole",
+                "holeId": "b23"
+              },
+              "IO6": {
+                "type": "hole",
+                "holeId": "b24"
+              },
+              "IO7": {
+                "type": "hole",
+                "holeId": "b25"
+              },
+              "IO15": {
+                "type": "hole",
+                "holeId": "b26"
+              },
+              "IO16": {
+                "type": "hole",
+                "holeId": "b27"
+              },
+              "IO17": {
+                "type": "hole",
+                "holeId": "b28"
+              },
+              "IO18": {
+                "type": "hole",
+                "holeId": "b29"
+              },
+              "IO8": {
+                "type": "hole",
+                "holeId": "b30"
+              },
+              "IO3": {
+                "type": "hole",
+                "holeId": "b31"
+              },
+              "IO46": {
+                "type": "hole",
+                "holeId": "b32"
+              },
+              "IO9": {
+                "type": "hole",
+                "holeId": "b33"
+              },
+              "IO10": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "IO11": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "IO12": {
+                "type": "hole",
+                "holeId": "b36"
+              },
+              "IO13": {
+                "type": "hole",
+                "holeId": "b37"
+              },
+              "IO14": {
+                "type": "hole",
+                "holeId": "b38"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "b39"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "b40"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i19"
+              },
+              "TX": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "RX": {
+                "type": "hole",
+                "holeId": "i21"
+              },
+              "IO1": {
+                "type": "hole",
+                "holeId": "i22"
+              },
+              "IO2": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "IO42": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "IO41": {
+                "type": "hole",
+                "holeId": "i25"
+              },
+              "IO40": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "IO39": {
+                "type": "hole",
+                "holeId": "i27"
+              },
+              "IO38": {
+                "type": "hole",
+                "holeId": "i28"
+              },
+              "IO37": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "IO36": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "IO35": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "IO0": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "IO45": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "IO48": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "IO47": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "IO21": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "IO20": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "IO19": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "i40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin, ADC\nimport network\nimport neopixel\nimport time\nimport urequests\n\n# Joins the pretend Wi-Fi, then posts the knob's reading every 3 seconds.\n# The RGB LED turns green after a good POST and red after a failed one.\nrgb = neopixel.NeoPixel(Pin(48), 1)\nknob = ADC(Pin(4))\nknob.atten(ADC.ATTN_11DB)\n\nwlan = network.WLAN(network.STA_IF)\nwlan.active(True)\nwlan.connect(\"Sparkbench\", \"password\")\nwhile not wlan.isconnected():\n    time.sleep(0.25)\nprint(\"Connected:\", wlan.ifconfig()[0])\n\nwhile True:\n    reading = knob.read()\n    r = urequests.post(\"http://sparkbench.local/knob\", data=\"knob=\" + str(reading))\n    print(\"POST knob=\" + str(reading), \"->\", r.status_code)\n    rgb[0] = (0, 64, 0) if r.status_code == 200 else (64, 0, 0)\n    rgb.write()\n    r.close()\n    time.sleep(3)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v33-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "knob-a22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-a40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-io4",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-s3-board"
+              },
+              "pin": "IO4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-3v3",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-s3-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-gnd",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-s3-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "b44",
+            "2": "b46",
+            "wiper": "b45"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-io4",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-s3-board"
+              },
+              "pin": "IO4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-3v3",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-s3-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-gnd",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-s3-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "networkPosted",
+            "reason": "no-post",
+            "path": "/knob",
+            "body": "knob="
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["adc-reading"]
+}

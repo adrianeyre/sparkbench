@@ -1,0 +1,120 @@
+{
+  "id": "dim-a-lamp",
+  "order": 1033,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 100, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-dimmer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "dimmer-live",
+            "a": { "part": { "kind": "dimmer" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dimmer-lamp",
+            "a": { "part": { "kind": "dimmer" }, "pin": "Lout" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "half-power",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "dimmer-live",
+            "a": { "part": { "kind": "dimmer" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dimmer-lamp",
+            "a": { "part": { "kind": "dimmer" }, "pin": "Lout" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2, "max": 0.38 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "full-power",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "dimmer-live",
+            "a": { "part": { "kind": "dimmer" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dimmer-lamp",
+            "a": { "part": { "kind": "dimmer" }, "pin": "Lout" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dim",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.4 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["phase-cut"],
+  "requires": ["missions/porch-light-on-watch"]
+}

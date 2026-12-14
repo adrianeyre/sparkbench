@@ -1,0 +1,419 @@
+{
+  "id": "door-alarm-mission",
+  "order": 104,
+  "topic": "sound-and-music",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "sounder",
+          "definitionId": "alarm-sounder",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "base-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "base-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-transistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "collector-not-to-sounder",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "alarm-sounder"
+              },
+              "pin": "gnd"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-to-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "alarm-on",
+            "part": {
+              "kind": "alarm-sounder"
+            },
+            "band": {
+              "min": 0.01
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "npn-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "h33",
+            "base": "h32",
+            "collector": "h31"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-reed",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "collector-not-to-sounder",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "alarm-sounder"
+              },
+              "pin": "gnd"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "base-not-to-resistor",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "base"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-reed",
+            "part": {
+              "kind": "reed-switch"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "reed-not-on-base",
+            "parts": [
+              {
+                "kind": "reed-switch"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "base"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "alarm-quiet",
+            "part": {
+              "kind": "alarm-sounder"
+            },
+            "band": {
+              "max": 0.001
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "reed-switch",
+          "boardId": "bb",
+          "pins": {
+            "1": "a30",
+            "2": "a34"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["fail-safe"]
+}

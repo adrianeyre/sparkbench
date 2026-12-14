@@ -1,0 +1,5 @@
+# Datasheets are derived from Component definitions
+
+Each Component's datasheet card and its row in the Library's compare table (#79) are built at runtime from its definition: the pinout diagram from the Pin offsets, the ratings from `ratings` (evaluated at the default Settings when they depend on one, and marked so), and the Settings ranges, defaults and tolerance from the Settings schema and `tolerance`. Only the words live elsewhere: the typical-use text is a Paraglide message per Component, kept in a static table in `src/ui/library/datasheets.ts` (ADR-0018), and a unit test fails when a registered definition has no entry. Writing the numbers into the content instead was rejected because they would drift from what the solver simulates.
+
+A Component's Lesson links come from the Lessons whose Circuit uses it: the build-time content index records each Lesson's Component definitions, so the Library lists them without loading any Lesson. There is no hand-written mapping to keep up to date.

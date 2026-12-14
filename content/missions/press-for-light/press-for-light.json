@@ -1,0 +1,120 @@
+{
+  "id": "press-for-light",
+  "order": 1031,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-timer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "timer-live",
+            "a": { "part": { "kind": "timer-switch" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "timer-lamp",
+            "a": { "part": { "kind": "timer-switch" }, "pin": "Lout" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "press-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "timer-live",
+            "a": { "part": { "kind": "timer-switch" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "timer-lamp",
+            "a": { "part": { "kind": "timer-switch" }, "pin": "Lout" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "wait-for-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "timer-live",
+            "a": { "part": { "kind": "timer-switch" }, "pin": "L" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "timer-lamp",
+            "a": { "part": { "kind": "timer-switch" }, "pin": "Lout" },
+            "b": { "part": { "kind": "lamp-holder" }, "pin": "L" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-still-lit",
+            "part": { "kind": "lamp-holder" },
+            "band": { "max": 0.01 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["timer-power"],
+  "requires": []
+}

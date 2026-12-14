@@ -1,0 +1,394 @@
+{
+  "id": "doormat-intruder-alarm",
+  "order": 390,
+  "topic": "switches-and-buttons",
+  "requires": ["missions/dial-a-digit"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "mat",
+          "definitionId": "pressure-mat",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 258,
+              "y": 0,
+              "z": 115
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "buzzer",
+          "definitionId": "active-buzzer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "armed-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "mat-a1",
+          "from": {
+            "type": "pin",
+            "componentId": "mat",
+            "pinId": "a1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "mat-a2",
+          "from": {
+            "type": "pin",
+            "componentId": "mat",
+            "pinId": "a2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d30"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "mat-t1",
+          "from": {
+            "type": "pin",
+            "componentId": "mat",
+            "pinId": "t1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "mat-t2",
+          "from": {
+            "type": "pin",
+            "componentId": "mat",
+            "pinId": "t2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-mat",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mat",
+            "part": {
+              "kind": "pressure-mat"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "alarm-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "pressure-mat"
+              },
+              "pin": "a1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "alarm-not-to-buzzer",
+            "a": {
+              "part": {
+                "kind": "pressure-mat"
+              },
+              "pin": "a2"
+            },
+            "b": {
+              "part": {
+                "kind": "active-buzzer"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tamper-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "pressure-mat"
+              },
+              "pin": "t1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "loop-broken",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "f30",
+            "cathode": "f31"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "step-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mat",
+            "part": {
+              "kind": "pressure-mat"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "alarm-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "pressure-mat"
+              },
+              "pin": "a1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "alarm-not-to-buzzer",
+            "a": {
+              "part": {
+                "kind": "pressure-mat"
+              },
+              "pin": "a2"
+            },
+            "b": {
+              "part": {
+                "kind": "active-buzzer"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tamper-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "pressure-mat"
+              },
+              "pin": "t1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "buzzer-quiet",
+            "at": {
+              "part": {
+                "kind": "active-buzzer"
+              },
+              "pin": "positive"
+            },
+            "band": {
+              "min": 5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["tamper"]
+}

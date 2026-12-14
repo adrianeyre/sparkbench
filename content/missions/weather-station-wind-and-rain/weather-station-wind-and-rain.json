@@ -1,0 +1,703 @@
+{
+  "id": "weather-station-wind-and-rain",
+  "order": 197,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "h61"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h60"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "h59"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "h58"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "h57"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "h56"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "h55"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "h54"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "h53"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "h52"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "d61"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "d60"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "d59"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "d58"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "d57"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "d56"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "d55"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "d54"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "d53"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "d52"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "d51"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "d50"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "d49"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "d48"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "d47"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "// A weather station: the anemometer on D2 and the rain gauge on D3 close a\n// switch to GND (counted on interrupts), and the wind vane with a 10 kOhm\n// resistor to 5 V makes a divider on A0.\nvolatile unsigned long windClicks = 0;\nvolatile unsigned long rainTips = 0;\n\nvoid wind() { windClicks++; }\nvoid rain() { rainTips++; }\n\n// The vane's 16 resistances, from north round to north-north-west.\nlong vane[16] = {33000, 6570, 8200, 891, 1000, 688, 2200, 1410,\n                 3900, 3140, 16000, 14120, 120000, 42120, 64900, 21880};\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  pinMode(3, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(2), wind, FALLING);\n  attachInterrupt(digitalPinToInterrupt(3), rain, FALLING);\n}\n\nvoid loop() {\n  delay(1000);\n  noInterrupts();\n  unsigned long clicks = windClicks;\n  windClicks = 0;\n  unsigned long tips = rainTips;\n  interrupts();\n  // One click a second is 2.4 km/h; each tip is 0.2794 mm of rain.\n  float kmh = clicks * 2.4;\n  float mm = tips * 0.2794;\n  // The vane's resistance from the divider, then the nearest of its 16.\n  int reading = analogRead(A0);\n  long ohms = 10000L * reading / (1024 - reading);\n  int nearest = 0;\n  for (int i = 1; i < 16; i++) {\n    if (abs(vane[i] - ohms) < abs(vane[nearest] - ohms)) nearest = i;\n  }\n  Serial.print(\"Wind \");\n  Serial.print(kmh, 1);\n  Serial.print(\" km/h from \");\n  Serial.print(nearest * 22.5, 1);\n  Serial.print(\" degrees  Rain so far \");\n  Serial.print(mm, 2);\n  Serial.println(\" mm\");\n}\n"
+        },
+        {
+          "id": "pull",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "j50"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "j46"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "rain-b7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b7"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b52"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-b6",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b6"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn47"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "vane-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f46"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "vane-i46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i58"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "wind-c46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c51"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-i47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp39"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-anemometer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-anemometer",
+            "part": {
+              "kind": "anemometer"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "anemometer-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "anemometer-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "anemometer"
+                  },
+                  "pin": "a"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "anemometer-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "anemometer"
+                  },
+                  "pin": "b"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-wind",
+            "text": "Wind 2"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "anemometer",
+          "boardId": "bb",
+          "pins": {
+            "a": "a46",
+            "b": "a45"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-rain-gauge",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-anemometer",
+            "part": {
+              "kind": "anemometer"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "anemometer-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "anemometer-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "anemometer"
+                  },
+                  "pin": "a"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "anemometer-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "anemometer"
+                  },
+                  "pin": "b"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-gauge",
+            "part": {
+              "kind": "rain-gauge"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "gauge-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "gauge-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "rain-gauge"
+                  },
+                  "pin": "a"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D3"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "gauge-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "rain-gauge"
+                  },
+                  "pin": "b"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D3"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-rain",
+            "text": "Rain so far 0.2"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "rain-gauge",
+          "boardId": "bb",
+          "pins": {
+            "a": "a7",
+            "b": "a6"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-vane",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-anemometer",
+            "part": {
+              "kind": "anemometer"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "anemometer-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "anemometer-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "anemometer"
+                  },
+                  "pin": "a"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "anemometer-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "anemometer"
+                  },
+                  "pin": "b"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-gauge",
+            "part": {
+              "kind": "rain-gauge"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "gauge-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "gauge-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "rain-gauge"
+                  },
+                  "pin": "a"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D3"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "gauge-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "rain-gauge"
+                  },
+                  "pin": "b"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "D3"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-vane",
+            "part": {
+              "kind": "wind-vane"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "vane-not-wired",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "vane-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "wind-vane"
+                  },
+                  "pin": "a"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "vane-not-wired",
+                "a": {
+                  "part": {
+                    "kind": "wind-vane"
+                  },
+                  "pin": "b"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-direction",
+            "text": "from 90.0 degrees"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "wind-vane",
+          "boardId": "bb",
+          "pins": {
+            "a": "d25",
+            "b": "d26"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["interrupts", "vane-ladder"]
+}

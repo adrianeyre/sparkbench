@@ -1,0 +1,154 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 7,
+  "circuit": {
+    "boards": [
+      {
+        "id": "pb",
+        "kind": "perfboard",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": 0
+      }
+    ],
+    "components": [
+      {
+        "id": "battery-1",
+        "definitionId": "battery",
+        "placement": {
+          "type": "bench",
+          "position": {
+            "x": -70,
+            "y": 0,
+            "z": 20
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "resistor-1",
+        "definitionId": "resistor",
+        "placement": {
+          "type": "board",
+          "boardId": "pb",
+          "pins": {
+            "1": {
+              "type": "pad",
+              "padId": "a1"
+            },
+            "2": {
+              "type": "pad",
+              "padId": "a5"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "led-1",
+        "definitionId": "led",
+        "placement": {
+          "type": "board",
+          "boardId": "pb",
+          "pins": {
+            "anode": {
+              "type": "pad",
+              "padId": "a6"
+            },
+            "cathode": {
+              "type": "pad",
+              "padId": "a7"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "colour": "red"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "wire-1",
+        "from": {
+          "type": "pin",
+          "componentId": "battery-1",
+          "pinId": "positive"
+        },
+        "to": {
+          "type": "pad",
+          "boardId": "pb",
+          "padId": "b1"
+        },
+        "bendPoints": [],
+        "colour": "#d62828"
+      },
+      {
+        "id": "wire-2",
+        "from": {
+          "type": "pin",
+          "componentId": "battery-1",
+          "pinId": "negative"
+        },
+        "to": {
+          "type": "pad",
+          "boardId": "pb",
+          "padId": "b7"
+        },
+        "bendPoints": [],
+        "colour": "#1d3557"
+      }
+    ],
+    "joints": [
+      {
+        "id": "joint-1",
+        "componentId": "resistor-1",
+        "pinId": "1"
+      },
+      {
+        "id": "joint-2",
+        "componentId": "resistor-1",
+        "pinId": "2"
+      },
+      {
+        "id": "joint-3",
+        "componentId": "led-1",
+        "pinId": "anode"
+      },
+      {
+        "id": "joint-4",
+        "componentId": "led-1",
+        "pinId": "cathode"
+      }
+    ],
+    "bridges": [
+      {
+        "id": "bridge-1",
+        "boardId": "pb",
+        "from": "a1",
+        "to": "b1"
+      },
+      {
+        "id": "bridge-2",
+        "boardId": "pb",
+        "from": "a5",
+        "to": "a6"
+      },
+      {
+        "id": "bridge-3",
+        "boardId": "pb",
+        "from": "a7",
+        "to": "b7"
+      }
+    ]
+  }
+}

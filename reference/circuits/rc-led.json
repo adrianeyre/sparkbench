@@ -1,0 +1,39 @@
+{
+  "name": "rc-led",
+  "description": "9 V charging 100 µF through 1 kΩ and a red LED in series",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 9
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["in", "a"],
+        "resistance": 1000
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "nodes": ["a", "out"],
+        "saturationCurrent": 3.350183788066714e-17,
+        "emissionCoefficient": 2,
+        "seriesResistance": 2
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["out", "0"],
+        "capacitance": 0.0001
+      }
+    ]
+  },
+  "tran": {
+    "stop": 1,
+    "sampleInterval": 0.002
+  }
+}

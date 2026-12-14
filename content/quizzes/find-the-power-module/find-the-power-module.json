@@ -1,0 +1,134 @@
+{
+  "id": "find-the-power-module",
+  "type": "find-the-part",
+  "order": 126,
+  "topic": "thyristors-and-power-switching",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "relays",
+          "definitionId": "relay-module-4ch",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 143,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "ssr",
+          "definitionId": "solid-state-relay",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 222,
+              "y": 0,
+              "z": -10
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "mosfet",
+          "definitionId": "irf520-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 322,
+              "y": 0,
+              "z": 10
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "magnet",
+          "definitionId": "electromagnet-module",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "s": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": []
+    }
+  },
+  "questions": [
+    {
+      "id": "relay-module-4ch",
+      "answer": "relays"
+    },
+    {
+      "id": "solid-state-relay",
+      "answer": "ssr"
+    },
+    {
+      "id": "irf520-module",
+      "answer": "mosfet"
+    },
+    {
+      "id": "electromagnet-module",
+      "answer": "magnet"
+    }
+  ]
+}

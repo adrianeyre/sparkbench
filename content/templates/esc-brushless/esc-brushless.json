@@ -1,0 +1,415 @@
+{
+  "id": "esc-brushless",
+  "order": 538,
+  "topic": "motors-and-movement",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "dc-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 11.1
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g48"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g49"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g50"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// The ESC reads servo pulses: 1000 us is stop, 2000 us full speed.\nServo esc;\n\nvoid setup() {\n  Serial.begin(9600);\n  esc.attach(9);\n  Serial.println(\"Arming: stop for 2 seconds\");\n  esc.writeMicroseconds(1000);\n  delay(2000);\n}\n\nvoid loop() {\n  for (int us = 1100; us <= 1600; us += 100) {\n    Serial.print(\"Throttle \");\n    Serial.println(us);\n    esc.writeMicroseconds(us);\n    delay(800);\n  }\n  Serial.println(\"Stop\");\n  esc.writeMicroseconds(1000);\n  delay(1500);\n}\n"
+        },
+        {
+          "id": "esc",
+          "definitionId": "esc-30a",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a15"
+              },
+              "bec": {
+                "type": "hole",
+                "holeId": "a16"
+              },
+              "signal": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "bplus": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "bminus": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "a": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "c": {
+                "type": "hole",
+                "holeId": "a24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "brushless-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "a": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "b": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "c": {
+                "type": "hole",
+                "holeId": "i22"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-d15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn40"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "bec-c16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "signal-e17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-e19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp37"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pa-e22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f24"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "pb-e23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f23"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "pc-e24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f22"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

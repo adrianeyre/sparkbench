@@ -1,0 +1,506 @@
+{
+  "id": "pico-geared-stepper",
+  "order": 522,
+  "topic": "motors-and-movement",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin\nimport time\n\n# IN1 to IN4 on the ULN2003 board: two neighbouring phases on at a time.\npins = [Pin(2, Pin.OUT), Pin(3, Pin.OUT), Pin(4, Pin.OUT), Pin(5, Pin.OUT)]\nSEQUENCE = [(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1)]\n\ndef step(count, ms=3):\n    way = 1 if count > 0 else -1\n    for i in range(abs(count)):\n        pattern = SEQUENCE[(i * way) % 4]\n        for p in range(4):\n            pins[p].value(pattern[p])\n        time.sleep_ms(ms)\n\nwhile True:\n    print(\"A quarter turn forwards\")\n    step(512)\n    time.sleep(0.5)\n    print(\"And back\")\n    step(-512)\n    time.sleep(0.5)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "driver",
+          "definitionId": "uln2003-driver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "in1": {
+                "type": "hole",
+                "holeId": "b42"
+              },
+              "in2": {
+                "type": "hole",
+                "holeId": "b43"
+              },
+              "in3": {
+                "type": "hole",
+                "holeId": "b44"
+              },
+              "in4": {
+                "type": "hole",
+                "holeId": "b45"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "b47"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "b48"
+              },
+              "out4": {
+                "type": "hole",
+                "holeId": "b50"
+              },
+              "out3": {
+                "type": "hole",
+                "holeId": "b51"
+              },
+              "out2": {
+                "type": "hole",
+                "holeId": "b52"
+              },
+              "out1": {
+                "type": "hole",
+                "holeId": "b53"
+              },
+              "motor": {
+                "type": "hole",
+                "holeId": "b54"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "stepper-28byj48",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "blue": {
+                "type": "hole",
+                "holeId": "a10"
+              },
+              "pink": {
+                "type": "hole",
+                "holeId": "a11"
+              },
+              "yellow": {
+                "type": "hole",
+                "holeId": "a12"
+              },
+              "orange": {
+                "type": "hole",
+                "holeId": "a13"
+              },
+              "red": {
+                "type": "hole",
+                "holeId": "a14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "blue-b10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a50"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "pink-b11",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a51"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "yellow-b12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a52"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "orange-b13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a53"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "vbus-e14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "vbus-b14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a48"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "minus-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "in1-a24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "in2-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "in3-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "in4-a27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

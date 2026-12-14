@@ -1,0 +1,247 @@
+{
+  "id": "fine-tune-a-voltage",
+  "order": 305,
+  "topic": "resistors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-e31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-d33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-trimmer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "family": "potentiometers"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-ends",
+            "a": {
+              "part": {
+                "family": "potentiometers"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-ends",
+            "a": {
+              "part": {
+                "family": "potentiometers"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "tap-half",
+            "at": {
+              "part": {
+                "family": "potentiometers"
+              },
+              "pin": "wiper"
+            },
+            "band": {
+              "min": 3.5,
+              "max": 5.5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "multiturn-trimmer",
+          "boardId": "bb",
+          "pins": {
+            "1": "a31",
+            "2": "a33",
+            "wiper": "a32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "set-the-voltage",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "family": "potentiometers"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-ends",
+            "a": {
+              "part": {
+                "family": "potentiometers"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-ends",
+            "a": {
+              "part": {
+                "family": "potentiometers"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "tap-voltage",
+            "at": {
+              "part": {
+                "family": "potentiometers"
+              },
+              "pin": "wiper"
+            },
+            "band": {
+              "min": 2.4,
+              "max": 3
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["divider"]
+}

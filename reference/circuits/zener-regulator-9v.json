@@ -1,0 +1,39 @@
+{
+  "name": "zener-regulator-9v",
+  "description": "9 V battery, 470 Ω and a 5.1 V zener diode regulating a 1 kΩ load",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "B1",
+        "kind": "voltageSource",
+        "nodes": ["bat", "0"],
+        "voltage": 9,
+        "seriesResistance": 1
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["bat", "out"],
+        "resistance": 470
+      },
+      {
+        "id": "Z1/d",
+        "kind": "diode",
+        "nodes": ["0", "out"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 2,
+        "breakdownVoltage": 5.1,
+        "breakdownCurrent": 0.005
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 1000
+      }
+    ]
+  },
+  "op": true
+}

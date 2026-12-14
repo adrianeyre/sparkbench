@@ -1,0 +1,287 @@
+{
+  "id": "esp32-micropython-timer",
+  "order": 339,
+  "topic": "logic-and-digital",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "i21"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "i22"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "i25"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "i27"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i28"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin, Timer, TouchPad\nimport time\n\n# MicroPython on the ESP32-style board: a Timer blinks the LED on GPIO 23\n# while the main loop reads the touch Pin on GPIO 4.\nled = Pin(23, Pin.OUT)\ntouch = TouchPad(Pin(4))\n\ndef toggle(t):\n    led.value(not led.value())\n\nblink = Timer(0)\nblink.init(period=500, mode=Timer.PERIODIC, callback=toggle)\n\nwhile True:\n    print(\"touch:\", touch.read())\n    time.sleep(2)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d39"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "led-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

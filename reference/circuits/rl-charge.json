@@ -1,0 +1,13 @@
+{
+  "name": "rl-charge",
+  "description": "9 V into 100 Ω and a 10 mH inductor from no current, 0 to 5τ (τ = L/R = 100 µs): the inductor's voltage falls as its current rises",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      { "id": "V1", "kind": "voltageSource", "nodes": ["in", "0"], "voltage": 9 },
+      { "id": "R1", "kind": "resistor", "nodes": ["in", "mid"], "resistance": 100 },
+      { "id": "L1", "kind": "inductor", "nodes": ["mid", "0"], "inductance": 0.01 }
+    ]
+  },
+  "tran": { "stop": 0.0005, "sampleInterval": 0.000005 }
+}

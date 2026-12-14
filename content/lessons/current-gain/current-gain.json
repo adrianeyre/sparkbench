@@ -1,0 +1,229 @@
+{
+  "id": "current-gain",
+  "order": 2,
+  "topic": "transistors",
+  "requires": [],
+  "deeper": ["beta"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pot",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i13"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "i14"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000,
+            "wiper": 0.5
+          }
+        },
+        {
+          "id": "rb",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h14"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h18"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220000
+          }
+        },
+        {
+          "id": "transistor",
+          "definitionId": "npn-transistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "emitter": {
+                "type": "hole",
+                "holeId": "f17"
+              },
+              "base": {
+                "type": "hole",
+                "holeId": "f18"
+              },
+              "collector": {
+                "type": "hole",
+                "holeId": "f19"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g23"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h23"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "pot-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j13"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pot-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn12"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "emitter",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn14"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  }
+}

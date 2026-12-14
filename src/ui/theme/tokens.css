@@ -1,0 +1,704 @@
+/*
+ * Sparkbench's design tokens (#13, ADR-0039). This is the only file in src/ui
+ * allowed to contain colour literals; components use these custom properties.
+ *
+ * A Mode and a Theme (ADR-0057), both picked on the Settings page. The Mode
+ * (System, Light or Dark) is set as `data-mode` ("light" or "dark") on <html>;
+ * System follows the operating system. The Theme is set as `data-theme`: six
+ * palettes (Workshop, Blueprint, Circuit board, Copper, Ultraviolet and
+ * Graphite), each with a light and a dark version. Workshop's light palette is
+ * the defaults below and its dark one the `data-mode='dark'` rule; every other
+ * Theme overrides them. A page without `data-mode` (before the app's script
+ * runs) follows the operating system. The 3D Bench has matching looks in
+ * `src/scene/looks.ts`.
+ * Wire, Fault and scope colours are the same in every theme.
+ *
+ * Swiss/minimal: slate neutrals, a deep navy brand, an electric-blue accent
+ * and the amber spark from the logo. Every pair is checked for WCAG 2.2 AA
+ * (tests/unit/contrast.test.ts): text at least 4.5:1 on every surface it sits
+ * on, and focus outlines and control boundaries at least 3:1 (1.4.11).
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef2f7;
+  /* Decorative dividers. Boundaries that identify a control use --color-border-strong. */
+  --color-border: #d3dbe6;
+  --color-border-strong: #7c8aa0;
+  --color-text: #0f172a;
+  --color-text-muted: #4b5768;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-text: #ffffff;
+  /* A tint of the accent behind selected or highlighted items; text on it keeps 4.5:1. */
+  --color-accent-soft: #e8efff;
+  --color-brand: #0f2747;
+  --color-brand-spark: #f59e0b;
+  /* The logo (scripts/brand.ts draws the same mark for the icons): the same in both themes. */
+  --color-logo-tile-start: #1d4ed8;
+  --color-logo-tile-mid: #0f2747;
+  --color-logo-tile-end: #0b1b33;
+  --color-logo-trace: #60a5fa;
+  --color-logo-spark-light: #fff4c2;
+  --color-logo-spark: #fbbf24;
+  --color-logo-spark-deep: #f59e0b;
+  /* At least 3:1 against every surface, and against the Bench, which is dark in both themes. */
+  --color-focus: #3b7cf0;
+  --color-success: #166534;
+  --color-danger: #b91c1c;
+  /* Text on a danger-coloured button. */
+  --color-danger-text: #ffffff;
+  --color-warning: #a1460a;
+  --color-meter-bg: #1d2b1f;
+  --color-meter-text: #c8f7c5;
+  /* Oscilloscope screen (#62): dark in both themes, like a real scope. */
+  --color-scope-bg: #0f1a14;
+  --color-scope-grid: #2f4a3a;
+  --color-scope-ch1: #f2c400;
+  --color-scope-ch2: #38d0e4;
+  --color-scope-trigger: #ff8a3d;
+  /* Logic analyser (#249): drawn on the scope's dark screen in every Theme. */
+  --color-logic-trace: #7ee08a;
+  --color-logic-label: #c8f7c5;
+  --color-logic-byte: #1f3b63;
+  --color-logic-byte-edge: #6fa8ff;
+  --color-logic-byte-text: #ffffff;
+  --color-logic-cursor: #ff8a3d;
+  /* Live graphs (#64). */
+  --color-graph-line: #1d4ed8;
+  --color-graph-grid: #d3dbe6;
+  /*
+   * The Serial plotter's series (#250): a categorical palette in a fixed order, the same in
+   * every Theme, with a light and a dark step of each hue. Validated as a set (lightness band,
+   * colour-blind separation of neighbours, at least 3:1 on the surfaces); each series also
+   * has its own dash pattern, so colour is never the only cue.
+   */
+  --color-plot-1: #2370cd;
+  --color-plot-2: #c2410c;
+  --color-plot-3: #00806a;
+  --color-plot-4: #9a6700;
+  --color-plot-5: #c0367a;
+  --color-plot-6: #2e7d32;
+  --color-plot-7: #6d28d9;
+  --color-plot-8: #c62828;
+  /* Schematic (#82): ink on paper, with the selection in the accent colour. */
+  --color-schematic-bg: #ffffff;
+  --color-schematic-ink: #1b1f24;
+  --color-schematic-net: #2b4f81;
+  --color-schematic-muted: #545d69;
+  --color-schematic-selected: #d4380d;
+  --color-schematic-value: #1f7a37;
+  /* Backdrop behind the PCB preview (#116): dark in both themes, so the board stands out. */
+  --color-pcb-stage: #20262e;
+  --color-bench-bg: #2b2f36;
+  --color-overlay-bg: rgb(0 0 0 / 0.65);
+  --color-overlay-text: #ffffff;
+  /* Behind a modal dialog. */
+  --color-backdrop: rgb(15 23 42 / 0.55);
+  --color-shadow: rgb(15 23 42 / 0.14);
+  /* Code editor syntax colours (#100): each at least 4.5:1 on --color-surface. */
+  --color-code-keyword: #7c1fa0;
+  --color-code-type: #0b5cad;
+  --color-code-number: #a3460b;
+  --color-code-string: #1f7a37;
+  --color-code-comment: #545d69;
+  --color-code-meta: #b42318;
+  --color-code-function: #5c4a00;
+  /* Printed sheets (#118): black ink on white paper in every theme. */
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  /*
+   * Section illustrations (src/ui/stageshow, ADR-0047): the physical colours of
+   * the things they draw, the same in every theme, like the Bench's own. Nothing
+   * reads text off them; every value they show is also written in words.
+   */
+  --color-illo-board: #f3efe6;
+  --color-illo-board-edge: #d9d2c2;
+  --color-illo-hole: #4a4a4a;
+  --color-illo-rail-plus: #d9473f;
+  --color-illo-rail-minus: #3b6fd1;
+  --color-illo-wire-red: #d9473f;
+  --color-illo-wire-black: #26282c;
+  --color-illo-led-off: #8f2a24;
+  --color-illo-led-on: #ff4b3a;
+  --color-illo-led-glow: rgb(255 75 58 / 0.45);
+  --color-illo-lead: #9aa3ad;
+  --color-illo-resistor: #e6cfa1;
+  /* Theme swatches on the Settings page (ADR-0057): each Theme's background, surface and accent in the current Mode. */
+  --color-swatch-workshop-bg: #f4f6fa;
+  --color-swatch-workshop-surface: #eef2f7;
+  --color-swatch-workshop-accent: #1d4ed8;
+  --color-swatch-blueprint-bg: #eef4fb;
+  --color-swatch-blueprint-surface: #e2ecf8;
+  --color-swatch-blueprint-accent: #0b4f9c;
+  --color-swatch-circuit-bg: #f1f6f2;
+  --color-swatch-circuit-surface: #e5efe7;
+  --color-swatch-circuit-accent: #0f6b37;
+  --color-swatch-copper-bg: #faf6f1;
+  --color-swatch-copper-surface: #f3ebe2;
+  --color-swatch-copper-accent: #a8430d;
+  --color-swatch-ultraviolet-bg: #f7f5fc;
+  --color-swatch-ultraviolet-surface: #eee9f9;
+  --color-swatch-ultraviolet-accent: #6d28d9;
+  --color-swatch-graphite-bg: #f5f5f5;
+  --color-swatch-graphite-surface: #ebebeb;
+  --color-swatch-graphite-accent: #262626;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: 0 1px 1px var(--color-shadow);
+  --shadow-sm: 0 1px 2px var(--color-shadow);
+  --shadow-md: 0 4px 12px var(--color-shadow), 0 1px 3px var(--color-shadow);
+  --shadow-lg: 0 24px 48px -12px var(--color-shadow), 0 8px 16px -8px var(--color-shadow);
+
+  /* No colour-emoji fonts: symbols such as ⚙ stay text glyphs, the width the toolbars expect. */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.875rem;
+  --font-size-3xl: 2.25rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+
+  --size-nav: 3.25rem;
+  --size-drawer: 17rem;
+  --size-panel: 16rem;
+  --size-statusbar: 1.75rem;
+  /* The width of a content page (Missions, Lessons, Library …) and of running text in it. */
+  --size-page: 72rem;
+  --size-prose: 44rem;
+  /* Smallest height (and width, for icon buttons) of anything you press (#107). */
+  --size-target: 32px;
+}
+
+/* Fingers need bigger targets than a mouse: 44 × 44 CSS px on touch screens (#107). */
+@media (pointer: coarse) {
+  :root {
+    --size-target: 44px;
+  }
+}
+
+/*
+ * Dark mode (ADR-0057): Workshop's dark palette. The operating system's dark
+ * mode until the app sets `data-mode` (before its script runs), and the Settings
+ * page's Dark mode after.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --color-bg: #0b1120;
+    --color-surface: #111827;
+    --color-surface-2: #1c2537;
+    --color-border: #2c3a50;
+    --color-border-strong: #6b7c96;
+    --color-text: #e5eaf2;
+    --color-text-muted: #9aa8bc;
+    --color-accent: #6ea8ff;
+    --color-accent-hover: #93c0ff;
+    --color-accent-text: #0b1120;
+    --color-accent-soft: #172554;
+    --color-brand: #e5eaf2;
+    --color-brand-spark: #fbbf24;
+    --color-focus: #fbbf24;
+    --color-success: #4ade80;
+    --color-danger: #f87171;
+    --color-warning: #fbbf24;
+    --color-backdrop: rgb(2 6 23 / 0.7);
+    --color-shadow: rgb(0 0 0 / 0.5);
+    --color-graph-line: #6ea8ff;
+    --color-graph-grid: #2c3a50;
+    --color-plot-1: #338ced;
+    --color-plot-2: #e76624;
+    --color-plot-3: #00a888;
+    --color-plot-4: #d28e05;
+    --color-plot-5: #e24d8b;
+    --color-plot-6: #0aac23;
+    --color-plot-7: #9887ef;
+    --color-plot-8: #eb6263;
+    --color-schematic-bg: #161a20;
+    --color-schematic-ink: #e8ebef;
+    --color-schematic-net: #8fb8ff;
+    --color-schematic-muted: #a3adba;
+    --color-schematic-selected: #ff9466;
+    --color-schematic-value: #4ade80;
+    --color-pcb-stage: #14181d;
+    --color-danger-text: #0b1120;
+    --color-bench-bg: #0c0e11;
+    --color-code-keyword: #d8a6ff;
+    --color-code-type: #8fb8ff;
+    --color-code-number: #ffb27a;
+    --color-code-string: #4ade80;
+    --color-code-comment: #a3adba;
+    --color-code-meta: #ff9b8f;
+    --color-code-function: #f2d675;
+    --color-swatch-workshop-bg: #0b1120;
+    --color-swatch-workshop-surface: #1c2537;
+    --color-swatch-workshop-accent: #6ea8ff;
+    --color-swatch-blueprint-bg: #0b2545;
+    --color-swatch-blueprint-surface: #143a69;
+    --color-swatch-blueprint-accent: #ffd166;
+    --color-swatch-circuit-bg: #07130c;
+    --color-swatch-circuit-surface: #15291d;
+    --color-swatch-circuit-accent: #4ade80;
+    --color-swatch-copper-bg: #140d08;
+    --color-swatch-copper-surface: #2a1d13;
+    --color-swatch-copper-accent: #f59e5b;
+    --color-swatch-ultraviolet-bg: #0e0a1b;
+    --color-swatch-ultraviolet-surface: #211837;
+    --color-swatch-ultraviolet-accent: #b794ff;
+    --color-swatch-graphite-bg: #0d0d0d;
+    --color-swatch-graphite-surface: #222222;
+    --color-swatch-graphite-accent: #ededed;
+  }
+}
+
+:root[data-mode='dark'] {
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-2: #1c2537;
+  --color-border: #2c3a50;
+  --color-border-strong: #6b7c96;
+  --color-text: #e5eaf2;
+  --color-text-muted: #9aa8bc;
+  --color-accent: #6ea8ff;
+  --color-accent-hover: #93c0ff;
+  --color-accent-text: #0b1120;
+  --color-accent-soft: #172554;
+  --color-brand: #e5eaf2;
+  --color-brand-spark: #fbbf24;
+  --color-focus: #fbbf24;
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --color-backdrop: rgb(2 6 23 / 0.7);
+  --color-shadow: rgb(0 0 0 / 0.5);
+  --color-graph-line: #6ea8ff;
+  --color-graph-grid: #2c3a50;
+  --color-plot-1: #338ced;
+  --color-plot-2: #e76624;
+  --color-plot-3: #00a888;
+  --color-plot-4: #d28e05;
+  --color-plot-5: #e24d8b;
+  --color-plot-6: #0aac23;
+  --color-plot-7: #9887ef;
+  --color-plot-8: #eb6263;
+  --color-schematic-bg: #161a20;
+  --color-schematic-ink: #e8ebef;
+  --color-schematic-net: #8fb8ff;
+  --color-schematic-muted: #a3adba;
+  --color-schematic-selected: #ff9466;
+  --color-schematic-value: #4ade80;
+  --color-pcb-stage: #14181d;
+  --color-danger-text: #0b1120;
+  --color-bench-bg: #0c0e11;
+  --color-code-keyword: #d8a6ff;
+  --color-code-type: #8fb8ff;
+  --color-code-number: #ffb27a;
+  --color-code-string: #4ade80;
+  --color-code-comment: #a3adba;
+  --color-code-meta: #ff9b8f;
+  --color-code-function: #f2d675;
+  --color-swatch-workshop-bg: #0b1120;
+  --color-swatch-workshop-surface: #1c2537;
+  --color-swatch-workshop-accent: #6ea8ff;
+  --color-swatch-blueprint-bg: #0b2545;
+  --color-swatch-blueprint-surface: #143a69;
+  --color-swatch-blueprint-accent: #ffd166;
+  --color-swatch-circuit-bg: #07130c;
+  --color-swatch-circuit-surface: #15291d;
+  --color-swatch-circuit-accent: #4ade80;
+  --color-swatch-copper-bg: #140d08;
+  --color-swatch-copper-surface: #2a1d13;
+  --color-swatch-copper-accent: #f59e5b;
+  --color-swatch-ultraviolet-bg: #0e0a1b;
+  --color-swatch-ultraviolet-surface: #211837;
+  --color-swatch-ultraviolet-accent: #b794ff;
+  --color-swatch-graphite-bg: #0d0d0d;
+  --color-swatch-graphite-surface: #222222;
+  --color-swatch-graphite-accent: #ededed;
+}
+
+/* Blueprint: navy ink on pale drafting paper (light); white and pale blue lines on deep blueprint blue, highlights in amber (dark). */
+:root[data-theme='blueprint']:not([data-mode='dark']) {
+  --color-bg: #eef4fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #e2ecf8;
+  --color-border: #c3d4ea;
+  --color-border-strong: #6c87ad;
+  --color-text: #0b2545;
+  --color-text-muted: #3a5478;
+  --color-accent: #0b4f9c;
+  --color-accent-hover: #083c78;
+  --color-accent-soft: #dce8f8;
+  --color-brand: #0b2545;
+  --color-graph-line: #0b4f9c;
+  --color-graph-grid: #c3d4ea;
+  --color-bench-bg: #0b2545;
+}
+
+:root[data-theme='blueprint'][data-mode='dark'] {
+  --color-bg: #0b2545;
+  --color-surface: #0f2f57;
+  --color-surface-2: #143a69;
+  --color-border: #3c6497;
+  --color-border-strong: #7fa3d1;
+  --color-text: #eef4ff;
+  --color-text-muted: #b9cbe6;
+  --color-accent: #ffd166;
+  --color-accent-hover: #ffdd8a;
+  --color-accent-text: #0b2545;
+  --color-accent-soft: #1b467a;
+  --color-brand: #eef4ff;
+  --color-brand-spark: #ffd166;
+  --color-focus: #ff9f43;
+  --color-success: #7ee2a8;
+  --color-danger: #ff9b91;
+  --color-danger-text: #2a0a08;
+  --color-warning: #ffd166;
+  --color-backdrop: rgb(3 12 28 / 0.7);
+  --color-shadow: rgb(0 8 24 / 0.55);
+  --color-graph-line: #9cc7ff;
+  --color-graph-grid: #3c6497;
+  --color-schematic-bg: #0f2f57;
+  --color-schematic-ink: #eef4ff;
+  --color-schematic-net: #9cc7ff;
+  --color-schematic-muted: #b9cbe6;
+  --color-schematic-selected: #ffb36b;
+  --color-schematic-value: #7ee2a8;
+  --color-pcb-stage: #0a1e38;
+  --color-bench-bg: #0b2545;
+  --color-code-type: #9cc7ff;
+  --color-code-string: #7ee2a8;
+  --color-code-comment: #b9cbe6;
+  --color-code-meta: #ff9b91;
+}
+
+/* Circuit board: solder-mask green. */
+:root[data-theme='circuit']:not([data-mode='dark']) {
+  --color-bg: #f1f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #e5efe7;
+  --color-border: #c8dbcd;
+  --color-border-strong: #6a8a72;
+  --color-text: #0b1f13;
+  --color-text-muted: #3d5746;
+  --color-accent: #0f6b37;
+  --color-accent-hover: #0a5229;
+  --color-accent-soft: #ddf0e3;
+  --color-brand: #0b3a20;
+  --color-graph-line: #0f6b37;
+  --color-graph-grid: #c8dbcd;
+}
+
+:root[data-theme='circuit'][data-mode='dark'] {
+  --color-bg: #07130c;
+  --color-surface: #0d1d14;
+  --color-surface-2: #15291d;
+  --color-border: #26412f;
+  --color-border-strong: #5d8a6b;
+  --color-text: #e2f3e7;
+  --color-text-muted: #9cbca7;
+  --color-accent: #4ade80;
+  --color-accent-hover: #86efac;
+  --color-accent-text: #07130c;
+  --color-accent-soft: #103420;
+  --color-brand: #e2f3e7;
+  --color-graph-line: #4ade80;
+  --color-graph-grid: #26412f;
+  --color-bench-bg: #0a1510;
+}
+
+/* Copper: warm copper traces on cream (light) or dark brown (dark). */
+:root[data-theme='copper']:not([data-mode='dark']) {
+  --color-bg: #faf6f1;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3ebe2;
+  --color-border: #e3d3c2;
+  --color-border-strong: #977d69;
+  --color-text: #25160b;
+  --color-text-muted: #5c4838;
+  --color-accent: #a8430d;
+  --color-accent-hover: #853408;
+  --color-accent-soft: #fbe7d8;
+  --color-brand: #4a2510;
+  --color-focus: #3b7cf0;
+  --color-graph-line: #a8430d;
+  --color-graph-grid: #e3d3c2;
+}
+
+:root[data-theme='copper'][data-mode='dark'] {
+  --color-bg: #140d08;
+  --color-surface: #1e140d;
+  --color-surface-2: #2a1d13;
+  --color-border: #463223;
+  --color-border-strong: #8b6f59;
+  --color-text: #f6ece3;
+  --color-text-muted: #c6ae9a;
+  --color-accent: #f59e5b;
+  --color-accent-hover: #f8bb8a;
+  --color-accent-text: #140d08;
+  --color-accent-soft: #3a2213;
+  --color-brand: #f6ece3;
+  --color-focus: #60a5fa;
+  --color-graph-line: #f59e5b;
+  --color-graph-grid: #463223;
+  --color-bench-bg: #120c08;
+}
+
+/* Ultraviolet: a UV LED violet. */
+:root[data-theme='ultraviolet']:not([data-mode='dark']) {
+  --color-bg: #f7f5fc;
+  --color-surface: #ffffff;
+  --color-surface-2: #eee9f9;
+  --color-border: #d9cfee;
+  --color-border-strong: #8574a8;
+  --color-text: #190f2e;
+  --color-text-muted: #50446c;
+  --color-accent: #6d28d9;
+  --color-accent-hover: #5520b0;
+  --color-accent-soft: #efe6fe;
+  --color-brand: #2e1065;
+  --color-focus: #e0368f;
+  --color-graph-line: #6d28d9;
+  --color-graph-grid: #d9cfee;
+}
+
+:root[data-theme='ultraviolet'][data-mode='dark'] {
+  --color-bg: #0e0a1b;
+  --color-surface: #161027;
+  --color-surface-2: #211837;
+  --color-border: #382a57;
+  --color-border-strong: #7d6aa8;
+  --color-text: #eee8fb;
+  --color-text-muted: #b5a9d5;
+  --color-accent: #b794ff;
+  --color-accent-hover: #cfb8ff;
+  --color-accent-text: #0e0a1b;
+  --color-accent-soft: #2a1b52;
+  --color-brand: #eee8fb;
+  --color-focus: #f472b6;
+  --color-graph-line: #b794ff;
+  --color-graph-grid: #382a57;
+  --color-bench-bg: #0c0916;
+}
+
+/* Graphite: greyscale, with the accent in near-black (light) or near-white (dark). */
+:root[data-theme='graphite']:not([data-mode='dark']) {
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #ebebeb;
+  --color-border: #d4d4d4;
+  --color-border-strong: #767676;
+  --color-text: #111111;
+  --color-text-muted: #4d4d4d;
+  --color-accent: #262626;
+  --color-accent-hover: #000000;
+  --color-accent-soft: #e6e6e6;
+  --color-brand: #111111;
+  --color-focus: #d9530f;
+  --color-graph-line: #262626;
+  --color-graph-grid: #d4d4d4;
+}
+
+:root[data-theme='graphite'][data-mode='dark'] {
+  --color-bg: #0d0d0d;
+  --color-surface: #171717;
+  --color-surface-2: #222222;
+  --color-border: #333333;
+  --color-border-strong: #757575;
+  --color-text: #f0f0f0;
+  --color-text-muted: #a6a6a6;
+  --color-accent: #ededed;
+  --color-accent-hover: #ffffff;
+  --color-accent-text: #111111;
+  --color-accent-soft: #2b2b2b;
+  --color-brand: #f0f0f0;
+  --color-focus: #fbbf24;
+  --color-graph-line: #ededed;
+  --color-graph-grid: #333333;
+  --color-bench-bg: #0f0f0f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Text resizes with the user's settings, never by the browser's guess (WCAG 1.4.4). */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+#app {
+  height: 100%;
+}
+
+/* Headings only: text that changes every frame (the run readouts) stays on the cheap line breaker. */
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Zero specificity, so controls.css (loaded next) sets a button's size and colour. */
+:where(button) {
+  font: inherit;
+  color: inherit;
+}
+
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+summary {
+  cursor: pointer;
+}
+
+/* Fields are pressed too: the same minimum size as buttons (#107). Drop-downs are Dropdown.svelte. */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']) {
+  min-height: var(--size-target);
+}
+
+/* A field's edge identifies it, so it keeps 3:1 contrast (WCAG 1.4.11). */
+textarea,
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']) {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--color-accent);
+}
+
+@media (pointer: coarse) {
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* A check box's label is part of its target. */
+  label:has(> input[type='checkbox']),
+  label:has(> input[type='radio']) {
+    min-height: var(--size-target);
+  }
+}
+
+/* When JavaScript is off, index.html's <noscript> says what Sparkbench is. */
+.noscript {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+/*
+ * Motion is decoration only; switched off when the device asks (WCAG 2.3.3, best
+ * practice) or the Settings page does (#109). Transitions are off outright: a
+ * tiny duration would make every property (`transition-property` is `all` by
+ * default) transition, and WebKit then kept the old colours after a Mode switch. The app sets `data-motion` from the
+ * Settings choice, which defaults to the device's; the media query covers the
+ * moment before the app's script runs.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) *,
+  :root:not([data-motion]) *::before,
+  :root:not([data-motion]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Windows Contrast Themes: keep focus outlines and edges in the system's colours. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  ::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

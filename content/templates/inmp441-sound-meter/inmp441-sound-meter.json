@@ -1,0 +1,382 @@
+{
+  "id": "inmp441-sound-meter",
+  "order": 215,
+  "topic": "sensors",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "a18"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "a19"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "a20"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "a22"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "a23"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "a24"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "i18"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "i19"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "i21"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "i22"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "i23"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "i24"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i25"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "i27"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i28"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i29"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <I2S.h>\n\n// An INMP441 I2S microphone on an ESP32: SCK on D18, WS on D19, SD on D5\n// (no data out: -1). L/R to GND puts it in the left slot.\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  I2S.setAllPins(18, 19, -1, -1, 5);\n  if (!I2S.begin(I2S_PHILIPS_MODE, 16000, 32)) {\n    Serial.println(\"I2S failed to start\");\n  }\n}\n\nvoid loop() {\n  // 256 stereo frames: the left sample carries the microphone.\n  long peak = 0;\n  for (int i = 0; i < 256; i++) {\n    long left = I2S.read();\n    I2S.read();\n    if (abs(left) > peak) peak = abs(left);\n  }\n  // 24 bits in a 32-bit word: full scale is 2147483647.\n  float dbfs = 20 * log10(peak / 2147483647.0 + 0.0000001);\n  Serial.print(\"Level \");\n  Serial.print(dbfs, 1);\n  Serial.println(\" dBFS\");\n  // Loud: about 90 dB of sound or more lights the LED.\n  digitalWrite(2, dbfs > -30);\n}\n"
+        },
+        {
+          "id": "mic",
+          "definitionId": "inmp441-mic",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "lr": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "ws": {
+                "type": "hole",
+                "holeId": "f37"
+              },
+              "sck": {
+                "type": "hole",
+                "holeId": "f38"
+              },
+              "sd": {
+                "type": "hole",
+                "holeId": "f39"
+              },
+              "vdd": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "f41"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f46"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f42"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "i41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "ws-j23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sck-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sd-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "loud-j29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j46"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v33-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i40"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        }
+      ]
+    }
+  }
+}

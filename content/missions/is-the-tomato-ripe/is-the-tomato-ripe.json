@@ -1,0 +1,575 @@
+{
+  "id": "is-the-tomato-ripe",
+  "order": 181,
+  "topic": "sensors",
+  "requires": ["missions/sunshine-meter"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Adafruit_AS7341.h>\n\n// Is the tomato ripe? The AS7341 measures how much of each colour of light comes off it.\nAdafruit_AS7341 as7341;\nbool found = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (!found) {\n    found = as7341.begin();\n    if (!found) {\n      delay(500);\n      return;\n    }\n    as7341.setATIME(100);\n    as7341.setASTEP(999);\n    as7341.setGain(AS7341_GAIN_4X);\n  }\n  if (!as7341.readAllChannels()) return;\n  uint16_t green = as7341.getChannel(AS7341_CHANNEL_555nm_F5);\n  uint16_t red = as7341.getChannel(AS7341_CHANNEL_630nm_F7);\n  Serial.print(\"Green 555nm: \");\n  Serial.print(green);\n  Serial.print(\"  Red 630nm: \");\n  Serial.println(red);\n  // Ripe: much more red than green.\n  if (red > 3 * green) {\n    Serial.println(\"Ripe!\");\n    digitalWrite(13, HIGH);\n  } else {\n    Serial.println(\"Not ripe yet\");\n    digitalWrite(13, LOW);\n  }\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f41"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f37"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j37"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "ripe-b21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sda-b28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "scl-b29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b41"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "v5-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn45"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-spectral",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-spectral",
+            "part": {
+              "kind": "as7341"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-spectrum",
+            "text": "Red 630nm"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "as7341",
+          "boardId": "bb",
+          "pins": {
+            "vin": "a38",
+            "v3": "a39",
+            "gnd": "a40",
+            "scl": "a41",
+            "sda": "a42",
+            "int": "a43",
+            "gpio": "a44"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "ripe",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-spectral",
+            "part": {
+              "kind": "as7341"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spectral-not-wired",
+            "a": {
+              "part": {
+                "kind": "as7341"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "not-ripe",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "min": 1.5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["channels", "smux"]
+}

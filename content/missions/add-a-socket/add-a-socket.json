@@ -1,0 +1,223 @@
+{
+  "id": "add-a-socket",
+  "order": 1004,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "consumer-unit",
+          "definitionId": "consumer-unit",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 95.24 } },
+          "rotation": 0,
+          "settings": { "mainSwitch": true, "mcb1": 6, "mcb2": 16, "mcb3": 32 }
+        },
+        {
+          "id": "socket",
+          "definitionId": "socket",
+          "placement": { "type": "bench", "position": { "x": 26.96, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "plug",
+          "definitionId": "plug",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 155.94 } },
+          "rotation": 0,
+          "settings": { "fuse": 13 }
+        },
+        {
+          "id": "heater",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 143.24 } },
+          "rotation": 0,
+          "settings": { "power": 2000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "consumer-unit", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "consumer-unit", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "consumer-unit", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "plug", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "heater", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-socket",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "socket-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L2" },
+            "b": { "part": { "kind": "socket" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "socket-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N2" },
+            "b": { "part": { "kind": "socket" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "socket-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E2" },
+            "b": { "part": { "kind": "socket" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "plug-in",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "socket-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L2" },
+            "b": { "part": { "kind": "socket" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "socket-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N2" },
+            "b": { "part": { "kind": "socket" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "socket-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E2" },
+            "b": { "part": { "kind": "socket" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-live",
+            "a": { "part": { "kind": "socket" }, "pin": "outL" },
+            "b": { "part": { "kind": "plug" }, "pin": "pinL" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-neutral",
+            "a": { "part": { "kind": "socket" }, "pin": "outN" },
+            "b": { "part": { "kind": "plug" }, "pin": "pinN" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-earth",
+            "a": { "part": { "kind": "socket" }, "pin": "outE" },
+            "b": { "part": { "kind": "plug" }, "pin": "pinE" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "switch-on",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "socket-live",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "L2" },
+            "b": { "part": { "kind": "socket" }, "pin": "L" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "socket-neutral",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "N2" },
+            "b": { "part": { "kind": "socket" }, "pin": "N" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "socket-earth",
+            "a": { "part": { "kind": "consumer-unit" }, "pin": "E2" },
+            "b": { "part": { "kind": "socket" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-live",
+            "a": { "part": { "kind": "socket" }, "pin": "outL" },
+            "b": { "part": { "kind": "plug" }, "pin": "pinL" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-neutral",
+            "a": { "part": { "kind": "socket" }, "pin": "outN" },
+            "b": { "part": { "kind": "plug" }, "pin": "pinN" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "plug-earth",
+            "a": { "part": { "kind": "socket" }, "pin": "outE" },
+            "b": { "part": { "kind": "plug" }, "pin": "pinE" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "heater-off",
+            "part": { "kind": "appliance" },
+            "band": { "min": 8, "max": 9.5 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["spurs-and-rings"],
+  "requires": []
+}

@@ -1,0 +1,155 @@
+{
+  "id": "wire-a-ceiling-rose",
+  "order": 1020,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-rose",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-rose", "part": { "kind": "ceiling-rose" } },
+          {
+            "type": "sameNet",
+            "reason": "no-rose",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "L1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rose-neutral",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "N1" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rose-earth",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "E1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-switch",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-rose", "part": { "kind": "ceiling-rose" } },
+          {
+            "type": "sameNet",
+            "reason": "no-rose",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "L1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rose-neutral",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "N1" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rose-earth",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "E1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-switch",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "COM" },
+            "b": { "part": { "kind": "ceiling-rose" }, "pin": "L2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-return",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "ceiling-rose" }, "pin": "SL1" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-lamp",
+      "check": {
+        "type": "all",
+        "checks": [
+          { "type": "exists", "reason": "no-rose", "part": { "kind": "ceiling-rose" } },
+          {
+            "type": "sameNet",
+            "reason": "no-rose",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "L1" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rose-neutral",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "N1" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "rose-earth",
+            "a": { "part": { "kind": "ceiling-rose" }, "pin": "E1" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-switch",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "COM" },
+            "b": { "part": { "kind": "ceiling-rose" }, "pin": "L2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "switch-return",
+            "a": { "part": { "kind": "one-way-switch" }, "pin": "L1" },
+            "b": { "part": { "kind": "ceiling-rose" }, "pin": "SL1" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-lamp",
+            "a": { "part": { "kind": "lamp-holder" }, "pin": "L" },
+            "b": { "part": { "kind": "ceiling-rose" }, "pin": "SL2" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "lamp-neutral",
+            "a": { "part": { "kind": "lamp-holder" }, "pin": "N" },
+            "b": { "supply": "-" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-dark",
+            "part": { "kind": "lamp-holder" },
+            "band": { "min": 0.2 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["loop-in"],
+  "requires": ["missions/interlink-smoke-alarms"]
+}

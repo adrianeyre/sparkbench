@@ -1,0 +1,1583 @@
+{
+  "id": "diode-and-display-faults",
+  "type": "spot-the-fault",
+  "order": 245,
+  "topic": "leds-and-diodes",
+  "requires": [],
+  "questions": [
+    {
+      "id": "guard-1n4007",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "diode",
+              "definitionId": "diode-1n4007",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a36"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d28"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a29"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c29",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c29"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn26"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-b36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp30"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "diode"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    },
+    {
+      "id": "guard-bat85",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "diode",
+              "definitionId": "schottky-diode-bat85",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a36"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d28"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a29"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c29",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c29"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn26"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-b36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp30"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "diode"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    },
+    {
+      "id": "zener-backwards",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "feed",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "zener",
+              "definitionId": "zener-5v1",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a36"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {}
+            },
+            {
+              "id": "led-resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d28"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 220
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "a29"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "minus-c29",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c29"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn26"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-b36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-j28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "z-g32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "zener"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    },
+    {
+      "id": "anode-common-to-minus",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 5
+              }
+            },
+            {
+              "id": "display",
+              "definitionId": "seven-segment-ca",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "e": {
+                    "type": "hole",
+                    "holeId": "c27"
+                  },
+                  "d": {
+                    "type": "hole",
+                    "holeId": "c28"
+                  },
+                  "com1": {
+                    "type": "hole",
+                    "holeId": "c29"
+                  },
+                  "c": {
+                    "type": "hole",
+                    "holeId": "c30"
+                  },
+                  "dp": {
+                    "type": "hole",
+                    "holeId": "c31"
+                  },
+                  "b": {
+                    "type": "hole",
+                    "holeId": "g31"
+                  },
+                  "a": {
+                    "type": "hole",
+                    "holeId": "g30"
+                  },
+                  "com2": {
+                    "type": "hole",
+                    "holeId": "g29"
+                  },
+                  "f": {
+                    "type": "hole",
+                    "holeId": "g28"
+                  },
+                  "g": {
+                    "type": "hole",
+                    "holeId": "g27"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "f37"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 100
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "j33"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "j32"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-a29",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a29"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn24"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "sa-i30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "i30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h37"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-g32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "plus-a29"
+      },
+      "fix": {
+        "type": "moveWire",
+        "to": "bp24"
+      }
+    },
+    {
+      "id": "rgb-common-to-minus",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 5
+              }
+            },
+            {
+              "id": "rgb",
+              "definitionId": "rgb-led-ca",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "red": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "common": {
+                    "type": "hole",
+                    "holeId": "a31"
+                  },
+                  "green": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  },
+                  "blue": {
+                    "type": "hole",
+                    "holeId": "a33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "d30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d34"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 100
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-c31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn21"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rb-j30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "plus-c31"
+      },
+      "fix": {
+        "type": "moveWire",
+        "to": "bp21"
+      }
+    },
+    {
+      "id": "bar-loose",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 5
+              }
+            },
+            {
+              "id": "bar",
+              "definitionId": "led-bar-graph",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "e25"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "e26"
+                  },
+                  "3": {
+                    "type": "hole",
+                    "holeId": "e27"
+                  },
+                  "4": {
+                    "type": "hole",
+                    "holeId": "e28"
+                  },
+                  "5": {
+                    "type": "hole",
+                    "holeId": "e29"
+                  },
+                  "6": {
+                    "type": "hole",
+                    "holeId": "e30"
+                  },
+                  "7": {
+                    "type": "hole",
+                    "holeId": "e31"
+                  },
+                  "8": {
+                    "type": "hole",
+                    "holeId": "e32"
+                  },
+                  "9": {
+                    "type": "hole",
+                    "holeId": "e33"
+                  },
+                  "10": {
+                    "type": "hole",
+                    "holeId": "e34"
+                  },
+                  "11": {
+                    "type": "hole",
+                    "holeId": "f34"
+                  },
+                  "12": {
+                    "type": "hole",
+                    "holeId": "f33"
+                  },
+                  "13": {
+                    "type": "hole",
+                    "holeId": "f32"
+                  },
+                  "14": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  },
+                  "15": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "16": {
+                    "type": "hole",
+                    "holeId": "f29"
+                  },
+                  "17": {
+                    "type": "hole",
+                    "holeId": "f28"
+                  },
+                  "18": {
+                    "type": "hole",
+                    "holeId": "f27"
+                  },
+                  "19": {
+                    "type": "hole",
+                    "holeId": "f26"
+                  },
+                  "20": {
+                    "type": "hole",
+                    "holeId": "f24"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a39"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a35"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 100
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "j25"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "j26"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "b1-b25",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b25"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b35"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-g26",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g26"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn23"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-h27",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "h27"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn22"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn24"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j29",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j29"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn26"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn28"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j33",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j33"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn29"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "minus-j34",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j34"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus-b39",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b39"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp32"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "bar"
+      },
+      "fix": {
+        "type": "movePins",
+        "pins": {
+          "20": "f25"
+        }
+      }
+    },
+    {
+      "id": "bridge-ac-open",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "bridge",
+              "definitionId": "bridge-rectifier-4a",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "ac1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "ac2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "a34"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "c29"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "c33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "d37"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "d36"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "p-d28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d29"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp22"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-e32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn27"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "n-c34",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c34"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b36"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            },
+            {
+              "id": "la-b37",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b37"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e33"
+              },
+              "bendPoints": [],
+              "colour": "#f0a020"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "plus-d30"
+      },
+      "fix": {
+        "type": "moveWire",
+        "from": "d30"
+      }
+    }
+  ]
+}

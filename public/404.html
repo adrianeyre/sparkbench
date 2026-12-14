@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sparkbench</title>
+    <!--
+      GitHub Pages serves this for any unknown path. Sparkbench is a single
+      page app: the section paths (/lessons, /quiz, /library) are routed in the
+      browser, so ask for them with ?route= and let the app restore the path.
+      Anything else goes to the root. The fragment (share links live in #c=…)
+      is always kept. The meta refresh is only for browsers without JavaScript
+      (it can't keep the fragment); outside <noscript>, Firefox lets it
+      override the script's redirect and drops the fragment.
+    -->
+    <script>
+      var path = location.pathname.replace(/\/+$/, '');
+      var sections = ['/missions', '/lessons', '/quiz', '/library'];
+      var search = location.search;
+      if (sections.indexOf(path) !== -1) {
+        search = (search ? search + '&' : '?') + 'route=' + encodeURIComponent(path);
+      }
+      location.replace('/' + search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/">Go to Sparkbench</a></p>
+  </body>
+</html>

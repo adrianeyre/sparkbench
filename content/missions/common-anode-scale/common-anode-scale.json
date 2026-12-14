@@ -1,0 +1,1180 @@
+{
+  "id": "common-anode-scale",
+  "order": 153,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "b30"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "b31"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "b32"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "b33"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "b36"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "b37"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "b38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "b39"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "b40"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "b41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "b42"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "b43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "b44"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "f31"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "f32"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "f33"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "f34"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "f35"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "f37"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "f38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "f39"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "f40"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "f41"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "f42"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "f43"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "f44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// A kitchen scale showing 2.500 kg on a bare 4-digit display, common anode.\n// The four digits share the eight segment wires, so the board lights one\n// digit at a time, each for 3 ms: too fast for your eye to see the switching.\nconst int segs[8] = {2, 3, 4, 5, 6, 7, 8, 9};   // a, b, c, d, e, f, g, dp\nconst int digits[4] = {A0, A1, A2, A3};         // digit 1 to digit 4\n// What each digit shows: bit 0 is segment a, bit 7 the point.\nconst byte shapes[4] = {0xDB, 0x6D, 0x3F, 0x3F};\n\nvoid setup() {\n  // Every Pin starts as an INPUT: let go, so nothing lights.\n}\n\nvoid loop() {\n  for (int d = 0; d < 4; d++) {\n    // A segment lights when its Pin is LOW while its digit's common Pin is HIGH.\n    for (int s = 0; s < 8; s++) {\n      if ((shapes[d] >> s) & 1) {\n        pinMode(segs[s], OUTPUT);\n        digitalWrite(segs[s], LOW);\n      } else {\n        pinMode(segs[s], INPUT);\n      }\n    }\n    pinMode(digits[d], OUTPUT);\n    digitalWrite(digits[d], HIGH);\n    delay(3);\n    // Let the digit go before the next: Pins let go (INPUT) never put 5 V\n    // backwards across a dark segment, whose reverse rating is only 5 V.\n    pinMode(digits[d], INPUT);\n  }\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "d4-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "d3-i18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "d2-i17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "d1-i14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "minus-a43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp37"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pdp-g33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g47"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "pg-h34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d47"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "pf-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j46"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "pe-h36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e46"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "pd-h37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h45"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "pc-g38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "pb-i39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j29"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "pa-i40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-display",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "seven-segment-4digit-ca"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A3"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "seven-segment-4digit-ca",
+          "boardId": "bb",
+          "pins": {
+            "e": "c14",
+            "d": "c15",
+            "dp": "c16",
+            "c": "c17",
+            "g": "c18",
+            "d4": "c19",
+            "b": "g19",
+            "d3": "g18",
+            "d2": "g17",
+            "f": "g16",
+            "a": "g15",
+            "d1": "g14"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a14",
+          "to": "a50"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a15",
+          "to": "g49"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a16",
+          "to": "f51"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a17",
+          "to": "d49"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a18",
+          "to": "a51"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j19",
+          "to": "j25"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j16",
+          "to": "i50"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j15",
+          "to": "j20"
+        }
+      ]
+    },
+    {
+      "id": "add-resistors",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "seven-segment-4digit-ca"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A3"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 8
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "a"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "b"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "c"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "e"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "f"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "g"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "dp"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i24",
+            "2": "i20"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "i29",
+            "2": "i25"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a45",
+            "2": "a49"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f45",
+            "2": "f49"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c46",
+            "2": "c50"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "h46",
+            "2": "h50"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e47",
+            "2": "e51"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "j47",
+            "2": "j51"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-display",
+            "part": {
+              "kind": "seven-segment-4digit-ca"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d1"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d2"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d3"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "digit-not-wired",
+            "a": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d4"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A3"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 8
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "a"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "b"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "c"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "d"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D6"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "e"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D7"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "f"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "g"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "segment-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            },
+            "to": {
+              "part": {
+                "kind": "seven-segment-4digit-ca"
+              },
+              "pin": "dp"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "digits-dark",
+            "part": {
+              "kind": "resistor"
+            },
+            "band": {
+              "min": 0.002
+            },
+            "tooLow": "digits-dark"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["family", "why-anode"]
+}

@@ -1,0 +1,287 @@
+{
+  "id": "sending-signals",
+  "order": 1,
+  "topic": "communication-and-wireless",
+  "requires": [],
+  "deeper": ["other-ways"],
+  "related": ["missions/tv-remote-lamp", "missions/remote-volume-bar"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 10,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "sender",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": { "type": "hole", "holeId": "c12" },
+              "3V3": { "type": "hole", "holeId": "c13" },
+              "A0": { "type": "hole", "holeId": "c15" },
+              "A1": { "type": "hole", "holeId": "c16" },
+              "A2": { "type": "hole", "holeId": "c17" },
+              "A3": { "type": "hole", "holeId": "c18" },
+              "A4": { "type": "hole", "holeId": "c19" },
+              "A5": { "type": "hole", "holeId": "c20" },
+              "5V": { "type": "hole", "holeId": "c23" },
+              "GND": { "type": "hole", "holeId": "c25" },
+              "VIN": { "type": "hole", "holeId": "c26" },
+              "D12": { "type": "hole", "holeId": "g12" },
+              "D11": { "type": "hole", "holeId": "g13" },
+              "D10": { "type": "hole", "holeId": "g14" },
+              "D9": { "type": "hole", "holeId": "g15" },
+              "D8": { "type": "hole", "holeId": "g16" },
+              "D7": { "type": "hole", "holeId": "g17" },
+              "D6": { "type": "hole", "holeId": "g18" },
+              "D5": { "type": "hole", "holeId": "g19" },
+              "D4": { "type": "hole", "holeId": "g20" },
+              "D3": { "type": "hole", "holeId": "g21" },
+              "D2": { "type": "hole", "holeId": "g22" },
+              "GND2": { "type": "hole", "holeId": "g23" },
+              "D0": { "type": "hole", "holeId": "g25" },
+              "D1": { "type": "hole", "holeId": "g26" }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <IRremote.hpp>\n\n// Sends the keys 1, 2 and 3 in turn, once a second, through the infrared LED on pin 3.\nconst int KEYS[3] = {0x0C, 0x18, 0x5E};\nint next = 0;\n\nvoid setup() {\n  IrSender.begin(3);\n}\n\nvoid loop() {\n  IrSender.sendNEC(0x00, KEYS[next], 0);\n  next = (next + 1) % 3;\n  delay(1000);\n}\n"
+        },
+        {
+          "id": "ir-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "i40" },
+              "2": { "type": "hole", "holeId": "i44" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 220 }
+        },
+        {
+          "id": "ir-led",
+          "definitionId": "infrared-led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "f46" },
+              "cathode": { "type": "hole", "holeId": "f47" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": { "type": "hole", "holeId": "g42" },
+              "3V3": { "type": "hole", "holeId": "g41" },
+              "A0": { "type": "hole", "holeId": "g39" },
+              "A1": { "type": "hole", "holeId": "g38" },
+              "A2": { "type": "hole", "holeId": "g37" },
+              "A3": { "type": "hole", "holeId": "g36" },
+              "A4": { "type": "hole", "holeId": "g35" },
+              "A5": { "type": "hole", "holeId": "g34" },
+              "5V": { "type": "hole", "holeId": "g31" },
+              "GND": { "type": "hole", "holeId": "g29" },
+              "VIN": { "type": "hole", "holeId": "g28" },
+              "D12": { "type": "hole", "holeId": "c42" },
+              "D11": { "type": "hole", "holeId": "c41" },
+              "D10": { "type": "hole", "holeId": "c40" },
+              "D9": { "type": "hole", "holeId": "c39" },
+              "D8": { "type": "hole", "holeId": "c38" },
+              "D7": { "type": "hole", "holeId": "c37" },
+              "D6": { "type": "hole", "holeId": "c36" },
+              "D5": { "type": "hole", "holeId": "c35" },
+              "D4": { "type": "hole", "holeId": "c34" },
+              "D3": { "type": "hole", "holeId": "c33" },
+              "D2": { "type": "hole", "holeId": "c32" },
+              "GND2": { "type": "hole", "holeId": "c31" },
+              "D0": { "type": "hole", "holeId": "c29" },
+              "D1": { "type": "hole", "holeId": "c28" }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <IRremote.hpp>\n\n// Prints every IR message the receiver on pin 2 hears, and toggles pin 7's LED for each one.\nbool lit = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(7, OUTPUT);\n  IrReceiver.begin(2, ENABLE_LED_FEEDBACK);\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {\n    Serial.print(\"address \");\n    Serial.print(IrReceiver.decodedIRData.address);\n    Serial.print(\" command \");\n    Serial.println(IrReceiver.decodedIRData.command);\n    lit = !lit;\n    digitalWrite(7, lit ? HIGH : LOW);\n    IrReceiver.resume();\n  }\n}\n"
+        },
+        {
+          "id": "receiver",
+          "definitionId": "ir-receiver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "out": { "type": "hole", "holeId": "a46" },
+              "gnd": { "type": "hole", "holeId": "a47" },
+              "vcc": { "type": "hole", "holeId": "a48" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a49" },
+              "2": { "type": "hole", "holeId": "a53" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 330 }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "i49" },
+              "cathode": { "type": "hole", "holeId": "i48" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "colour": "yellow" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a25",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a25" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn20" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn24" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e47",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e47" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn36" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j47",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j47" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn39" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f48",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "f48" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn37" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a26",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a26" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp21" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j28",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j28" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tp23" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "d3-h21",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "h21" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h40" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-h31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "h31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "c48" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "d7-b37",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b37" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "b49" },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "ir-a32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "c46" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "ir-a-h46",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "h46" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "h44" },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "led-a-f49",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "f49" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "e53" },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

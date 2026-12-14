@@ -1,0 +1,233 @@
+{
+  "id": "wifi-weather-node",
+  "order": 424,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "node",
+          "definitionId": "nodemcu-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "A0": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "RSV": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "RSV_2": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "SD3": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "SD2": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "SD1": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "CMD": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "SD0": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "CLK": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "EN": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "3V3_2": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "RX": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "TX": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "3V3_3": {
+                "type": "hole",
+                "holeId": "h44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <ESP8266WiFi.h>\n#include <ESP8266HTTPClient.h>\n#include <DHT.h>\n\n// Joins the pretend network, then sends the temperature every two seconds.\nDHT dht(D2, DHT22);\nHTTPClient http;\n\nvoid setup() {\n  Serial.begin(115200);\n  dht.begin();\n  WiFi.begin(\"Sparkbench\", \"password\");\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(250);\n  }\n  Serial.println(\"On the network\");\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  if (isnan(t)) {\n    Serial.println(\"No reading: check the DATA wire.\");\n  } else {\n    String body = \"t=\" + String(t, 1);\n    http.begin(\"http://sparkbench.local/weather\");\n    int code = http.POST(body);\n    http.end();\n    Serial.print(\"Sent \");\n    Serial.print(body);\n    Serial.print(\", answer \");\n    Serial.println(code);\n  }\n  delay(2000);\n}\n"
+        },
+        {
+          "id": "dht",
+          "definitionId": "dht22",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "a10"
+              },
+              "data": {
+                "type": "hole",
+                "holeId": "a11"
+              },
+              "nc": {
+                "type": "hole",
+                "holeId": "a12"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "a13"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "wire-3",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "bendPoints": [],
+          "colour": "#16a34a"
+        }
+      ]
+    }
+  }
+}

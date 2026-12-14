@@ -1,0 +1,351 @@
+{
+  "id": "wire-an-emergency-stop",
+  "order": 388,
+  "topic": "switches-and-buttons",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "stop",
+          "definitionId": "emergency-stop",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 147,
+              "y": 0,
+              "z": 51
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "ready-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "ready",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "e31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "motor",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "ready-a-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "stop-11",
+          "from": {
+            "type": "pin",
+            "componentId": "stop",
+            "pinId": "11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "stop-12",
+          "from": {
+            "type": "pin",
+            "componentId": "stop",
+            "pinId": "12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-stop",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-stop",
+            "part": {
+              "kind": "emergency-stop"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "stop-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "emergency-stop"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "stop-not-to-motor",
+            "a": {
+              "part": {
+                "kind": "emergency-stop"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "motor-not-running",
+            "at": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            },
+            "band": {
+              "min": 5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b36",
+          "to": "b28"
+        }
+      ]
+    },
+    {
+      "id": "hit-stop",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-stop",
+            "part": {
+              "kind": "emergency-stop"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "stop-not-on-plus",
+            "a": {
+              "part": {
+                "kind": "emergency-stop"
+              },
+              "pin": "11"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "stop-not-to-motor",
+            "a": {
+              "part": {
+                "kind": "emergency-stop"
+              },
+              "pin": "12"
+            },
+            "b": {
+              "part": {
+                "kind": "dc-motor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-still-running",
+            "part": {
+              "kind": "dc-motor"
+            },
+            "band": {
+              "max": 0.005
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["normally-closed", "contactor"]
+}

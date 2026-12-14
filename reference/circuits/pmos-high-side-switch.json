@@ -1,0 +1,38 @@
+{
+  "name": "pmos-high-side-switch",
+  "description": "P-channel MOSFET high-side switch: source on 9 V, gate pulled to 0 V through 10 k\u03a9, 220 \u03a9 load to 0 V",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 9,
+        "seriesResistance": 0.05
+      },
+      {
+        "id": "RG",
+        "kind": "resistor",
+        "nodes": ["g", "0"],
+        "resistance": 10000
+      },
+      {
+        "id": "M1/m",
+        "kind": "mosfet",
+        "nodes": ["d", "g", "vdd"],
+        "polarity": "pmos",
+        "thresholdVoltage": 2,
+        "transconductance": 0.5,
+        "channelLengthModulation": 0.01
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["d", "0"],
+        "resistance": 220
+      }
+    ]
+  },
+  "op": true
+}

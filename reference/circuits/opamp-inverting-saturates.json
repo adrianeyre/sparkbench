@@ -1,0 +1,140 @@
+{
+  "name": "opamp-inverting-saturates",
+  "description": "Op-amp inverting amplifier, gain −10, ±9 V supplies, 2 V in: the output saturates at the negative rail limit",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VP",
+        "kind": "voltageSource",
+        "nodes": ["vp", "0"],
+        "voltage": 9,
+        "seriesResistance": 0.01
+      },
+      {
+        "id": "VN",
+        "kind": "voltageSource",
+        "nodes": ["0", "vn"],
+        "voltage": 9,
+        "seriesResistance": 0.01
+      },
+      {
+        "id": "VIN",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 2
+      },
+      {
+        "id": "RI",
+        "kind": "resistor",
+        "nodes": ["in", "inv"],
+        "resistance": 1000
+      },
+      {
+        "id": "RF",
+        "kind": "resistor",
+        "nodes": ["inv", "out"],
+        "resistance": 10000
+      },
+      {
+        "id": "U1/rinp",
+        "kind": "resistor",
+        "nodes": ["0", "vn"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/rinm",
+        "kind": "resistor",
+        "nodes": ["inv", "vn"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/gin",
+        "kind": "currentSource",
+        "nodes": ["vn", "U1#s"],
+        "current": 0,
+        "control": ["0", "inv"],
+        "gain": 0.01
+      },
+      {
+        "id": "U1/rs",
+        "kind": "resistor",
+        "nodes": ["U1#s", "vn"],
+        "resistance": 1000
+      },
+      {
+        "id": "U1/ds1",
+        "kind": "diode",
+        "nodes": ["U1#s", "vn"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/ds2",
+        "kind": "diode",
+        "nodes": ["vn", "U1#s"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/gain",
+        "kind": "currentSource",
+        "nodes": ["vn", "U1#g"],
+        "current": 0,
+        "control": ["U1#s", "vn"],
+        "gain": 0.00001
+      },
+      {
+        "id": "U1/rg",
+        "kind": "resistor",
+        "nodes": ["U1#g", "vn"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/cc",
+        "kind": "capacitor",
+        "nodes": ["U1#g", "vn"],
+        "capacitance": 1.2e-11
+      },
+      {
+        "id": "U1/vhi",
+        "kind": "voltageSource",
+        "nodes": ["vp", "U1#hi"],
+        "voltage": 2
+      },
+      {
+        "id": "U1/vlo",
+        "kind": "voltageSource",
+        "nodes": ["U1#lo", "vn"],
+        "voltage": 2
+      },
+      {
+        "id": "U1/dhi",
+        "kind": "diode",
+        "nodes": ["U1#g", "U1#hi"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/dlo",
+        "kind": "diode",
+        "nodes": ["U1#lo", "U1#g"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/out",
+        "kind": "currentSource",
+        "nodes": ["vp", "out"],
+        "current": 0,
+        "control": ["U1#g", "out"],
+        "gain": 0.02
+      }
+    ]
+  },
+  "op": true
+}

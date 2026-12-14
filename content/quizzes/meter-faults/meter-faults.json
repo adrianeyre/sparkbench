@@ -1,0 +1,395 @@
+{
+  "id": "meter-faults",
+  "type": "spot-the-fault",
+  "order": 1008,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "heater-on-neutral-out",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "meter",
+              "definitionId": "electricity-meter",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "price": 0.25 }
+            },
+            {
+              "id": "mcb",
+              "definitionId": "mcb",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "rating": 16 }
+            },
+            {
+              "id": "heater-1",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 1000, "kind": "heater", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+              "to": { "type": "pin", "componentId": "mcb", "pinId": "in" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "heater-1", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "heater-1", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "heater-1", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w3" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "meter", "pinId": "Lout" } }
+    },
+    {
+      "id": "heater-short",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "meter",
+              "definitionId": "electricity-meter",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "price": 0.25 }
+            },
+            {
+              "id": "mcb",
+              "definitionId": "mcb",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "rating": 16 }
+            },
+            {
+              "id": "heater-1",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 1000, "kind": "heater", "fault": "liveToNeutral" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "meter", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "mcb", "pinId": "in" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "heater-1", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "heater-1", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "heater-1", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "heater-1" },
+      "fix": { "type": "setting", "setting": "fault", "value": "none" }
+    },
+    {
+      "id": "mcb-too-small",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "meter",
+              "definitionId": "electricity-meter",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "price": 0.25 }
+            },
+            {
+              "id": "mcb",
+              "definitionId": "mcb",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "rating": 6 }
+            },
+            {
+              "id": "heater-1",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 59.72, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 3000, "kind": "heater", "fault": "none" }
+            },
+            {
+              "id": "heater-2",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 128 } },
+              "rotation": 0,
+              "settings": { "power": 3000, "kind": "heater", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "meter", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "mcb", "pinId": "in" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "heater-1", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "heater-1", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w6",
+              "from": { "type": "pin", "componentId": "heater-1", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            },
+            {
+              "id": "w7",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "heater-2", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w8",
+              "from": { "type": "pin", "componentId": "heater-2", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w9",
+              "from": { "type": "pin", "componentId": "heater-2", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "mcb" },
+      "fix": { "type": "setting", "setting": "rating", "value": 32 }
+    },
+    {
+      "id": "meter-fed-from-neutral",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "meter",
+              "definitionId": "electricity-meter",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "price": 0.25 }
+            },
+            {
+              "id": "heater",
+              "definitionId": "appliance",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "power": 1000, "kind": "heater", "fault": "none" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "meter", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "meter", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+              "to": { "type": "pin", "componentId": "heater", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w5",
+              "from": { "type": "pin", "componentId": "heater", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#9acd32"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w1" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "mains", "pinId": "L" } }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "what-appliances-cost",
+  "order": 21,
+  "topic": "household-wiring",
+  "requires": [],
+  "deeper": ["standby"],
+  "related": ["missions/read-the-meter"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 12,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "meter",
+          "definitionId": "electricity-meter",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "price": 0.25 }
+        },
+        {
+          "id": "kettle",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 2000, "kind": "kettle", "fault": "none" }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": { "type": "bench", "position": { "x": 67.34, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "meter", "pinId": "Lin" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "meter", "pinId": "Nin" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "meter", "pinId": "Lout" },
+          "to": { "type": "pin", "componentId": "kettle", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+          "to": { "type": "pin", "componentId": "kettle", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w5",
+          "from": { "type": "pin", "componentId": "kettle", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        },
+        {
+          "id": "w6",
+          "from": { "type": "pin", "componentId": "meter", "pinId": "Lout" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w7",
+          "from": { "type": "pin", "componentId": "meter", "pinId": "Nout" },
+          "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  }
+}

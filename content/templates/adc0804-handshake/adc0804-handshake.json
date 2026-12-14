@@ -1,0 +1,646 @@
+{
+  "id": "adc0804-handshake",
+  "order": 366,
+  "topic": "logic-and-digital",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// An ADC0804: WR (D11) starts a conversion, INTR (D12) goes LOW when it's done,\n// then RD (D10) LOW puts the 8-bit result on DB0 to DB7 (D2 to D9).\nconst int RD = 10;\nconst int WR = 11;\nconst int INTR = 12;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RD, OUTPUT);\n  pinMode(WR, OUTPUT);\n  pinMode(INTR, INPUT);\n  digitalWrite(RD, HIGH);\n  digitalWrite(WR, HIGH);\n}\n\nvoid loop() {\n  digitalWrite(WR, LOW);   // start a conversion\n  digitalWrite(WR, HIGH);\n  while (digitalRead(INTR) == HIGH) {}  // wait about 100 microseconds\n  digitalWrite(RD, LOW);   // the chip drives its outputs\n  int value = 0;\n  for (int bit = 0; bit < 8; bit++) {\n    value = value + (digitalRead(2 + bit) << bit);\n  }\n  digitalWrite(RD, HIGH);  // and lets go of them again\n  Serial.print(value);\n  Serial.print(\" = \");\n  Serial.print(value * 5.0 / 255.0);\n  Serial.println(\" V\");\n  delay(500);\n}\n"
+        },
+        {
+          "id": "adc",
+          "definitionId": "adc0804",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e19"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e21"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "e28"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "f27"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "f26"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "15": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "16": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "17": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "18": {
+                "type": "hole",
+                "holeId": "f21"
+              },
+              "19": {
+                "type": "hole",
+                "holeId": "f20"
+              },
+              "20": {
+                "type": "hole",
+                "holeId": "f19"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pot",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "j29"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "j31"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "j30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000,
+            "wiper": 0.5
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rd-d20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "wr-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i33"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "intr-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "vin-a24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "db7-i28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "db6-i27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "db5-h26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h37"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "db4-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "db3-i24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "db2-h23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h40"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "db1-j22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "db0-i21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i42"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "v5-g19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h29"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "v5-i29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "plus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp38"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

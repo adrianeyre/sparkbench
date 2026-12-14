@@ -1,0 +1,450 @@
+{
+  "id": "follow-with-any-op-amp",
+  "order": 309,
+  "topic": "op-amps-and-comparators",
+  "requires": ["missions/level-meter"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "knob",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100000,
+            "wiper": 0.5
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "in-b31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "led-a-c36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-op-amp",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-op-amp",
+            "part": {
+              "family": "single-op-amps"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-power",
+            "a": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "vpos"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-knob",
+            "a": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "inp"
+            },
+            "b": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-feedback",
+            "a": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "inm"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "output-wrong",
+            "at": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "out"
+            },
+            "band": {
+              "min": 4,
+              "max": 5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "op-amp",
+          "boardId": "bb",
+          "pins": {
+            "null1": "e29",
+            "inm": "e30",
+            "inp": "e31",
+            "vneg": "e32",
+            "null2": "f32",
+            "out": "f31",
+            "vpos": "f30",
+            "nc": "f29"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h31",
+          "to": "d30"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-op-amp",
+            "part": {
+              "family": "single-op-amps"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-power",
+            "a": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "vpos"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "input-not-on-knob",
+            "a": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "inp"
+            },
+            "b": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-feedback",
+            "a": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "inm"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "led-not-on-output",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "out"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "output-sags",
+            "at": {
+              "part": {
+                "family": "single-op-amps"
+              },
+              "pin": "out"
+            },
+            "band": {
+              "min": 5.8,
+              "max": 6.8
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.005,
+              "max": 0.02
+            },
+            "tooLow": "led-dim"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "e36",
+            "cathode": "e35"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["single-chips"]
+}

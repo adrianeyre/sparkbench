@@ -1,0 +1,670 @@
+{
+  "id": "lamp-dimmer-with-a-triac-and-diac",
+  "order": 384,
+  "topic": "thyristors-and-power-switching",
+  "requires": ["missions/latching-alarm-with-an-scr"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 151,
+              "y": 0,
+              "z": 47
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "lamp",
+          "definitionId": "lamp-holder",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 278,
+              "y": 0,
+              "z": 40
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "wattage": 60
+          }
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 56000
+          }
+        },
+        {
+          "id": "r2",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 56000
+          }
+        },
+        {
+          "id": "pot",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "c27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 100000,
+            "wiper": 0.1
+          }
+        },
+        {
+          "id": "timing-capacitor",
+          "definitionId": "x2-safety-capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g26"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 1.5e-7
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "r2-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f39"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "c-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "c-b28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "c-b27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i27"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "neutral-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "bendPoints": [],
+          "colour": "#2456c8"
+        },
+        {
+          "id": "mains-N",
+          "from": {
+            "type": "pin",
+            "componentId": "mains",
+            "pinId": "N"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f30"
+          },
+          "bendPoints": [],
+          "colour": "#2456c8"
+        },
+        {
+          "id": "mains-E",
+          "from": {
+            "type": "pin",
+            "componentId": "mains",
+            "pinId": "E"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g30"
+          },
+          "bendPoints": [],
+          "colour": "#2456c8"
+        },
+        {
+          "id": "lamp-N",
+          "from": {
+            "type": "pin",
+            "componentId": "lamp",
+            "pinId": "N"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "mains-L-lamp",
+          "from": {
+            "type": "pin",
+            "componentId": "mains",
+            "pinId": "L"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "lamp",
+            "pinId": "L"
+          },
+          "bendPoints": [],
+          "colour": "#7a4a21"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-triac",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-triac",
+            "part": {
+              "kind": "bt136-triac"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mt1-not-to-neutral",
+            "a": {
+              "part": {
+                "kind": "bt136-triac"
+              },
+              "pin": "mt1"
+            },
+            "b": {
+              "part": {
+                "kind": "mains-supply"
+              },
+              "pin": "N"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mt2-not-to-lamp",
+            "a": {
+              "part": {
+                "kind": "bt136-triac"
+              },
+              "pin": "mt2"
+            },
+            "b": {
+              "part": {
+                "kind": "lamp-holder"
+              },
+              "pin": "N"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-on-too-soon",
+            "part": {
+              "kind": "lamp-holder"
+            },
+            "band": {
+              "max": 0.02
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "bt136-triac",
+          "boardId": "bb",
+          "pins": {
+            "mt1": "j30",
+            "mt2": "j31",
+            "gate": "j32"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "g32",
+          "to": "d34"
+        }
+      ]
+    },
+    {
+      "id": "add-diac",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-triac",
+            "part": {
+              "kind": "bt136-triac"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mt1-not-to-neutral",
+            "a": {
+              "part": {
+                "kind": "bt136-triac"
+              },
+              "pin": "mt1"
+            },
+            "b": {
+              "part": {
+                "kind": "mains-supply"
+              },
+              "pin": "N"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mt2-not-to-lamp",
+            "a": {
+              "part": {
+                "kind": "bt136-triac"
+              },
+              "pin": "mt2"
+            },
+            "b": {
+              "part": {
+                "kind": "lamp-holder"
+              },
+              "pin": "N"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-diac",
+            "part": {
+              "kind": "db3-diac"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "diac-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "x2-safety-capacitor"
+                      },
+                      "pin": "1"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "bt136-triac"
+                      },
+                      "pin": "gate"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "x2-safety-capacitor"
+                      },
+                      "pin": "1"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "bt136-triac"
+                      },
+                      "pin": "gate"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-current",
+            "part": {
+              "kind": "lamp-holder"
+            },
+            "band": {
+              "min": 0.15
+            },
+            "tooLow": "lamp-dark"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "db3-diac",
+          "boardId": "bb",
+          "pins": {
+            "a1": "a30",
+            "a2": "a34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "dim",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-triac",
+            "part": {
+              "kind": "bt136-triac"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mt1-not-to-neutral",
+            "a": {
+              "part": {
+                "kind": "bt136-triac"
+              },
+              "pin": "mt1"
+            },
+            "b": {
+              "part": {
+                "kind": "mains-supply"
+              },
+              "pin": "N"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mt2-not-to-lamp",
+            "a": {
+              "part": {
+                "kind": "bt136-triac"
+              },
+              "pin": "mt2"
+            },
+            "b": {
+              "part": {
+                "kind": "lamp-holder"
+              },
+              "pin": "N"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-diac",
+            "part": {
+              "kind": "db3-diac"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "diac-not-wired",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "x2-safety-capacitor"
+                      },
+                      "pin": "1"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "bt136-triac"
+                      },
+                      "pin": "gate"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "x2-safety-capacitor"
+                      },
+                      "pin": "1"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "diac-not-wired",
+                    "a": {
+                      "part": {
+                        "kind": "db3-diac"
+                      },
+                      "pin": "a1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "bt136-triac"
+                      },
+                      "pin": "gate"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-too-bright",
+            "part": {
+              "kind": "lamp-holder"
+            },
+            "band": {
+              "max": 0.12
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["phase-angle", "diac"]
+}

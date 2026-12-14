@@ -1,0 +1,283 @@
+{
+  "id": "lighting-faults",
+  "type": "spot-the-fault",
+  "order": 1001,
+  "topic": "household-wiring",
+  "requires": [],
+  "questions": [
+    {
+      "id": "lamp-burns-out",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "mcb",
+              "definitionId": "mcb",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "rating": 6 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "120", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "mcb", "pinId": "in" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "component", "id": "lamp" },
+      "fix": { "type": "setting", "setting": "voltage", "value": "230" }
+    },
+    {
+      "id": "short-across-lamp",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "mcb",
+              "definitionId": "mcb",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "rating": 6 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "mcb", "pinId": "in" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w4" },
+      "fix": { "type": "removeWire" }
+    },
+    {
+      "id": "feed-on-earth",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "mcb",
+              "definitionId": "mcb",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "rating": 6 }
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "to": { "type": "pin", "componentId": "mcb", "pinId": "in" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mcb", "pinId": "out" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w1" },
+      "fix": { "type": "moveWire", "fromPin": { "componentId": "mains", "pinId": "L" } }
+    },
+    {
+      "id": "neutral-on-earth",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": { "x": 0, "y": 0, "z": 0 },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "mains",
+              "definitionId": "mains-supply",
+              "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "supply": "230V50Hz", "on": true }
+            },
+            {
+              "id": "rcd",
+              "definitionId": "rcd",
+              "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "lamp",
+              "definitionId": "lamp-holder",
+              "placement": { "type": "bench", "position": { "x": 4.1, "y": 0, "z": 80 } },
+              "rotation": 0,
+              "settings": { "wattage": 60, "voltage": "230", "bulb": "incandescent" }
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Lin" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w2",
+              "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "rcd", "pinId": "Nin" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "w3",
+              "from": { "type": "pin", "componentId": "rcd", "pinId": "Lout" },
+              "to": { "type": "pin", "componentId": "lamp", "pinId": "L" },
+              "bendPoints": [],
+              "colour": "#6b3a14"
+            },
+            {
+              "id": "w4",
+              "from": { "type": "pin", "componentId": "lamp", "pinId": "N" },
+              "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            }
+          ]
+        }
+      },
+      "answer": { "type": "wire", "id": "w4" },
+      "fix": { "type": "moveWire", "toPin": { "componentId": "rcd", "pinId": "Nout" } }
+    }
+  ]
+}

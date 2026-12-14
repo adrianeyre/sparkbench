@@ -1,0 +1,288 @@
+{
+  "id": "and-or-switches",
+  "order": 3,
+  "topic": "switches-and-buttons",
+  "requires": [],
+  "deeper": ["logic-gates"],
+  "related": ["missions/add-a-switch"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "and-a",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i8"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i10"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "on": true
+          }
+        },
+        {
+          "id": "and-b",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h12"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "on": false
+          }
+        },
+        {
+          "id": "and-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g12"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "and-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "i16"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "i17"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "or-a",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "on": true
+          }
+        },
+        {
+          "id": "or-b",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "on": false
+          }
+        },
+        {
+          "id": "or-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h26"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "or-led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "i26"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "i27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "and-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp6"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j8"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "and-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn14"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "or-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "or-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "id": "pick-a-motor",
+  "order": 277,
+  "topic": "motors-and-movement",
+  "requires": ["missions/pinball-kicker"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a37"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "on": true
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "feed-c32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-d39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp32"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "family": "dc-motors"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus-not-to-minus",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-plus-not-on-switch",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "toggle-switch"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "family": "dc-motors"
+            },
+            "band": {
+              "min": 0.02
+            },
+            "tooLow": "motor-still"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mini-fan",
+          "boardId": "bb",
+          "pins": {
+            "positive": "d32",
+            "negative": "d29"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b26",
+          "to": "b32"
+        }
+      ]
+    },
+    {
+      "id": "add-second",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "family": "dc-motors"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus-not-to-minus",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-plus-not-on-switch",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "toggle-switch"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-second",
+            "part": {
+              "family": "dc-motors"
+            },
+            "count": 2
+          },
+          {
+            "type": "parallel",
+            "reason": "motors-not-parallel",
+            "parts": [
+              {
+                "family": "dc-motors"
+              },
+              {
+                "family": "dc-motors"
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "second-minus-not-to-minus",
+            "a": {
+              "part": {
+                "family": "dc-motors"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "water-pump",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a26",
+            "negative": "a29"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["one-supply-many-loads"]
+}

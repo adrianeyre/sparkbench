@@ -1,0 +1,305 @@
+{
+  "id": "pi-ds18b20-w1thermsensor",
+  "order": 201,
+  "topic": "sensors",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pi",
+          "definitionId": "pi-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 116,
+              "y": 0,
+              "z": -26
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from w1thermsensor import W1ThermSensor, Unit\nfrom gpiozero import LED\nimport time\n\n# A DS18B20 probe on GPIO 4, the kernel's 1-Wire Pin, with a 4.7k pull-up to 3V3.\nsensor = W1ThermSensor()\nled = LED(17)\nprint(\"Found probe\", sensor.id)\n\nwhile True:\n    celsius, fahrenheit = sensor.get_temperatures([Unit.DEGREES_C, Unit.DEGREES_F])\n    print(\"%.2f C  %.1f F\" % (celsius, fahrenheit))\n    if celsius > 26:\n        led.on()\n    else:\n        led.off()\n    time.sleep(1)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "probe",
+          "definitionId": "ds18b20-probe",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "dq": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "vdd": {
+                "type": "hole",
+                "holeId": "c29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pullup",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "dq-b28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v33-b29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "led-a-e31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e33"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "pi-3V3",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "3V3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "pi-GPIO4",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO4"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "pi-GND",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "pi-GPIO17",
+          "from": {
+            "type": "pin",
+            "componentId": "pi",
+            "pinId": "GPIO17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1373 @@
+{
+  "id": "tones-and-oscillators",
+  "order": 400,
+  "topic": "sound-and-music",
+  "requires": ["missions/loud-speakers"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "gen-r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c23"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "amplitude",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "shape",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f41"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f45"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 200
+          }
+        },
+        {
+          "id": "sync-pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h42"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "bias-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "h22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.00001
+          }
+        },
+        {
+          "id": "link",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a21"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.000001
+          }
+        },
+        {
+          "id": "five-volts",
+          "definitionId": "regulator-7805",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "input": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "ground": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "output": {
+                "type": "hole",
+                "holeId": "a28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "tim-r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "j43"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "j47"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 9100
+          }
+        },
+        {
+          "id": "tim-cap",
+          "definitionId": "ceramic-capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h52"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 1e-7
+          }
+        },
+        {
+          "id": "loop-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "j29"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "j30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.000001
+          }
+        },
+        {
+          "id": "out-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a24"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "capacitance": 0.0000022
+          }
+        },
+        {
+          "id": "det-led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "vco-r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f48"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f52"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "pitch",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "wiper": {
+                "type": "hole",
+                "holeId": "a41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000,
+            "wiper": 0.5
+          }
+        },
+        {
+          "id": "piezo-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "piezo",
+          "definitionId": "piezo-disc",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "g35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "sine-d14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "mo-b15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b44"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-a16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp13"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-i46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp38"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "bias-j19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "sync-g18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g42"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-j17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn14"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j52",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j52"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn43"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "shape-a-i16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "shape-b-g15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g45"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "loop-filter-d26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f29"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "in-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "five-c28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "five-g33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d42"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "tim-i28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i43"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "tim-c-h27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h47"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "tim-c-g47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g51"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "vco-c35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c36"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "control-g40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "r1-j38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j48"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "det-led-a-f24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d46"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "piezo-a-f32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e32"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-xr2206",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-xr2206",
+            "part": {
+              "kind": "xr2206-generator"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "xr-timing",
+            "a": {
+              "part": {
+                "kind": "xr2206-generator"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "current",
+                "reason": "keep-running",
+                "part": {
+                  "kind": "resistor",
+                  "settings": {
+                    "resistance": {
+                      "min": 4000,
+                      "max": 5500
+                    }
+                  }
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.02
+              },
+              {
+                "type": "not",
+                "reason": "xr-silent",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "xr-silent",
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 4000,
+                        "max": 5500
+                      }
+                    }
+                  },
+                  "band": {
+                    "max": 0.0015
+                  },
+                  "window": 0.02
+                }
+              },
+              {
+                "type": "not",
+                "reason": "xr-stuck",
+                "check": {
+                  "type": "measure",
+                  "quantity": "current",
+                  "reason": "xr-stuck",
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 4000,
+                        "max": 5500
+                      }
+                    }
+                  },
+                  "band": {
+                    "min": 0.0005
+                  },
+                  "window": 0.02
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "xr2206-generator",
+          "boardId": "bb",
+          "pins": {
+            "1": "e13",
+            "2": "e14",
+            "3": "e15",
+            "4": "e16",
+            "5": "e17",
+            "6": "e18",
+            "7": "e19",
+            "8": "e20",
+            "9": "f20",
+            "10": "f19",
+            "11": "f18",
+            "12": "f17",
+            "13": "f16",
+            "14": "f15",
+            "15": "f14",
+            "16": "f13"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "ceramic-capacitor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a17",
+            "2": "a18"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-ne567",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-xr2206",
+            "part": {
+              "kind": "xr2206-generator"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "xr-timing",
+            "a": {
+              "part": {
+                "kind": "xr2206-generator"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ne567",
+            "part": {
+              "kind": "ne567-decoder"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ne567-input",
+            "a": {
+              "part": {
+                "kind": "ne567-decoder"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor",
+                "settings": {
+                  "capacitance": {
+                    "min": 5e-7,
+                    "max": 0.0000015
+                  }
+                }
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "ne567-dark",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.002
+            },
+            "settle": 0.1
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ne567-decoder",
+          "boardId": "bb",
+          "pins": {
+            "1": "e25",
+            "2": "e26",
+            "3": "e27",
+            "4": "e28",
+            "5": "f28",
+            "6": "f27",
+            "7": "f26",
+            "8": "f25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j24",
+            "cathode": "j25"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-cd4046",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-xr2206",
+            "part": {
+              "kind": "xr2206-generator"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "xr-timing",
+            "a": {
+              "part": {
+                "kind": "xr2206-generator"
+              },
+              "pin": "7"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9000,
+                    "max": 11000
+                  }
+                }
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ne567",
+            "part": {
+              "kind": "ne567-decoder"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ne567-input",
+            "a": {
+              "part": {
+                "kind": "ne567-decoder"
+              },
+              "pin": "3"
+            },
+            "b": {
+              "part": {
+                "kind": "capacitor",
+                "settings": {
+                  "capacitance": {
+                    "min": 5e-7,
+                    "max": 0.0000015
+                  }
+                }
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-cd4046",
+            "part": {
+              "kind": "cd4046-pll"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "vco-control",
+            "a": {
+              "part": {
+                "kind": "cd4046-pll"
+              },
+              "pin": "9"
+            },
+            "b": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            }
+          },
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "measure",
+                "quantity": "netVoltage",
+                "reason": "keep-running",
+                "at": {
+                  "part": {
+                    "kind": "cd4046-pll"
+                  },
+                  "pin": "4"
+                },
+                "band": {
+                  "min": -1000000000
+                },
+                "window": 0.02
+              },
+              {
+                "type": "not",
+                "reason": "vco-silent",
+                "check": {
+                  "type": "measure",
+                  "quantity": "netVoltage",
+                  "reason": "vco-silent",
+                  "at": {
+                    "part": {
+                      "kind": "cd4046-pll"
+                    },
+                    "pin": "4"
+                  },
+                  "band": {
+                    "max": 4.5
+                  },
+                  "window": 0.02
+                }
+              },
+              {
+                "type": "not",
+                "reason": "vco-stuck",
+                "check": {
+                  "type": "measure",
+                  "quantity": "netVoltage",
+                  "reason": "vco-stuck",
+                  "at": {
+                    "part": {
+                      "kind": "cd4046-pll"
+                    },
+                    "pin": "4"
+                  },
+                  "band": {
+                    "min": 0.5
+                  },
+                  "window": 0.02
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "cd4046-pll",
+          "boardId": "bb",
+          "pins": {
+            "1": "e33",
+            "2": "e34",
+            "3": "e35",
+            "4": "e36",
+            "5": "e37",
+            "6": "e38",
+            "7": "e39",
+            "8": "e40",
+            "9": "f40",
+            "10": "f39",
+            "11": "f38",
+            "12": "f37",
+            "13": "f36",
+            "14": "f35",
+            "15": "f34",
+            "16": "f33"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "ceramic-capacitor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a47",
+            "2": "a48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d38",
+          "to": "d47"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c39",
+          "to": "c48"
+        }
+      ]
+    }
+  ],
+  "deeper": ["phase-locked-loop"]
+}

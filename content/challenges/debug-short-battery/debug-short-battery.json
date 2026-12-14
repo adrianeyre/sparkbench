@@ -1,0 +1,186 @@
+{
+  "id": "debug-short-battery",
+  "order": 12,
+  "topic": "basics",
+  "type": "debug",
+  "allowedComponents": ["resistor", "led"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -60,
+              "y": 0,
+              "z": 30
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "b14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "b15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "lead-plus",
+          "from": {
+            "type": "pin",
+            "componentId": "battery",
+            "pinId": "positive"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp1"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "lead-minus",
+          "from": {
+            "type": "pin",
+            "componentId": "battery",
+            "pinId": "negative"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn1"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        },
+        {
+          "id": "w1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e10"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "w2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn3"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        },
+        {
+          "id": "short",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn20"
+          },
+          "bendPoints": [],
+          "colour": "#e9c46a"
+        }
+      ]
+    }
+  },
+  "check": {
+    "type": "all",
+    "checks": [
+      {
+        "type": "noShort",
+        "reason": "short"
+      },
+      {
+        "type": "measure",
+        "quantity": "current",
+        "part": {
+          "kind": "led"
+        },
+        "settle": 0.05,
+        "reason": "led-dark",
+        "band": {
+          "min": 0.004,
+          "max": 0.03
+        }
+      }
+    ]
+  }
+}

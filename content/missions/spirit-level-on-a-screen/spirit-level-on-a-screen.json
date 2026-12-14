@@ -1,0 +1,884 @@
+{
+  "id": "spirit-level-on-a-screen",
+  "order": 147,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c15"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c16"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g15"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g16"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g17"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_MPU6050.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\n// A spirit level: the MPU6050 feels gravity, the OLED shows the bubble.\nAdafruit_MPU6050 mpu;\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\n// asin by its series: close enough to 1 degree up to about 60 degrees.\nfloat arcsin(float s) {\n  float s3 = s * s * s;\n  return s + s3 / 6 + 3 * s3 * s * s / 40;\n}\n\nvoid setup() {\n  mpu.begin();\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  oled.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  sensors_event_t a, g, temp;\n  mpu.getEvent(&a, &g, &temp);\n  // How far the right side has dropped: gravity's share along Y.\n  float s = constrain(a.acceleration.y / 9.80665, -1, 1);\n  float degrees = arcsin(s) * 180 / 3.14159;\n  // Rounded to the nearest whole degree, either way from level.\n  int roll = degrees >= 0 ? degrees + 0.5 : degrees - 0.5;\n  oled.clearDisplay();\n  oled.setCursor(0, 0);\n  oled.print(\"Roll \");\n  oled.print(roll);\n  if (abs(roll) <= 1) {\n    oled.setCursor(44, 16);\n    oled.print(\"LEVEL\");\n  }\n  // The tube, and the bubble that runs to the high side.\n  oled.drawRect(4, 36, 120, 20, SSD1306_WHITE);\n  int x = constrain(64 - roll * 3, 12, 116);\n  oled.fillRect(x - 8, 40, 16, 12, SSD1306_WHITE);\n  oled.drawFastVLine(64, 32, 28, SSD1306_WHITE);\n  oled.display();\n  delay(200);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "sda-a22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "scl-b23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp33"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn47"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-imu",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-imu",
+            "part": {
+              "kind": "mpu6050-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "mpu6050-module",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a42",
+            "gnd": "a43",
+            "scl": "a44",
+            "sda": "a45",
+            "xda": "a46",
+            "xcl": "a47",
+            "ad0": "a48",
+            "int": "a49"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b34",
+          "to": "c45"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b35",
+          "to": "c44"
+        }
+      ]
+    },
+    {
+      "id": "add-screen",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-imu",
+            "part": {
+              "kind": "mpu6050-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "oled-screen",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "d37",
+            "vcc": "d36",
+            "scl": "d35",
+            "sda": "d34"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-imu",
+            "part": {
+              "kind": "mpu6050-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "not-level",
+            "text": "LEVEL",
+            "part": {
+              "kind": "oled-screen"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "tilt",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-imu",
+            "part": {
+              "kind": "mpu6050-module"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "imu-not-wired",
+            "a": {
+              "part": {
+                "kind": "mpu6050-module"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "not-tilted",
+            "text": "Roll 10",
+            "part": {
+              "kind": "oled-screen"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["gravity", "two-addresses"]
+}

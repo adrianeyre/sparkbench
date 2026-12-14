@@ -1,0 +1,446 @@
+{
+  "id": "run-a-board-from-one-li-ion-cell",
+  "order": 396,
+  "topic": "power-supplies-and-batteries",
+  "requires": ["missions/negative-five-volts"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "usb-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "charger",
+          "definitionId": "tp4056-module",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 112,
+              "y": 0,
+              "z": 8
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "out-cap",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "capacitance": 0.000001
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v33-i30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v33-f33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e34"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "charger-inp",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "inp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "charger-inn",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "inn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "charger-bp",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "bp"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "charger-bn",
+          "from": {
+            "type": "pin",
+            "componentId": "charger",
+            "pinId": "bn"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp49"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-cell",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-cell",
+            "part": {
+              "kind": "cell-18650"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "cell-not-on-charger",
+            "a": {
+              "part": {
+                "kind": "cell-18650"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "tp4056-module"
+              },
+              "pin": "bp"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "not-charging",
+            "part": {
+              "kind": "cell-18650"
+            },
+            "band": {
+              "min": 0.5
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "cell-18650",
+          "boardId": "bb",
+          "pins": {
+            "positive": "f34",
+            "negative": "f35"
+          },
+          "rotation": 90
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "g32",
+          "to": "g34"
+        }
+      ]
+    },
+    {
+      "id": "add-ldo",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-cell",
+            "part": {
+              "kind": "cell-18650"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "cell-not-on-charger",
+            "a": {
+              "part": {
+                "kind": "cell-18650"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "tp4056-module"
+              },
+              "pin": "bp"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-mcp1700",
+            "part": {
+              "kind": "regulator-mcp1700"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ldo-not-on-cell",
+            "a": {
+              "part": {
+                "kind": "regulator-mcp1700"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "cell-18650"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "not-three-volts",
+            "at": {
+              "part": {
+                "kind": "regulator-mcp1700"
+              },
+              "pin": "vout"
+            },
+            "band": {
+              "min": 3.1,
+              "max": 3.45
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "regulator-mcp1700",
+          "boardId": "bb",
+          "pins": {
+            "ground": "j31",
+            "vin": "j32",
+            "vout": "j33"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-ldo"]
+}

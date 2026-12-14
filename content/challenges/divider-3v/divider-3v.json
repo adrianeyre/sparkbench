@@ -1,0 +1,187 @@
+{
+  "id": "divider-3v",
+  "order": 3,
+  "topic": "resistors",
+  "type": "target",
+  "allowedComponents": ["resistor", "potentiometer"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -60,
+              "y": 0,
+              "z": 30
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "r-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a34"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "r-bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "lead-plus",
+          "from": {
+            "type": "pin",
+            "componentId": "battery",
+            "pinId": "positive"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp1"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "lead-minus",
+          "from": {
+            "type": "pin",
+            "componentId": "battery",
+            "pinId": "negative"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn1"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        },
+        {
+          "id": "w1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "w2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn8"
+          },
+          "bendPoints": [],
+          "colour": "#1d1d1d"
+        }
+      ]
+    }
+  },
+  "check": {
+    "type": "any",
+    "reason": "divider-output",
+    "checks": [
+      {
+        "type": "measure",
+        "reason": "divider-output",
+        "quantity": "netVoltage",
+        "at": {
+          "part": {
+            "kind": "resistor"
+          },
+          "pin": "1"
+        },
+        "band": {
+          "min": 2.9,
+          "max": 3.1
+        },
+        "settle": 0.01
+      },
+      {
+        "type": "measure",
+        "reason": "divider-output",
+        "quantity": "netVoltage",
+        "at": {
+          "part": {
+            "kind": "resistor"
+          },
+          "pin": "2"
+        },
+        "band": {
+          "min": 2.9,
+          "max": 3.1
+        },
+        "settle": 0.01
+      }
+    ]
+  }
+}

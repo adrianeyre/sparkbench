@@ -1,0 +1,845 @@
+{
+  "id": "zener-voltages",
+  "type": "predict-output",
+  "order": 23,
+  "topic": "leds-and-diodes",
+  "requires": [],
+  "questions": [
+    {
+      "id": "zener-holds",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "zener",
+              "definitionId": "zener-diode",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "voltage": 5.1
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "voltage",
+        "part": {
+          "kind": "zener-diode"
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "zener-current",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "zener",
+              "definitionId": "zener-diode",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "voltage": 5.1
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 999,
+              "max": 1000.9999999999999
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "low-zener",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "zener",
+              "definitionId": "zener-diode",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "voltage": 3.3
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 999,
+              "max": 1000.9999999999999
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "twelve-volt-feed",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 12
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "zener",
+              "definitionId": "zener-diode",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "voltage": 5.1
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "voltage",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 999,
+              "max": 1000.9999999999999
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "zener-load",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a28"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 1000
+              }
+            },
+            {
+              "id": "zener",
+              "definitionId": "zener-diode",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "d36"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "d32"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "voltage": 5.1
+              }
+            },
+            {
+              "id": "load",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "b32"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "b36"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 10000
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-b28",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "b28"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp23"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus-a36",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "a36"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn30"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "target": {
+        "quantity": "current",
+        "part": {
+          "kind": "resistor",
+          "settings": {
+            "resistance": {
+              "min": 9990,
+              "max": 10009.999999999998
+            }
+          }
+        }
+      },
+      "tolerance": 0.1
+    }
+  ]
+}

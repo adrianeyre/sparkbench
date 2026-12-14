@@ -1,0 +1,670 @@
+{
+  "id": "a-phone-screen-from-the-nineties",
+  "order": 294,
+  "topic": "screens-and-displays",
+  "requires": ["missions/ball-on-an-spi-oled"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d44"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d45"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d46"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h46"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_PCD8544.h>\n\n// The Nokia 5110 screen: DC on 5, CS on 4, RST on 3. It runs at 3.3 V.\nAdafruit_PCD8544 display(5, 4, 3);\n\nvoid setup() {\n  display.begin();\n  display.setContrast(60);\n  display.clearDisplay();\n  display.setTextColor(BLACK);\n  display.setCursor(0, 0);\n  display.println(\"Nokia 5110\");\n  display.drawLine(0, 12, 83, 12, BLACK);\n  display.display();\n}\n\nvoid loop() {}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "res-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "cs-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i40"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "dc-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "mosi-c22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "sck-c23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c32"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "v3-d25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp38"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-power",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-screen",
+            "part": {
+              "kind": "nokia-5110"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "light"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "nokia-5110",
+          "boardId": "bb",
+          "pins": {
+            "res": "a19",
+            "cs": "a20",
+            "dc": "a21",
+            "mosi": "a22",
+            "sck": "a23",
+            "vcc": "a24",
+            "light": "a25",
+            "gnd": "a26"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c24",
+          "to": "c25"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-screen",
+            "part": {
+              "kind": "nokia-5110"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-powered",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "light"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "nokia-5110"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "screen-blank",
+            "text": "Nokia",
+            "part": {
+              "kind": "nokia-5110"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["voltage"]
+}

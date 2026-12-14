@@ -1,0 +1,291 @@
+{
+  "id": "esp32-cam-night-watch",
+  "order": 172,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/microbit-compass"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "cam",
+          "definitionId": "esp32-cam-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "5V": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "IO12": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "IO13": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "IO15": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "IO14": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "IO2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "IO4": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "j22"
+              },
+              "IO16": {
+                "type": "hole",
+                "holeId": "j23"
+              },
+              "IO0": {
+                "type": "hole",
+                "holeId": "j24"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "j25"
+              },
+              "VCC": {
+                "type": "hole",
+                "holeId": "j26"
+              },
+              "U0R": {
+                "type": "hole",
+                "holeId": "j27"
+              },
+              "U0T": {
+                "type": "hole",
+                "holeId": "j28"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "j29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin\nimport camera\nimport network\nimport time\nimport urequests\n\n# Watches the light: in the dark it switches the flash on and tells the server.\ncamera.init(0, format=camera.GRAYSCALE, framesize=camera.FRAME_96X96)\nflash = Pin(4, Pin.OUT)\nalarm = Pin(13, Pin.OUT)\n\nwlan = network.WLAN(network.STA_IF)\nwlan.active(True)\nwlan.connect(\"Sparkbench\", \"password\")\nwhile not wlan.isconnected():\n    time.sleep(0.25)\n\nwhile True:\n    frame = camera.capture()\n    level = sum(frame) // len(frame)\n    dark = level < 40\n    flash.value(dark)\n    alarm.value(dark)\n    print(\"Dark\" if dark else \"Light\", level)\n    r = urequests.post(\"http://sparkbench.local/camera\", data=\"level=\" + str(level))\n    r.close()\n    time.sleep(1)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "alarm-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b43"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "led-not-grounded",
+            "a": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-cam-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "a39",
+            "cathode": "a38"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d43",
+            "2": "d39"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "make-it-dark",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "led-not-grounded",
+            "a": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-cam-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "still-light",
+            "text": "Dark"
+          },
+          {
+            "type": "networkPosted",
+            "reason": "no-post",
+            "path": "/camera"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["pixels", "shared-pins"],
+  "programs": {
+    "cam": {
+      "python": "from machine import Pin\nimport camera\nimport network\nimport time\nimport urequests\n\n# Watches the light: in the dark it switches the flash on and tells the server.\ncamera.init(0, format=camera.GRAYSCALE, framesize=camera.FRAME_96X96)\nflash = Pin(4, Pin.OUT)\nalarm = Pin(13, Pin.OUT)\n\nwlan = network.WLAN(network.STA_IF)\nwlan.active(True)\nwlan.connect(\"Sparkbench\", \"password\")\nwhile not wlan.isconnected():\n    time.sleep(0.25)\n\nwhile True:\n    frame = camera.capture()\n    level = sum(frame) // len(frame)\n    dark = level < 40\n    flash.value(dark)\n    alarm.value(dark)\n    print(\"Dark\" if dark else \"Light\", level)\n    r = urequests.post(\"http://sparkbench.local/camera\", data=\"level=\" + str(level))\n    r.close()\n    time.sleep(1)\n"
+    }
+  }
+}

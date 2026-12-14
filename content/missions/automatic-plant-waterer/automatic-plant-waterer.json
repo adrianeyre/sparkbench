@@ -1,0 +1,789 @@
+{
+  "id": "automatic-plant-waterer",
+  "order": 409,
+  "topic": "sensors",
+  "requires": ["missions/fan-speed-by-temperature"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g47"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The probe is the bottom of a divider with 10 k: wet soil reads low.\nconst int PUMP = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PUMP, OUTPUT);\n}\n\nvoid loop() {\n  int reading = analogRead(A0);\n  if (reading > 300) {\n    Serial.println(\"Dry: watering\");\n    digitalWrite(PUMP, HIGH);\n  } else {\n    Serial.println(\"Wet: resting\");\n    digitalWrite(PUMP, LOW);\n  }\n  delay(200);\n}\n"
+        },
+        {
+          "id": "soil-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h17"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp4"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp39"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "soil-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d29"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "soil-e29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "logic-a44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d25"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-j19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "drive-i36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i21"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-probe",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-probe",
+            "part": {
+              "kind": "soil-moisture-sensor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "probe-not-on-a0",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "probe-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "soil-moisture-sensor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "probe-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "soil-moisture-sensor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-dry",
+            "text": "Dry"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "soil-moisture-sensor",
+          "boardId": "bb",
+          "pins": {
+            "1": "j30",
+            "2": "j32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-pump",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-probe",
+            "part": {
+              "kind": "soil-moisture-sensor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "probe-not-on-a0",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "probe-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "soil-moisture-sensor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "probe-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "soil-moisture-sensor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "darlington-npn"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "needs-pump",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-pump",
+                "part": {
+                  "kind": "peristaltic-pump"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-pump",
+                "part": {
+                  "kind": "solenoid-valve"
+                }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-to-plus",
+            "a": {
+              "part": {
+                "kind": "peristaltic-pump"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-to-collector",
+            "a": {
+              "part": {
+                "kind": "peristaltic-pump"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "darlington-npn"
+              },
+              "pin": "collector"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "pump-current",
+            "part": {
+              "kind": "peristaltic-pump"
+            },
+            "band": {
+              "min": 0.05
+            },
+            "tooLow": "pump-off"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "darlington-npn",
+          "boardId": "bb",
+          "pins": {
+            "base": "f17",
+            "collector": "f18",
+            "emitter": "f19"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "peristaltic-pump",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a17",
+            "negative": "a18"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e18",
+          "to": "i18"
+        }
+      ]
+    },
+    {
+      "id": "add-flyback",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-probe",
+            "part": {
+              "kind": "soil-moisture-sensor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "probe-not-on-a0",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "probe-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "soil-moisture-sensor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "probe-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "soil-moisture-sensor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "darlington-npn"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "needs-pump",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-pump",
+                "part": {
+                  "kind": "peristaltic-pump"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-pump",
+                "part": {
+                  "kind": "solenoid-valve"
+                }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-to-plus",
+            "a": {
+              "part": {
+                "kind": "peristaltic-pump"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pump-to-collector",
+            "a": {
+              "part": {
+                "kind": "peristaltic-pump"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "part": {
+                "kind": "darlington-npn"
+              },
+              "pin": "collector"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "diode-not-on-pump",
+            "a": {
+              "part": {
+                "kind": "diode-1n4007"
+              },
+              "pin": "anode"
+            },
+            "b": {
+              "part": {
+                "kind": "peristaltic-pump"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "diode-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "diode-1n4007"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "pump-still-on",
+            "part": {
+              "kind": "peristaltic-pump"
+            },
+            "band": {
+              "max": 0.01
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "diode-1n4007",
+          "boardId": "bb",
+          "pins": {
+            "anode": "c18",
+            "cathode": "c22"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["flyback-diode", "valve-or-pump"]
+}

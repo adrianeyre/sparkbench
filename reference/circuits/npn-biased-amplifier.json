@@ -1,0 +1,50 @@
+{
+  "name": "npn-biased-amplifier",
+  "description": "NPN amplifier biased in its active region: 9 V supply, 47 kΩ/10 kΩ base divider, 2.2 kΩ collector, 470 Ω emitter",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vcc", "0"],
+        "voltage": 9,
+        "seriesResistance": 0.01
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["vcc", "b"],
+        "resistance": 47000
+      },
+      {
+        "id": "R2",
+        "kind": "resistor",
+        "nodes": ["b", "0"],
+        "resistance": 10000
+      },
+      {
+        "id": "RC",
+        "kind": "resistor",
+        "nodes": ["vcc", "c"],
+        "resistance": 2200
+      },
+      {
+        "id": "RE",
+        "kind": "resistor",
+        "nodes": ["e", "0"],
+        "resistance": 470
+      },
+      {
+        "id": "Q1/q",
+        "kind": "bjt",
+        "nodes": ["c", "b", "e"],
+        "polarity": "npn",
+        "saturationCurrent": 6.734e-15,
+        "forwardBeta": 200,
+        "reverseBeta": 0.7371
+      }
+    ]
+  },
+  "op": true
+}

@@ -1,0 +1,32 @@
+{
+  "name": "rc-discharge-switch",
+  "description": "100 µF charged to 9 V discharging through a closed switch and 10 kΩ, 0 to 5τ",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["top", "0"],
+        "capacitance": 0.0001,
+        "initialVoltage": 9
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "nodes": ["top", "mid"],
+        "closed": true
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["mid", "0"],
+        "resistance": 10000
+      }
+    ]
+  },
+  "tran": {
+    "stop": 5,
+    "sampleInterval": 0.005
+  }
+}

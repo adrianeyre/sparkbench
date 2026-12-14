@@ -1,0 +1,465 @@
+{
+  "id": "find-infrared-parts",
+  "type": "find-the-part",
+  "order": 218,
+  "topic": "sensors",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "photo-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "photo",
+          "definitionId": "ir-phototransistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "c": {
+                "type": "hole",
+                "holeId": "j26"
+              },
+              "e": {
+                "type": "hole",
+                "holeId": "j27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "emitter-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "reflect-top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "reflective",
+          "definitionId": "tcrt5000",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "c": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "e": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "a": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "k": {
+                "type": "hole",
+                "holeId": "f24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "receiver",
+          "definitionId": "ir-receiver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "out": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "f31"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "remote",
+          "definitionId": "ir-remote",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 129,
+              "y": 0,
+              "z": 1
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "array",
+          "definitionId": "line-sensor-array",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "d1": {
+                "type": "hole",
+                "holeId": "a27"
+              },
+              "d2": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "d3": {
+                "type": "hole",
+                "holeId": "a29"
+              },
+              "d4": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "d5": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "a1": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "a2": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "a3": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "a4": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "a5": {
+                "type": "hole",
+                "holeId": "a36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "b-d24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn9"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "ir-a-h25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp9"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp30"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "a-g26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "line-sensor-array",
+      "answer": "array"
+    },
+    {
+      "id": "ir-remote",
+      "answer": "remote"
+    },
+    {
+      "id": "ir-phototransistor",
+      "answer": "photo"
+    },
+    {
+      "id": "ir-receiver",
+      "answer": "receiver"
+    },
+    {
+      "id": "tcrt5000",
+      "answer": "reflective"
+    }
+  ]
+}

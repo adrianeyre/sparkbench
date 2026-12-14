@@ -1,0 +1,65 @@
+{
+  "name": "mosfet-switch-transient",
+  "description": "Low-side N-channel MOSFET switched by a 0\u20135 V, 1 kHz square wave through 100 \u03a9 (1 nF gate capacitance), 100 \u03a9 load from 12 V with 100 nF across the MOSFET, 0 to 3 ms",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 12
+      },
+      {
+        "id": "VG",
+        "kind": "voltageSource",
+        "nodes": ["gin", "0"],
+        "voltage": 5,
+        "waveform": {
+          "shape": "square",
+          "frequency": 1000,
+          "amplitude": 2.5,
+          "offset": 2.5
+        }
+      },
+      {
+        "id": "RG",
+        "kind": "resistor",
+        "nodes": ["gin", "g"],
+        "resistance": 100
+      },
+      {
+        "id": "CG",
+        "kind": "capacitor",
+        "nodes": ["g", "0"],
+        "capacitance": 1e-9
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["vdd", "d"],
+        "resistance": 100
+      },
+      {
+        "id": "CD",
+        "kind": "capacitor",
+        "nodes": ["d", "0"],
+        "capacitance": 1e-7
+      },
+      {
+        "id": "M1/m",
+        "kind": "mosfet",
+        "nodes": ["d", "g", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": 2.1,
+        "transconductance": 0.1,
+        "channelLengthModulation": 0.02
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.003,
+    "sampleInterval": 1e-5
+  },
+  "voltageFloor": 0.001
+}

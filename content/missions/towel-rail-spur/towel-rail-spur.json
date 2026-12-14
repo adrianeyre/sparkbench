@@ -1,0 +1,165 @@
+{
+  "id": "towel-rail-spur",
+  "order": 1021,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-spur",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-spur", "part": { "kind": "fused-spur" } },
+              {
+                "type": "sameNet",
+                "reason": "no-spur",
+                "a": { "part": { "kind": "fused-spur" }, "pin": "Lin" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-spur",
+                "a": { "part": { "kind": "fused-spur" }, "pin": "Nin" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "spur-earth",
+            "a": { "part": { "kind": "fused-spur" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-rail",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-spur", "part": { "kind": "fused-spur" } },
+              {
+                "type": "sameNet",
+                "reason": "no-spur",
+                "a": { "part": { "kind": "fused-spur" }, "pin": "Lin" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-spur",
+                "a": { "part": { "kind": "fused-spur" }, "pin": "Nin" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "spur-earth",
+            "a": { "part": { "kind": "fused-spur" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-rail",
+            "a": { "part": { "kind": "appliance" }, "pin": "L" },
+            "b": { "part": { "kind": "fused-spur" }, "pin": "Lout" }
+          },
+          {
+            "type": "exists",
+            "reason": "fuse-too-big",
+            "part": { "kind": "fused-spur", "settings": { "fuse": { "max": 5 } } },
+            "count": 1
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "rail-cold",
+            "part": { "kind": "appliance" },
+            "band": { "min": 1.8 }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "switch-off",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-spur", "part": { "kind": "fused-spur" } },
+              {
+                "type": "sameNet",
+                "reason": "no-spur",
+                "a": { "part": { "kind": "fused-spur" }, "pin": "Lin" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-spur",
+                "a": { "part": { "kind": "fused-spur" }, "pin": "Nin" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "spur-earth",
+            "a": { "part": { "kind": "fused-spur" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-rail",
+            "a": { "part": { "kind": "appliance" }, "pin": "L" },
+            "b": { "part": { "kind": "fused-spur" }, "pin": "Lout" }
+          },
+          {
+            "type": "exists",
+            "reason": "fuse-too-big",
+            "part": { "kind": "fused-spur", "settings": { "fuse": { "max": 5 } } },
+            "count": 1
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "rail-on",
+            "part": { "kind": "appliance" },
+            "band": { "max": 0.01 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["double-pole"],
+  "requires": ["missions/wire-a-ceiling-rose"]
+}

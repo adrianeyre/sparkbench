@@ -1,0 +1,327 @@
+{
+  "id": "pico-touch-keypad",
+  "order": 142,
+  "topic": "sensors",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h42"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "# Reads the 12 touch pads over I2C and lights the LED while one is touched.\nfrom machine import Pin, I2C\nimport mpr121\nimport time\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\npads = mpr121.MPR121(i2c, 0x5A)\nled = Pin(25, Pin.OUT)\nbefore = 0\n\nwhile True:\n    now = pads.touched()\n    for i in range(12):\n        if now & (1 << i) and not before & (1 << i):\n            print(\"Pad\", i, \"touched\")\n    led.value(1 if now else 0)\n    before = now\n    time.sleep_ms(20)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "touch",
+          "definitionId": "touch-keypad-mpr121",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 124,
+              "y": 0,
+              "z": 26
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn20"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "touch-vcc",
+          "from": {
+            "type": "pin",
+            "componentId": "touch",
+            "pinId": "vcc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "touch-scl",
+          "from": {
+            "type": "pin",
+            "componentId": "touch",
+            "pinId": "scl"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "touch-sda",
+          "from": {
+            "type": "pin",
+            "componentId": "touch",
+            "pinId": "sda"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "touch-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "touch",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

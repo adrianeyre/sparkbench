@@ -1,0 +1,843 @@
+{
+  "id": "knob-and-servo-on-a-sensor-shield",
+  "order": 176,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        },
+        {
+          "id": "shield",
+          "kind": "sensor-shield",
+          "position": {
+            "x": 142,
+            "y": 13.1,
+            "z": 24
+          },
+          "rotation": 0,
+          "stackedOn": "uno"
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 142,
+              "y": 0,
+              "z": 24
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Servo.h>\n\n// A knob on the sensor shield's A0 column, a servo on pin 9's column.\nServo pointer;\n\nvoid setup() {\n  Serial.begin(9600);\n  pointer.attach(9);\n}\n\nvoid loop() {\n  int knob = analogRead(A0);              // 0 to 1023\n  int angle = map(knob, 0, 1023, 0, 180); // 0 to 180 degrees\n  pointer.write(angle);\n  Serial.print(\"Knob \");\n  Serial.print(knob);\n  Serial.print(\"  Angle \");\n  Serial.println(angle);\n  delay(200);\n}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-GND",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "GND"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "uno-VIN",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "VIN"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp48"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "shield-w1",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "A0-s"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f32"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w2",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "A0-v"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f33"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w3",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D9-s"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        },
+        {
+          "id": "shield-w4",
+          "from": {
+            "type": "hole",
+            "boardId": "shield",
+            "holeId": "D9-v"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "bendPoints": [],
+          "colour": "#2a9d8f"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "knob-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "h31",
+            "2": "h33",
+            "wiper": "h32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-servo",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "knob-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-servo",
+            "part": {
+              "kind": "servo"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-no-ground",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "servo",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a31",
+            "vplus": "a32",
+            "signal": "a33"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "knob-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-servo",
+            "part": {
+              "kind": "servo"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-no-ground",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-angle",
+            "text": "Angle"
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "turn-knob",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-knob",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "knob-not-on-a0",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "knob-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "part": {
+                        "kind": "uno-board"
+                      },
+                      "pin": "5V"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "knob-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-servo",
+            "part": {
+              "kind": "servo"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-not-on-d9",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "servo-no-ground",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-at-180",
+            "text": "Angle 180"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["gvs", "map"]
+}

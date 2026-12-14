@@ -1,0 +1,458 @@
+{
+  "id": "tiny-relay-switch",
+  "order": 374,
+  "topic": "logic-and-digital",
+  "requires": ["missions/build-an-uno"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "tiny",
+          "definitionId": "attiny85-chip",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e28"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e29"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "f30"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "f28"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(0, OUTPUT);\n  delay(100);\n  digitalWrite(0, HIGH);\n}\n\nvoid loop() {\n}\n"
+        },
+        {
+          "id": "tiny-pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "g27"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a30"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "tiny-reset-d27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f31"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "coil-h30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h38"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp22"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-relay",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "attiny85-chip"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-relay",
+            "part": {
+              "kind": "reed-relay"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "reed-relay"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "attiny85-chip"
+              },
+              "pin": "5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "reed-relay"
+              },
+              "pin": "8"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "contacts-not-to-led",
+            "parts": [
+              {
+                "kind": "reed-relay"
+              },
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "reed-relay",
+          "boardId": "bb",
+          "pins": {
+            "1": "f38",
+            "2": "f37",
+            "3": "f36",
+            "4": "f35",
+            "5": "e35",
+            "6": "e36",
+            "7": "e37",
+            "8": "e38"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-chip",
+            "part": {
+              "kind": "attiny85-chip"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-relay",
+            "part": {
+              "kind": "reed-relay"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-not-on-pin",
+            "a": {
+              "part": {
+                "kind": "reed-relay"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "attiny85-chip"
+              },
+              "pin": "5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "reed-relay"
+              },
+              "pin": "8"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "series",
+            "reason": "contacts-not-to-led",
+            "parts": [
+              {
+                "kind": "reed-relay"
+              },
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "supply": "+"
+            },
+            "to": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-off",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.003
+            },
+            "settle": 0.3
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["why-reed"],
+  "programs": {
+    "tiny": {
+      "c": "void setup() {\n  pinMode(0, OUTPUT);\n  delay(100);\n  digitalWrite(0, HIGH);\n}\n\nvoid loop() {\n}\n",
+      "python": "from machine import Pin\nimport time\n\ncoil = Pin(0, Pin.OUT)\ntime.sleep(0.1)\ncoil.value(1)\n"
+    }
+  }
+}

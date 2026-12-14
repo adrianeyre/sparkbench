@@ -1,0 +1,333 @@
+{
+  "id": "too-few-volts",
+  "order": 17,
+  "topic": "basics",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "aa-battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-c35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-motor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "vibration-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus",
+            "a": {
+              "part": {
+                "kind": "vibration-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "vibration-motor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a32",
+            "negative": "a35"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b32",
+          "to": "b34"
+        }
+      ]
+    },
+    {
+      "id": "add-button",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "vibration-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus",
+            "a": {
+              "part": {
+                "kind": "vibration-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-button",
+            "part": {
+              "kind": "push-button"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "button-not-in-series",
+            "parts": [
+              {
+                "kind": "push-button"
+              },
+              {
+                "kind": "vibration-motor"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "vibration-motor"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "tooLow": "motor-still"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e30",
+            "2": "e32",
+            "1b": "f30",
+            "2b": "f32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-motor",
+            "part": {
+              "kind": "vibration-motor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "motor-minus",
+            "a": {
+              "part": {
+                "kind": "vibration-motor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-led",
+            "part": {
+              "kind": "led"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "led-not-across-motor",
+            "a": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "b": {
+              "part": {
+                "kind": "vibration-motor"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "led-not-across-motor",
+            "a": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "motor-current",
+            "part": {
+              "kind": "vibration-motor"
+            },
+            "band": {
+              "min": 0.005
+            },
+            "tooLow": "motor-still"
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "e34",
+            "cathode": "e35"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["turn-on-voltage"]
+}

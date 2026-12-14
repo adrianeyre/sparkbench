@@ -1,0 +1,49 @@
+{
+  "id": "fan-speed",
+  "order": 15,
+  "topic": "household-wiring",
+  "requires": [],
+  "deeper": ["speed-taps"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 12,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "fan",
+          "definitionId": "fan-motor",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "speed": "2" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "fan", "pinId": "L" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "fan", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        }
+      ]
+    }
+  }
+}

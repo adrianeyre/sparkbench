@@ -1,0 +1,394 @@
+{
+  "id": "pick-a-relay",
+  "order": 284,
+  "topic": "thyristors-and-power-switching",
+  "requires": ["missions/power-transistor-leds"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "dc-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "lamp-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "lamp",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp23"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "lamp-a-e35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f36"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-relay",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-relay",
+            "part": {
+              "family": "relays"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil1-not-to-plus",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "coil1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil2-not-to-minus",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "coil2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "com-not-to-plus",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "com"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-not-to-lamp",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "no"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "relay-12v",
+          "boardId": "bb",
+          "pins": {
+            "coil1": "e28",
+            "coil2": "e32",
+            "com": "f28",
+            "nc": "f30",
+            "no": "f32"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "match-coil",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-relay",
+            "part": {
+              "family": "relays"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil1-not-to-plus",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "coil1"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "coil2-not-to-minus",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "coil2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "com-not-to-plus",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "com"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-not-to-lamp",
+            "a": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "no"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "coil-current",
+            "at": {
+              "part": {
+                "family": "relays"
+              },
+              "pin": "coil1"
+            },
+            "band": {
+              "min": 2.5
+            },
+            "tooLow": "coil-weak"
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "lamp-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.0005,
+              "max": 0.03
+            },
+            "tooLow": "lamp-dark"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["coil-voltages"]
+}

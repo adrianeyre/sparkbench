@@ -1,0 +1,231 @@
+{
+  "id": "esp32-c3-boot-doorbell",
+  "order": 439,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "c3",
+          "definitionId": "esp32-c3-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "5V": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GPIO4": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GPIO3": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GPIO2": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GPIO1": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GPIO0": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GPIO5": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "GPIO6": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "GPIO7": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "GPIO8": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "GPIO9": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "GPIO10": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "GPIO20": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "GPIO21": {
+                "type": "hole",
+                "holeId": "g33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin\nimport network\nimport time\nimport urequests\n\n# The BOOT button is on GPIO 9: it reads 0 while pressed.\nboot = Pin(9, Pin.IN)\nlight = Pin(3, Pin.OUT)\n\nwlan = network.WLAN(network.STA_IF)\nwlan.active(True)\nwlan.connect(\"Sparkbench\", \"password\")\nwhile not wlan.isconnected():\n    time.sleep(0.25)\nprint(\"Ready\")\n\nwhile True:\n    if boot.value() == 0:\n        light.on()\n        r = urequests.post(\"http://sparkbench.local/doorbell\", data=\"ding\")\n        print(\"Ding! answer\", r.status_code)\n        r.close()\n        time.sleep(1)\n        light.off()\n    time.sleep(0.05)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d35"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "light-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

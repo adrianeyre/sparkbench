@@ -1,0 +1,5 @@
+# The daily challenge comes from a shuffled deck indexed by the date
+
+The daily challenge (#117) is generated in the browser, with no server. A seeded shuffle (the model's PRNG, ADR-0025) orders a fixed deck of about 380 puzzles: LED current, voltage divider and resistor current targets over a few supplies, colours and values. The number of days since 1 January 2026 picks the card, so the same date always gives the same challenge and any 365 days in a row give different ones. Drawing each day's puzzle straight from a date-seeded PRNG was rejected: two dates could land on the same puzzle, and a random target might have no answer among the E12 resistor values. A unit test runs a reference solver over 365 dates to prove each has a solution in the real solver. Only the layout (columns and wire colour) comes from a hash of the date.
+
+The streak is kept on this device in localStorage, like other small preferences, and not in the progress record: a daily challenge isn't content with an id that unlocks anything, and it earns no badge.

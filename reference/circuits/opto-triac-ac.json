@@ -1,0 +1,185 @@
+{
+  "name": "opto-triac-ac",
+  "description": "MOC3021 opto-TRIAC (#272) switching a 1 kΩ load on a 34 V peak, 50 Hz sine; its LED driven from a 0/5 V, 10 Hz square wave through 220 Ω: the TRIAC conducts both ways while the LED is lit and lets go at the next zero crossing after it goes out",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VM",
+        "kind": "voltageSource",
+        "nodes": ["l", "0"],
+        "voltage": 0,
+        "sine": {
+          "amplitude": 34,
+          "frequency": 50
+        }
+      },
+      {
+        "id": "RL",
+        "kind": "resistor",
+        "nodes": ["l", "m2"],
+        "resistance": 1000
+      },
+      {
+        "id": "VI",
+        "kind": "voltageSource",
+        "nodes": ["vi", "0"],
+        "voltage": 0,
+        "waveform": {
+          "shape": "square",
+          "frequency": 10,
+          "amplitude": -2.5,
+          "offset": 2.5
+        }
+      },
+      {
+        "id": "RI",
+        "kind": "resistor",
+        "nodes": ["vi", "ia"],
+        "resistance": 220
+      },
+      {
+        "id": "O/led",
+        "component": "O",
+        "nodes": ["ia", "O#k"],
+        "kind": "diode",
+        "saturationCurrent": 1e-18,
+        "emissionCoefficient": 1.6,
+        "seriesResistance": 2
+      },
+      {
+        "id": "O/sense",
+        "component": "O",
+        "nodes": ["O#k", "0"],
+        "kind": "resistor",
+        "resistance": 10
+      },
+      {
+        "id": "O/ra",
+        "component": "O",
+        "nodes": ["m2", "O#t2"],
+        "kind": "resistor",
+        "resistance": 5
+      },
+      {
+        "id": "O/taqp",
+        "component": "O",
+        "kind": "bjt",
+        "nodes": ["O#tga", "O#tan", "O#t2"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 3,
+        "reverseBeta": 0.01
+      },
+      {
+        "id": "O/taqn",
+        "component": "O",
+        "kind": "bjt",
+        "nodes": ["O#tan", "O#tga", "0"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "O/targk",
+        "component": "O",
+        "nodes": ["O#tga", "0"],
+        "kind": "resistor",
+        "resistance": 3000
+      },
+      {
+        "id": "O/tacgk",
+        "component": "O",
+        "nodes": ["O#tga", "0"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "O/tacan",
+        "component": "O",
+        "nodes": ["O#t2", "O#tan"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "O/tbqp",
+        "component": "O",
+        "kind": "bjt",
+        "nodes": ["O#tgb", "O#tbn", "0"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 3,
+        "reverseBeta": 0.01
+      },
+      {
+        "id": "O/tbqn",
+        "component": "O",
+        "kind": "bjt",
+        "nodes": ["O#tbn", "O#tgb", "O#t2"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 100,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "O/tbrgk",
+        "component": "O",
+        "nodes": ["O#tgb", "O#t2"],
+        "kind": "resistor",
+        "resistance": 3000
+      },
+      {
+        "id": "O/tbcgk",
+        "component": "O",
+        "nodes": ["O#tgb", "O#t2"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "O/tbcan",
+        "component": "O",
+        "nodes": ["0", "O#tbn"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "O/light-a",
+        "component": "O",
+        "nodes": ["0", "O#tga"],
+        "kind": "currentSource",
+        "current": 0,
+        "control": ["O#k", "0"],
+        "gain": 0.003
+      },
+      {
+        "id": "O/light-b",
+        "component": "O",
+        "nodes": ["O#tbn", "0"],
+        "kind": "currentSource",
+        "current": 0,
+        "control": ["O#k", "0"],
+        "gain": 0.003
+      },
+      {
+        "id": "junction-leak:O#tan",
+        "kind": "resistor",
+        "nodes": ["O#tan", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "junction-leak:O#tbn",
+        "kind": "resistor",
+        "nodes": ["O#tbn", "0"],
+        "resistance": 1000000000
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.2,
+    "sampleInterval": 0.0002,
+    "nodes": ["m2", "ia"]
+  },
+  "voltageFloor": 0.05,
+  "spiceReltol": 0.0001
+}

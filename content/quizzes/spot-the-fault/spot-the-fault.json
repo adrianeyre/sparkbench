@@ -1,0 +1,1110 @@
+{
+  "id": "spot-the-fault",
+  "type": "spot-the-fault",
+  "order": 3,
+  "topic": "basics",
+  "requires": [],
+  "questions": [
+    {
+      "id": "short-wire",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b11"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e5"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "short",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp20"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn20"
+              },
+              "bendPoints": [],
+              "colour": "#88ee22"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "short"
+      },
+      "fix": {
+        "type": "removeWire"
+      }
+    },
+    {
+      "id": "reversed-led",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b11"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e5"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "led"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    },
+    {
+      "id": "bypassed-resistor",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b11"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e5"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "bypass",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "c10"
+              },
+              "bendPoints": [],
+              "colour": "#ff99ff"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "bypass"
+      },
+      "fix": {
+        "type": "removeWire"
+      }
+    },
+    {
+      "id": "wrong-row",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b11"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e6"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "plus"
+      },
+      "fix": {
+        "type": "moveWire",
+        "to": "e5"
+      }
+    },
+    {
+      "id": "same-strip",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "c10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e5"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "led"
+      },
+      "fix": {
+        "type": "movePins",
+        "pins": {
+          "cathode": "b11"
+        }
+      }
+    },
+    {
+      "id": "tiny-resistor",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 10
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b11"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e5"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "resistor"
+      },
+      "fix": {
+        "type": "setting",
+        "setting": "resistance",
+        "value": 470
+      }
+    },
+    {
+      "id": "both-to-plus",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 1,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "battery",
+              "definitionId": "battery",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": -60,
+                  "y": 0,
+                  "z": 30
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "voltage": 9
+              }
+            },
+            {
+              "id": "resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a5"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a10"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "led",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "b10"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "b11"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "lead-plus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "positive"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp1"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "lead-minus",
+              "from": {
+                "type": "pin",
+                "componentId": "battery",
+                "pinId": "negative"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn1"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp5"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e5"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d11"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp10"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "minus"
+      },
+      "fix": {
+        "type": "moveWire",
+        "to": "tn10"
+      }
+    }
+  ]
+}

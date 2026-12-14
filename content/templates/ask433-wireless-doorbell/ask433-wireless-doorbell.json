@@ -1,0 +1,664 @@
+{
+  "id": "ask433-wireless-doorbell",
+  "order": 369,
+  "topic": "logic-and-digital",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "sender",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g19"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g18"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g17"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g16"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g15"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g14"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c19"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c17"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c16"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c15"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c14"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <RH_ASK.h>\n#include <SPI.h>\n\n// RadioHead's ASK driver at 2000 bit/s: it keys the 433 MHz transmitter's\n// DATA from pin 12 (and listens on pin 11, unused here).\nRH_ASK driver;\nbyte ding[4] = {'D', 'i', 'n', 'g'};\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);  // the bell button\n  if (!driver.init()) Serial.println(\"init failed\");\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    driver.send(ding, 4);\n    driver.waitPacketSent();\n    Serial.println(\"Sent Ding\");\n    delay(300);\n  }\n}\n"
+        },
+        {
+          "id": "transmitter",
+          "definitionId": "ask433-transmitter",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "data": {
+                "type": "hole",
+                "holeId": "j31"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "j30"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e12"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f10"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f12"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "bell",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <RH_ASK.h>\n#include <SPI.h>\n\n// The receiver's DATA goes to pin 11. RH_ASK ignores the noise between\n// messages: only a packet with a good check sum gets through.\nRH_ASK driver;\nbyte buf[12];\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(4, OUTPUT);\n  if (!driver.init()) Serial.println(\"init failed\");\n}\n\nvoid loop() {\n  byte len = 12;\n  if (driver.recv(buf, &len)) {\n    if (len == 4 && buf[0] == 'D') {\n      Serial.println(\"Ding dong!\");\n      digitalWrite(4, HIGH);\n      delay(500);\n      digitalWrite(4, LOW);\n    }\n  }\n}\n"
+        },
+        {
+          "id": "receiver",
+          "definitionId": "ask433-receiver",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "vcc": {
+                "type": "hole",
+                "holeId": "j50"
+              },
+              "data": {
+                "type": "hole",
+                "holeId": "j49"
+              },
+              "data2": {
+                "type": "hole",
+                "holeId": "j48"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "j47"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a50"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a54"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a11"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a12"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "press-c10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a18"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn11"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn12"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn24"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-h33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-i47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn39"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "tx-5v-h17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "plus-j14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp11"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-i32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "tx-data-a28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h31"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rx-5v-h35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h50"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rx-data-a45",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i49"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "light-b38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b50"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "led-a-d11",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d54"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

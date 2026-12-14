@@ -1,0 +1,126 @@
+{
+  "id": "kinds-of-capacitor",
+  "order": 11,
+  "topic": "capacitors",
+  "requires": [],
+  "deeper": ["units-and-codes"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "big-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "d32" },
+              "2": { "type": "hole", "holeId": "d28" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 1000 }
+        },
+        {
+          "id": "electrolytic",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "a28" },
+              "negative": { "type": "hole", "holeId": "a29" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "capacitance": 0.0001 }
+        },
+        {
+          "id": "small-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "a32" },
+              "2": { "type": "hole", "holeId": "a36" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 1000 }
+        },
+        {
+          "id": "ceramic",
+          "definitionId": "ceramic-capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c36" },
+              "2": { "type": "hole", "holeId": "c35" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "capacitance": 1e-7 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-c29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn27" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b35",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b35" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn29" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-b32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp26" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

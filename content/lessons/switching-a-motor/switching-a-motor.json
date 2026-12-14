@@ -1,0 +1,174 @@
+{
+  "id": "switching-a-motor",
+  "order": 1,
+  "topic": "motors-and-movement",
+  "requires": [],
+  "deeper": ["speed"],
+  "related": [
+    "missions/spin-a-motor",
+    "missions/motor-and-flyback-diode",
+    "quizzes/find-power-and-motion",
+    "quizzes/motor-and-buzzer-faults"
+  ],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 10,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery-pack-4aa",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "switch",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "e26" },
+              "2": { "type": "hole", "holeId": "e28" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "on": false }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "f27" },
+              "2": { "type": "hole", "holeId": "f31" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 2200 }
+        },
+        {
+          "id": "driver",
+          "definitionId": "darlington-npn",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "base": { "type": "hole", "holeId": "c31" },
+              "collector": { "type": "hole", "holeId": "c32" },
+              "emitter": { "type": "hole", "holeId": "c33" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "motor",
+          "definitionId": "dc-motor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "a26" },
+              "negative": { "type": "hole", "holeId": "a29" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "flyback",
+          "definitionId": "rectifier-diode-3a",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "a34" },
+              "cathode": { "type": "hole", "holeId": "a38" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c26",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c26" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp15" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b38",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "b38" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp31" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "motor-low-c29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "e32" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "motor-low-d32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "d32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "d34" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "press-c28",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "c28" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "g27" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "base-e31",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e31" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "g31" },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-a33",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a33" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn27" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tn50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bn50" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

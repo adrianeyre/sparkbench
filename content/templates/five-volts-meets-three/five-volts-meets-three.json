@@ -1,0 +1,395 @@
+{
+  "id": "five-volts-meets-three",
+  "order": 422,
+  "topic": "microcontroller-boards",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.write('1');\n  delay(500);\n  Serial.write('0');\n  delay(500);\n}\n"
+        },
+        {
+          "id": "esp",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "a32"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "a33"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "a34"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "a35"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "a36"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "a37"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "a38"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "a39"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "a40"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "a42"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "a43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "i36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "i37"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "i38"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "i39"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "i40"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "i41"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "i42"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "i43"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  Serial.begin(9600);\n  pinMode(4, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int c = Serial.read();\n    if (c == '1') {\n      digitalWrite(4, HIGH);\n    }\n    if (c == '0') {\n      digitalWrite(4, LOW);\n    }\n  }\n}\n"
+        },
+        {
+          "id": "shifter",
+          "definitionId": "level-shifter",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "hv1": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "hv2": {
+                "type": "hole",
+                "holeId": "e11"
+              },
+              "hv": {
+                "type": "hole",
+                "holeId": "e12"
+              },
+              "gnd2": {
+                "type": "hole",
+                "holeId": "e13"
+              },
+              "hv3": {
+                "type": "hole",
+                "holeId": "e14"
+              },
+              "hv4": {
+                "type": "hole",
+                "holeId": "e15"
+              },
+              "lv1": {
+                "type": "hole",
+                "holeId": "f10"
+              },
+              "lv2": {
+                "type": "hole",
+                "holeId": "f11"
+              },
+              "lv": {
+                "type": "hole",
+                "holeId": "f12"
+              },
+              "gnd": {
+                "type": "hole",
+                "holeId": "f13"
+              },
+              "lv3": {
+                "type": "hole",
+                "holeId": "f14"
+              },
+              "lv4": {
+                "type": "hole",
+                "holeId": "f15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f50"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f54"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j54"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j55"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a12"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "5V"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a13"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        },
+        {
+          "id": "wire-3",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "uno",
+            "pinId": "D1"
+          },
+          "bendPoints": [],
+          "colour": "#16a34a"
+        },
+        {
+          "id": "wire-4",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j44"
+          },
+          "bendPoints": [],
+          "colour": "#f59e0b"
+        },
+        {
+          "id": "wire-5",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j43"
+          },
+          "bendPoints": [],
+          "colour": "#7c3aed"
+        },
+        {
+          "id": "wire-6",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "bendPoints": [],
+          "colour": "#0891b2"
+        },
+        {
+          "id": "wire-7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j50"
+          },
+          "bendPoints": [],
+          "colour": "#db2777"
+        },
+        {
+          "id": "wire-8",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i55"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  }
+}

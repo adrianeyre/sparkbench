@@ -1,0 +1,793 @@
+{
+  "id": "distance-meter-on-an-oled",
+  "order": 139,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import Pin, I2C, time_pulse_us\nimport ssd1306\nimport time\n\n# A parking helper: the sensor measures the gap, the OLED shows it.\ntrig = Pin(2, Pin.OUT)\necho = Pin(3, Pin.IN)\noled = ssd1306.SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\ndef distance_cm():\n    trig.value(1)\n    time.sleep_us(10)\n    trig.value(0)\n    # Sound goes there and back: about 58 microseconds for each cm.\n    return time_pulse_us(echo, 1, 30000) // 58\n\nwhile True:\n    cm = distance_cm()\n    oled.fill(0)\n    oled.text('Distance', 0, 0)\n    oled.text(str(cm) + ' cm', 0, 16)\n    oled.fill_rect(0, 40, min(cm, 128), 10, 1)\n    oled.show()\n    time.sleep(0.2)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-d16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp6"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-h24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-j34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp28"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "trig-d17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "echo-e18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-d19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sda-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g22"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "scl-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g23"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "ultrasonic-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ultrasonic-sensor",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a16",
+            "trig": "a17",
+            "echo": "a18",
+            "gnd": "a19"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-screen",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "ultrasonic-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "oled-screen",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "j25",
+            "vcc": "j24",
+            "scl": "j23",
+            "sda": "j22"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "park",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-sensor",
+            "part": {
+              "kind": "ultrasonic-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "not-closer",
+            "text": "20 cm",
+            "part": {
+              "kind": "oled-screen"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["echo", "five-volts"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, I2C, time_pulse_us\nimport ssd1306\nimport time\n\n# A parking helper: the sensor measures the gap, the OLED shows it.\ntrig = Pin(2, Pin.OUT)\necho = Pin(3, Pin.IN)\noled = ssd1306.SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\ndef distance_cm():\n    trig.value(1)\n    time.sleep_us(10)\n    trig.value(0)\n    # Sound goes there and back: about 58 microseconds for each cm.\n    return time_pulse_us(echo, 1, 30000) // 58\n\nwhile True:\n    cm = distance_cm()\n    oled.fill(0)\n    oled.text('Distance', 0, 0)\n    oled.text(str(cm) + ' cm', 0, 16)\n    oled.fill_rect(0, 40, min(cm, 128), 10, 1)\n    oled.show()\n    time.sleep(0.2)\n",
+      "c": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\n// A parking helper: the sensor measures the gap, the OLED shows it.\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, INPUT);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(2, LOW);\n  // Sound goes there and back: about 58 microseconds for each cm.\n  long cm = pulseIn(3, HIGH, 30000) / 58;\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setCursor(0, 0);\n  oled.print(\"Distance\");\n  oled.setCursor(0, 16);\n  oled.print(cm);\n  oled.print(\" cm\");\n  oled.fillRect(0, 40, min(cm, 128), 10, SSD1306_WHITE);\n  oled.display();\n  delay(200);\n}\n"
+    }
+  }
+}

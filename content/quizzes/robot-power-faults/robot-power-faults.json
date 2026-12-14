@@ -1,0 +1,1097 @@
+{
+  "id": "robot-power-faults",
+  "type": "spot-the-fault",
+  "order": 297,
+  "topic": "robots",
+  "requires": [],
+  "questions": [
+    {
+      "id": "switch-off",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery-pack-4aa",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": false
+              }
+            },
+            {
+              "id": "robot",
+              "definitionId": "robot-chassis",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": 166,
+                  "y": 0,
+                  "z": 81
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "status-resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "i34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "i30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "status",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-e32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "f34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-leftPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-leftMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-rightPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-rightMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn48"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn49"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn49"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "switch"
+      },
+      "fix": {
+        "type": "setting",
+        "setting": "on",
+        "value": true
+      }
+    },
+    {
+      "id": "loose-switch",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery-pack-4aa",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "d33"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": true
+              }
+            },
+            {
+              "id": "robot",
+              "definitionId": "robot-chassis",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": 166,
+                  "y": 0,
+                  "z": 81
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "status-resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "i34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "i30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "status",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-e32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "f34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-leftPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-leftMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-rightPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-rightMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn48"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn49"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn49"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "switch"
+      },
+      "fix": {
+        "type": "movePins",
+        "pins": {
+          "2": "a32"
+        }
+      }
+    },
+    {
+      "id": "status-led-backwards",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery-pack-4aa",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": true
+              }
+            },
+            {
+              "id": "robot",
+              "definitionId": "robot-chassis",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": 166,
+                  "y": 0,
+                  "z": 81
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "status-resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "i34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "i30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "status",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-e32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "f34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-leftPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-leftMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-rightPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-rightMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn48"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn49"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn49"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "component",
+        "id": "status"
+      },
+      "fix": {
+        "type": "reverse"
+      }
+    },
+    {
+      "id": "short-across-pack",
+      "circuit": {
+        "format": "sparkbench-circuit",
+        "version": 13,
+        "circuit": {
+          "boards": [
+            {
+              "id": "bb",
+              "kind": "breadboard",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "rotation": 0
+            }
+          ],
+          "components": [
+            {
+              "id": "supply",
+              "definitionId": "battery-pack-4aa",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "positive": {
+                    "type": "hole",
+                    "holeId": "tp1"
+                  },
+                  "negative": {
+                    "type": "hole",
+                    "holeId": "tn1"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "switch",
+              "definitionId": "toggle-switch",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "a30"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "a32"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "on": true
+              }
+            },
+            {
+              "id": "robot",
+              "definitionId": "robot-chassis",
+              "placement": {
+                "type": "bench",
+                "position": {
+                  "x": 166,
+                  "y": 0,
+                  "z": 81
+                }
+              },
+              "rotation": 0,
+              "settings": {}
+            },
+            {
+              "id": "status-resistor",
+              "definitionId": "resistor",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "1": {
+                    "type": "hole",
+                    "holeId": "i34"
+                  },
+                  "2": {
+                    "type": "hole",
+                    "holeId": "i30"
+                  }
+                }
+              },
+              "rotation": 180,
+              "settings": {
+                "resistance": 470
+              }
+            },
+            {
+              "id": "status",
+              "definitionId": "led",
+              "placement": {
+                "type": "board",
+                "boardId": "bb",
+                "pins": {
+                  "anode": {
+                    "type": "hole",
+                    "holeId": "f30"
+                  },
+                  "cathode": {
+                    "type": "hole",
+                    "holeId": "f31"
+                  }
+                }
+              },
+              "rotation": 0,
+              "settings": {
+                "colour": "red"
+              }
+            }
+          ],
+          "wires": [
+            {
+              "id": "plus-d30",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d30"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp25"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "feed-e32",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "e32"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "f34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "minus-j31",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "j31"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn25"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-leftPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "d32"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-leftMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "leftMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn50"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "robot-rightPlus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightPlus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "g34"
+              },
+              "bendPoints": [],
+              "colour": "#4433ee"
+            },
+            {
+              "id": "robot-rightMinus",
+              "from": {
+                "type": "pin",
+                "componentId": "robot",
+                "pinId": "rightMinus"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn48"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "rail-plus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp50"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bp50"
+              },
+              "bendPoints": [],
+              "colour": "#d62828"
+            },
+            {
+              "id": "rail-minus",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn49"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "bn49"
+              },
+              "bendPoints": [],
+              "colour": "#1a1a1a"
+            },
+            {
+              "id": "wire-tp25",
+              "from": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tp25"
+              },
+              "to": {
+                "type": "hole",
+                "boardId": "bb",
+                "holeId": "tn24"
+              },
+              "bendPoints": [],
+              "colour": "#f0a020"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "type": "wire",
+        "id": "wire-tp25"
+      },
+      "fix": {
+        "type": "removeWire"
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "id": "smooth-the-bumps",
+  "order": 35,
+  "topic": "capacitors",
+  "requires": ["missions/wait-for-it"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "function-generator",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "waveform": "sine",
+            "frequency": 50,
+            "amplitude": 8,
+            "offset": 0
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i29"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f29"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "dc-e31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn25"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-diode",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-diode",
+            "part": {
+              "kind": "rectifier-diode-3a"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "diode-not-in-place",
+            "parts": [
+              {
+                "kind": "rectifier-diode-3a"
+              },
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "keep-running",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0
+            },
+            "window": 0.1
+          },
+          {
+            "type": "not",
+            "reason": "led-dark",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "led-dark",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "max": 0.002
+              },
+              "window": 0.1
+            }
+          },
+          {
+            "type": "not",
+            "reason": "no-gaps",
+            "check": {
+              "type": "measure",
+              "quantity": "current",
+              "reason": "no-gaps",
+              "part": {
+                "kind": "led"
+              },
+              "band": {
+                "min": 0.0005
+              },
+              "window": 0.1
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "rectifier-diode-3a",
+          "boardId": "bb",
+          "pins": {
+            "anode": "c35",
+            "cathode": "c31"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d29",
+          "to": "d31"
+        }
+      ]
+    },
+    {
+      "id": "add-capacitor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-capacitor",
+            "part": {
+              "kind": "capacitor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "capacitor-plus",
+            "a": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "positive"
+            },
+            "b": {
+              "part": {
+                "kind": "rectifier-diode-3a"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "capacitor-minus",
+            "a": {
+              "part": {
+                "kind": "capacitor"
+              },
+              "pin": "negative"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "flickers",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.002
+            },
+            "settle": 0.2,
+            "window": 0.2
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "capacitor",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a29",
+            "negative": "a30"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["ripple"]
+}

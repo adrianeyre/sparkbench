@@ -1,0 +1,156 @@
+{
+  "id": "find-the-part",
+  "type": "find-the-part",
+  "order": 1,
+  "topic": "basics",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "p1",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "p2",
+          "definitionId": "dc-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "bp48" },
+              "negative": { "type": "hole", "holeId": "bn48" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "voltage": 5, "currentLimit": 1 }
+        },
+        {
+          "id": "p3",
+          "definitionId": "ground",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": { "gnd": { "type": "hole", "holeId": "bn20" } }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "p4",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c5" },
+              "2": { "type": "hole", "holeId": "c9" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 220 }
+        },
+        {
+          "id": "p5",
+          "definitionId": "capacitor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "c15" },
+              "negative": { "type": "hole", "holeId": "c16" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "capacitance": 0.0001 }
+        },
+        {
+          "id": "p6",
+          "definitionId": "potentiometer",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c22" },
+              "wiper": { "type": "hole", "holeId": "c23" },
+              "2": { "type": "hole", "holeId": "c24" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 10000, "wiper": 0.5 }
+        },
+        {
+          "id": "p7",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "c30" },
+              "cathode": { "type": "hole", "holeId": "c31" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "colour": "green" }
+        },
+        {
+          "id": "p8",
+          "definitionId": "toggle-switch",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "c37" },
+              "2": { "type": "hole", "holeId": "c39" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "on": false }
+        },
+        {
+          "id": "p9",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "e45" },
+              "2": { "type": "hole", "holeId": "e47" },
+              "1b": { "type": "hole", "holeId": "f45" },
+              "2b": { "type": "hole", "holeId": "f47" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": []
+    }
+  },
+  "questions": [
+    { "id": "capacitor", "answer": "p5" },
+    { "id": "led", "answer": "p7" },
+    { "id": "resistor", "answer": "p4" },
+    { "id": "battery", "answer": "p1" },
+    { "id": "push-button", "answer": "p9" },
+    { "id": "potentiometer", "answer": "p6" },
+    { "id": "toggle-switch", "answer": "p8" },
+    { "id": "ground", "answer": "p3" },
+    { "id": "dc-supply", "answer": "p2" }
+  ]
+}

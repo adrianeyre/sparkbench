@@ -1,0 +1,836 @@
+{
+  "uno-blink": {
+    "steps": [
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led"],
+        "play": []
+      },
+      {
+        "id": "wire-board",
+        "ghosts": [null, null],
+        "play": []
+      },
+      {
+        "id": "run-blink",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "nano-push-to-light": {
+    "steps": [
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "add-button",
+        "ghosts": ["button", null, null],
+        "play": []
+      },
+      {
+        "id": "press",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["button", "pressed", true]
+          },
+          {
+            "run": 0.5
+          }
+        ]
+      },
+      {
+        "id": "let-go",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["button", "pressed", false]
+          },
+          {
+            "run": 0.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "knob-dimmer": {
+    "steps": [
+      {
+        "id": "add-knob",
+        "ghosts": ["pot", null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "turn-up",
+        "ghosts": [],
+        "play": [
+          {
+            "set": ["pot", "wiper", 1]
+          },
+          {
+            "run": 0.5
+          }
+        ]
+      },
+      {
+        "id": "turn-down",
+        "ghosts": [],
+        "play": [
+          {
+            "set": ["pot", "wiper", 0]
+          },
+          {
+            "run": 0.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "servo-follows-knob": {
+    "steps": [
+      {
+        "id": "add-knob",
+        "ghosts": ["pot", null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-servo",
+        "ghosts": ["servo", null, null, null],
+        "play": []
+      },
+      {
+        "id": "run-it",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.3
+          },
+          {
+            "set": ["pot", "wiper", 0.9]
+          },
+          {
+            "run": 0.3
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "ultrasonic-parking-sensor": {
+    "steps": [
+      {
+        "id": "add-sensor",
+        "ghosts": ["sonar", null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "come-close",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["sonar", "distance", 10]
+          },
+          {
+            "run": 0.5
+          }
+        ]
+      },
+      {
+        "id": "move-away",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["sonar", "distance", 150]
+          },
+          {
+            "run": 0.5
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "blue-pill-night-light": {
+    "steps": [
+      {
+        "id": "add-sensor",
+        "ghosts": ["ldr", "rs", null, null, null],
+        "play": [
+          {
+            "set": ["rs", "resistance", 10000]
+          }
+        ]
+      },
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "make-it-dark",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["ldr", "light", 1]
+          },
+          {
+            "run": 0.4
+          }
+        ]
+      },
+      {
+        "id": "make-it-bright",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["ldr", "light", 1000]
+          },
+          {
+            "run": 0.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "two-boards-talking": {
+    "steps": [
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "link-boards",
+        "ghosts": [null, null],
+        "play": []
+      },
+      {
+        "id": "run-it",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "five-volts-meets-three": {
+    "steps": [
+      {
+        "id": "add-shifter",
+        "ghosts": ["shifter", null, null, null],
+        "play": []
+      },
+      {
+        "id": "low-side",
+        "ghosts": [null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "run-it",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "pico-weather-screen": {
+    "steps": [
+      {
+        "id": "add-sensor",
+        "ghosts": ["dht", null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-screen",
+        "ghosts": ["screen", null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "run-it",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "wifi-weather-node": {
+    "steps": [
+      {
+        "id": "add-sensor",
+        "ghosts": ["dht", null, null, null],
+        "play": []
+      },
+      {
+        "id": "run-it",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 3
+          }
+        ]
+      },
+      {
+        "id": "warm-it",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["dht", "temperature", 30]
+          },
+          {
+            "run": 2.5
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "pi-and-mega-robot": {
+    "steps": [
+      {
+        "id": "add-driver",
+        "ghosts": ["driver", "battery", null, null, null],
+        "play": []
+      },
+      {
+        "id": "control-wires",
+        "ghosts": [null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-motors",
+        "ghosts": ["left", "right", null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "usb-link",
+        "ghosts": [null, null],
+        "play": []
+      },
+      {
+        "id": "run-it",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 2.3
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "sort-the-sweets": {
+    "steps": [
+      {
+        "id": "add-sensor",
+        "ghosts": ["sensor", null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-chute",
+        "ghosts": ["chute", null, null, null],
+        "play": []
+      },
+      {
+        "id": "red-sweet",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.3
+          },
+          {
+            "stimulus": [
+              "sensor",
+              "colour",
+              {
+                "r": 211,
+                "g": 47,
+                "b": 47,
+                "brightness": 0.3
+              }
+            ]
+          },
+          {
+            "run": 0.6
+          }
+        ]
+      },
+      {
+        "id": "more-sweets",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": [
+              "sensor",
+              "colour",
+              {
+                "r": 245,
+                "g": 217,
+                "b": 10,
+                "brightness": 0.3
+              }
+            ]
+          },
+          {
+            "run": 0.9
+          },
+          {
+            "stimulus": [
+              "sensor",
+              "colour",
+              {
+                "r": 46,
+                "g": 158,
+                "b": 68,
+                "brightness": 0.3
+              }
+            ]
+          },
+          {
+            "run": 1.2
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "keypad-lock": {
+    "steps": [
+      {
+        "id": "add-keypad",
+        "ghosts": ["pad", null, null, null, null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-servo",
+        "ghosts": ["servo", null, null, null],
+        "play": []
+      },
+      {
+        "id": "wrong-code",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.2
+          },
+          {
+            "stimulus": ["pad", "key1", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key1", false]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "keyHash", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "keyHash", false]
+          },
+          {
+            "run": 0.1
+          }
+        ]
+      },
+      {
+        "id": "right-code",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["pad", "key2", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key2", false]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key5", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key5", false]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key8", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key8", false]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key0", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "key0", false]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "keyHash", true]
+          },
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["pad", "keyHash", false]
+          },
+          {
+            "run": 0.1
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "kitchen-scale-with-tare": {
+    "steps": [
+      {
+        "id": "add-amp",
+        "ghosts": ["amp", null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-cell",
+        "ghosts": ["cell", null, null, null, null],
+        "play": []
+      },
+      {
+        "id": "weigh",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 2
+          },
+          {
+            "stimulus": ["cell", "weight", 500]
+          },
+          {
+            "run": 1.5
+          }
+        ]
+      },
+      {
+        "id": "add-button",
+        "ghosts": ["button", null, null],
+        "play": []
+      },
+      {
+        "id": "tare",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 2
+          },
+          {
+            "stimulus": ["cell", "weight", 300]
+          },
+          {
+            "run": 1
+          },
+          {
+            "stimulus": ["button", "pressed", true]
+          },
+          {
+            "run": 0.8
+          },
+          {
+            "stimulus": ["button", "pressed", false]
+          },
+          {
+            "run": 1.5
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "plant-asks-for-water": {
+    "steps": [
+      {
+        "id": "add-sensor",
+        "ghosts": ["soil", null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "dry",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1
+          }
+        ]
+      },
+      {
+        "id": "water",
+        "ghosts": [],
+        "play": [
+          {
+            "stimulus": ["soil", "moisture", 60]
+          },
+          {
+            "run": 1
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "nano-a7-dimmer": {
+    "steps": [
+      {
+        "id": "add-knob",
+        "ghosts": ["pot", null, null, null],
+        "play": []
+      },
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "turn-up",
+        "ghosts": [],
+        "play": [
+          {
+            "set": ["pot", "wiper", 1]
+          },
+          {
+            "run": 0.5
+          }
+        ]
+      },
+      {
+        "id": "turn-down",
+        "ghosts": [],
+        "play": [
+          {
+            "set": ["pot", "wiper", 0]
+          },
+          {
+            "run": 0.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "pro-mini-says-hello": {
+    "steps": [
+      {
+        "id": "add-adapter",
+        "ghosts": ["usb"],
+        "play": []
+      },
+      {
+        "id": "power",
+        "ghosts": [null, null],
+        "play": []
+      },
+      {
+        "id": "cross",
+        "ghosts": [null, null],
+        "play": []
+      },
+      {
+        "id": "run",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1.2
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "pro-micro-keyboard": {
+    "steps": [
+      {
+        "id": "add-button",
+        "ghosts": ["button", null, null],
+        "play": []
+      },
+      {
+        "id": "type",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["button", "pressed", true]
+          },
+          {
+            "run": 0.2
+          },
+          {
+            "stimulus": ["button", "pressed", false]
+          },
+          {
+            "run": 0.1
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "due-true-voltage": {
+    "steps": [
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "run",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.5
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "xiao-half-voltage": {
+    "steps": [
+      {
+        "id": "add-load",
+        "ghosts": ["r", null, null],
+        "play": [
+          {
+            "set": ["r", "resistance", 10000]
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.5
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "black-pill-micropython": {
+    "steps": [
+      {
+        "id": "add-led",
+        "ghosts": ["r", "led", null, null],
+        "play": []
+      },
+      {
+        "id": "run",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 1.4
+          }
+        ]
+      }
+    ],
+    "damage": false
+  },
+  "digispark-keyboard": {
+    "steps": [
+      {
+        "id": "add-button",
+        "ghosts": ["button", null, null],
+        "play": []
+      },
+      {
+        "id": "type",
+        "ghosts": [],
+        "play": [
+          {
+            "run": 0.1
+          },
+          {
+            "stimulus": ["button", "pressed", true]
+          },
+          {
+            "run": 0.2
+          },
+          {
+            "stimulus": ["button", "pressed", false]
+          },
+          {
+            "run": 0.1
+          }
+        ]
+      }
+    ],
+    "damage": false
+  }
+}

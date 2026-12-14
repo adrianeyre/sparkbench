@@ -1,0 +1,278 @@
+{
+  "id": "sort-the-sweets",
+  "order": 116,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "uno",
+          "definitionId": "uno-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -25.4,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Servo.h>\n#include \"Adafruit_TCS34725.h\"\n\n// The colour sensor looks at the sweet on the tray; the servo turns the chute.\nAdafruit_TCS34725 tcs = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\nServo chute;\nString last = \"\";\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  chute.attach(9);\n  chute.write(90);\n  if (!tcs.begin()) {\n    Serial.println(\"No colour sensor: check the wiring\");\n  }\n}\n\nvoid loop() {\n  uint16_t r, g, b, c;\n  tcs.getRawData(&r, &g, &b, &c);\n  float total = r;\n  total = total + g + b;\n  // Which colour is most of the light? Each colour has its own bin.\n  String colour = \"empty\";\n  int angle = 90;\n  if (r > 0.6 * total) {\n    colour = \"red\";\n    angle = 20;\n  } else if (g > 0.6 * total) {\n    colour = \"green\";\n    angle = 110;\n  } else if (b > 0.6 * total) {\n    colour = \"blue\";\n    angle = 160;\n  } else if (r > 0.3 * total && g > 0.3 * total && b < 0.1 * total) {\n    colour = \"yellow\";\n    angle = 65;\n  }\n  if (colour != last) {\n    chute.write(angle);\n    if (colour == \"empty\") {\n      Serial.println(\"Tray empty\");\n    } else {\n      Serial.print(\"A \");\n      Serial.print(colour);\n      Serial.println(\" sweet: the chute turns to its bin\");\n    }\n    last = colour;\n  }\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "tcs34725"
+              },
+              "pin": "vin"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "tcs34725"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "tcs34725"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "tcs34725"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "A4"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tcs34725",
+          "boardId": "bb",
+          "pins": {
+            "vin": "a10",
+            "gnd": "a11",
+            "v3": "a12",
+            "scl": "a13",
+            "sda": "a14",
+            "int": "a15",
+            "led": "a16"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b10",
+          "definitionId": "uno-board",
+          "pin": "5V"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b11",
+          "definitionId": "uno-board",
+          "pin": "GND"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b13",
+          "definitionId": "uno-board",
+          "pin": "A5"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b14",
+          "definitionId": "uno-board",
+          "pin": "A4"
+        }
+      ]
+    },
+    {
+      "id": "add-chute",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "chute-not-wired",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "signal"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "chute-not-wired",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "vplus"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "chute-not-wired",
+            "a": {
+              "part": {
+                "kind": "servo"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "uno-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "servo",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "g30",
+            "vplus": "g31",
+            "signal": "g32"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h30",
+          "to": "c11"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h31",
+          "to": "c10"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "h32",
+          "definitionId": "uno-board",
+          "pin": "D9"
+        }
+      ]
+    },
+    {
+      "id": "red-sweet",
+      "check": {
+        "type": "serialContains",
+        "reason": "not-red",
+        "text": "A red sweet"
+      },
+      "ghost": []
+    },
+    {
+      "id": "more-sweets",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "serialContains",
+            "reason": "not-yellow",
+            "text": "A yellow sweet"
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-green",
+            "text": "A green sweet"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["colour-share", "white-led"]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "meet-the-mega",
+  "order": 3,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "deeper": ["memory"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 12,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "board",
+          "definitionId": "mega-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -43.18,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n"
+        },
+        {
+          "id": "r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e10"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e14"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 220
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a14"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a15"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "wire-1",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a10"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "D13"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "wire-2",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "pin",
+            "componentId": "board",
+            "pinId": "GND"
+          },
+          "bendPoints": [],
+          "colour": "#1d4ed8"
+        }
+      ]
+    }
+  }
+}

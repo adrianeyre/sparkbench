@@ -1,0 +1,133 @@
+{
+  "name": "opamp-non-inverting-gain-11",
+  "description": "Op-amp non-inverting amplifier, gain 11 (10 kΩ / 1 kΩ), 0.5 V in, single 12 V supply",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["vcc", "0"],
+        "voltage": 12,
+        "seriesResistance": 0.01
+      },
+      {
+        "id": "VIN",
+        "kind": "voltageSource",
+        "nodes": ["in", "0"],
+        "voltage": 0.5
+      },
+      {
+        "id": "U1/rinp",
+        "kind": "resistor",
+        "nodes": ["in", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/rinm",
+        "kind": "resistor",
+        "nodes": ["fb", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/gin",
+        "kind": "currentSource",
+        "nodes": ["0", "U1#s"],
+        "current": 0,
+        "control": ["in", "fb"],
+        "gain": 0.01
+      },
+      {
+        "id": "U1/rs",
+        "kind": "resistor",
+        "nodes": ["U1#s", "0"],
+        "resistance": 1000
+      },
+      {
+        "id": "U1/ds1",
+        "kind": "diode",
+        "nodes": ["U1#s", "0"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/ds2",
+        "kind": "diode",
+        "nodes": ["0", "U1#s"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/gain",
+        "kind": "currentSource",
+        "nodes": ["0", "U1#g"],
+        "current": 0,
+        "control": ["U1#s", "0"],
+        "gain": 0.00001
+      },
+      {
+        "id": "U1/rg",
+        "kind": "resistor",
+        "nodes": ["U1#g", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/cc",
+        "kind": "capacitor",
+        "nodes": ["U1#g", "0"],
+        "capacitance": 1.2e-11
+      },
+      {
+        "id": "U1/vhi",
+        "kind": "voltageSource",
+        "nodes": ["vcc", "U1#hi"],
+        "voltage": 2
+      },
+      {
+        "id": "U1/vlo",
+        "kind": "voltageSource",
+        "nodes": ["U1#lo", "0"],
+        "voltage": 2
+      },
+      {
+        "id": "U1/dhi",
+        "kind": "diode",
+        "nodes": ["U1#g", "U1#hi"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/dlo",
+        "kind": "diode",
+        "nodes": ["U1#lo", "U1#g"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "U1/out",
+        "kind": "currentSource",
+        "nodes": ["vcc", "out"],
+        "current": 0,
+        "control": ["U1#g", "out"],
+        "gain": 0.02
+      },
+      {
+        "id": "RF",
+        "kind": "resistor",
+        "nodes": ["out", "fb"],
+        "resistance": 10000
+      },
+      {
+        "id": "RG",
+        "kind": "resistor",
+        "nodes": ["fb", "0"],
+        "resistance": 1000
+      }
+    ]
+  },
+  "op": true
+}

@@ -1,0 +1,338 @@
+{
+  "id": "voltages-add-up",
+  "order": 87,
+  "topic": "circuit-laws",
+  "requires": ["missions/currents-meet-at-a-node"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "r1",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a26"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a30"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp21"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-middle",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-2k2",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 1980,
+                  "max": 2420
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "2k2-not-in-chain",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "2k2-not-in-chain",
+                "a": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 900,
+                        "max": 1100
+                      }
+                    }
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 1980,
+                        "max": 2420
+                      }
+                    }
+                  },
+                  "pin": "1"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "2k2-not-in-chain",
+                "a": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 900,
+                        "max": 1100
+                      }
+                    }
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 1980,
+                        "max": 2420
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "b30",
+            "2": "b34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-last",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-4k7",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 4230,
+                  "max": 5170
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "series",
+            "reason": "chain-not-complete",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 900,
+                    "max": 1100
+                  }
+                }
+              },
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 1980,
+                    "max": 2420
+                  }
+                }
+              },
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 4230,
+                    "max": 5170
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "voltage",
+            "reason": "voltage-4k7",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 4230,
+                  "max": 5170
+                }
+              }
+            },
+            "band": {
+              "min": 5.1,
+              "max": 5.6
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "voltage",
+            "reason": "voltage-1k",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 900,
+                  "max": 1100
+                }
+              }
+            },
+            "band": {
+              "min": 1,
+              "max": 1.3
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a34",
+            "2": "a38"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["kirchhoffs-voltage-law"]
+}

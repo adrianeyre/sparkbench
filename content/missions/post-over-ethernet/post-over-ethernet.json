@@ -1,0 +1,539 @@
+{
+  "id": "post-over-ethernet",
+  "order": 345,
+  "topic": "logic-and-digital",
+  "requires": ["missions/can-module-self-test"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import SPI, Pin, ADC\nfrom wiznet5k import WIZNET5K\nimport urequests\nimport time\n\n# A W5500 on SPI0 (CS GP17, RST GP20) gives a board with no Wi-Fi a network.\nnic = WIZNET5K(SPI(0), Pin(17), Pin(20))\nnic.active(True)\nnic.ifconfig('dhcp')\nprint('My address:', nic.ifconfig()[0])\ndial = ADC(26)\n\nwhile True:\n    r = urequests.post('http://192.168.4.1/dial', data=str(dial.read_u16()))\n    print('Posted:', r.status_code)\n    r.close()\n    time.sleep(2)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "eth",
+          "definitionId": "w5500-ethernet",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 118,
+              "y": 0,
+              "z": 27
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn19"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v3-j25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "dial-j30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i43"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "eth-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "eth",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "eth-v5",
+          "from": {
+            "type": "pin",
+            "componentId": "eth",
+            "pinId": "v5"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "eth-miso",
+          "from": {
+            "type": "pin",
+            "componentId": "eth",
+            "pinId": "miso"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "eth-mosi",
+          "from": {
+            "type": "pin",
+            "componentId": "eth",
+            "pinId": "mosi"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "eth-cs",
+          "from": {
+            "type": "pin",
+            "componentId": "eth",
+            "pinId": "cs"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "eth-sck",
+          "from": {
+            "type": "pin",
+            "componentId": "eth",
+            "pinId": "sck"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j37"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-dial",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "w5500-ethernet"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spi-not-wired",
+            "a": {
+              "part": {
+                "kind": "w5500-ethernet"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-dial",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dial-not-wired",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP26"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "j42",
+            "2": "j44",
+            "wiper": "j43"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-module",
+            "part": {
+              "kind": "w5500-ethernet"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "spi-not-wired",
+            "a": {
+              "part": {
+                "kind": "w5500-ethernet"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-dial",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "dial-not-wired",
+            "a": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP26"
+            }
+          },
+          {
+            "type": "networkPosted",
+            "reason": "no-post",
+            "path": "/dial"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["dhcp"],
+  "programs": {
+    "pico": {
+      "python": "from machine import SPI, Pin, ADC\nfrom wiznet5k import WIZNET5K\nimport urequests\nimport time\n\n# A W5500 on SPI0 (CS GP17, RST GP20) gives a board with no Wi-Fi a network.\nnic = WIZNET5K(SPI(0), Pin(17), Pin(20))\nnic.active(True)\nnic.ifconfig('dhcp')\nprint('My address:', nic.ifconfig()[0])\ndial = ADC(26)\n\nwhile True:\n    r = urequests.post('http://192.168.4.1/dial', data=str(dial.read_u16()))\n    print('Posted:', r.status_code)\n    r.close()\n    time.sleep(2)\n",
+      "c": "#include <SPI.h>\n#include <Ethernet.h>\n\n// A W5500 on SPI (CS GP17) gives a board with no Wi-Fi a network.\nbyte mac[] = {0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED};\nEthernetClient client;\n\nvoid setup() {\n  Serial.begin(115200);\n  Ethernet.init(17);\n  if (Ethernet.begin(mac, 10000) == 0) {\n    Serial.println(\"No address: check the module and its cable\");\n    while (true) delay(1);\n  }\n  Serial.print(\"My address: \");\n  Serial.println(Ethernet.localIP());\n}\n\nvoid loop() {\n  if (client.connect(\"192.168.4.1\", 80)) {\n    String reading = String(analogRead(A0));\n    client.println(\"POST /dial HTTP/1.1\");\n    client.print(\"Content-Length: \");\n    client.println(reading.length());\n    client.println();\n    client.print(reading);\n    delay(100);\n    Serial.println(\"Posted: \" + client.readStringUntil('\\n'));\n    client.stop();\n  }\n  delay(2000);\n}\n"
+    }
+  }
+}

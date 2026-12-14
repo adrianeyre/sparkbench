@@ -1,0 +1,414 @@
+{
+  "id": "pico-weather-screen",
+  "order": 113,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "e36"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "e37"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "e38"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "e39"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "e40"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "e41"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "e42"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "e43"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "e44"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "e45"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "e46"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "e47"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "e48"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "e49"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "j30"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "j31"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "j32"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "j33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "j34"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "j35"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "j37"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "j38"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "j39"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "j40"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "j41"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "j42"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "j43"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "j44"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "j45"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "j46"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "j47"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "j48"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "j49"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "# Reads the DHT22 every two seconds and shows it on the OLED screen.\nfrom machine import Pin, I2C\nimport dht\nimport ssd1306\nimport time\n\nsensor = dht.DHT22(Pin(15))\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\n\nwhile True:\n    sensor.measure()\n    screen.fill(0)\n    screen.text(\"Weather\", 0, 0)\n    screen.text(\"Temp \" + str(sensor.temperature()) + \" C\", 0, 24)\n    screen.text(\"Humidity \" + str(sensor.humidity()) + \" %\", 0, 40)\n    screen.show()\n    time.sleep(2)\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dht22",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a10",
+            "data": "a11",
+            "nc": "a12",
+            "gnd": "a13"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b10",
+          "to": "f34"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b11",
+          "to": "a49"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b13",
+          "to": "a32"
+        }
+      ]
+    },
+    {
+      "id": "add-screen",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "screen-not-wired",
+            "a": {
+              "part": {
+                "kind": "oled-screen"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "oled-screen",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a20",
+            "vcc": "a21",
+            "scl": "a22",
+            "sda": "a23"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b20",
+          "to": "a37"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b21",
+          "to": "g34"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b22",
+          "to": "a36"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b23",
+          "to": "a35"
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "screenShows",
+        "reason": "screen-blank",
+        "text": "Temp 20.0 C",
+        "part": {
+          "kind": "oled-screen"
+        }
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["one-wire", "i2c"]
+}

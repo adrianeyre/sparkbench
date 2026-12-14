@@ -1,0 +1,614 @@
+{
+  "id": "latching-alarm-with-an-scr",
+  "order": 383,
+  "topic": "thyristors-and-power-switching",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "trigger",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e27"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f27"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "gate-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "gate-cathode",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "alarm-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a25"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "alarm",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a31"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a32"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp19"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "trigger-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "anode-d32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn27"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "alarm-a-d31",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d31"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d29"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "gate-e36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-scr",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-scr",
+            "part": {
+              "kind": "c106-scr"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "anode-not-to-led",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "anode"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gate-not-to-resistors",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "gate"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 990,
+                    "max": 1010
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "alarm-on-too-soon",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "c106-scr",
+          "boardId": "bb",
+          "pins": {
+            "cathode": "a34",
+            "anode": "a35",
+            "gate": "a36"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "trigger",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-scr",
+            "part": {
+              "kind": "c106-scr"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "anode-not-to-led",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "anode"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gate-not-to-resistors",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "gate"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 990,
+                    "max": 1010
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "alarm-current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.008
+            },
+            "tooLow": "alarm-off"
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-reset",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-scr",
+            "part": {
+              "kind": "c106-scr"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "cathode-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "cathode"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "anode-not-to-led",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "anode"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gate-not-to-resistors",
+            "a": {
+              "part": {
+                "kind": "c106-scr"
+              },
+              "pin": "gate"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 990,
+                    "max": 1010
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "reset-not-across",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "reset-not-across",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "c106-scr"
+                  },
+                  "pin": "anode"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "reset-not-across",
+                "a": {
+                  "part": {
+                    "kind": "push-button"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "c106-scr"
+                  },
+                  "pin": "anode"
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "alarm-still-on",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "push-button",
+          "boardId": "bb",
+          "pins": {
+            "1": "e32",
+            "2": "e34",
+            "1b": "f32",
+            "2b": "f34"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["latch"]
+}

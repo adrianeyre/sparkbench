@@ -1,0 +1,815 @@
+{
+  "id": "door-for-the-right-card",
+  "order": 149,
+  "topic": "sensors",
+  "requires": ["missions/log-the-temperature"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "esp32-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "EN": {
+                "type": "hole",
+                "holeId": "j47"
+              },
+              "VP": {
+                "type": "hole",
+                "holeId": "j46"
+              },
+              "VN": {
+                "type": "hole",
+                "holeId": "j45"
+              },
+              "D34": {
+                "type": "hole",
+                "holeId": "j44"
+              },
+              "D35": {
+                "type": "hole",
+                "holeId": "j43"
+              },
+              "D32": {
+                "type": "hole",
+                "holeId": "j42"
+              },
+              "D33": {
+                "type": "hole",
+                "holeId": "j41"
+              },
+              "D25": {
+                "type": "hole",
+                "holeId": "j40"
+              },
+              "D26": {
+                "type": "hole",
+                "holeId": "j39"
+              },
+              "D27": {
+                "type": "hole",
+                "holeId": "j38"
+              },
+              "D14": {
+                "type": "hole",
+                "holeId": "j37"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "j36"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "j35"
+              },
+              "D13": {
+                "type": "hole",
+                "holeId": "j34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "j33"
+              },
+              "D23": {
+                "type": "hole",
+                "holeId": "b47"
+              },
+              "D22": {
+                "type": "hole",
+                "holeId": "b46"
+              },
+              "TX0": {
+                "type": "hole",
+                "holeId": "b45"
+              },
+              "RX0": {
+                "type": "hole",
+                "holeId": "b44"
+              },
+              "D21": {
+                "type": "hole",
+                "holeId": "b43"
+              },
+              "D19": {
+                "type": "hole",
+                "holeId": "b42"
+              },
+              "D18": {
+                "type": "hole",
+                "holeId": "b41"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "b40"
+              },
+              "TX2": {
+                "type": "hole",
+                "holeId": "b39"
+              },
+              "RX2": {
+                "type": "hole",
+                "holeId": "b38"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "b37"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "b36"
+              },
+              "D15": {
+                "type": "hole",
+                "holeId": "b35"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "b34"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "b33"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <SPI.h>\n#include <MFRC522.h>\n\n// An RC522 reader on the ESP32's SPI: SDA (chip select) on GPIO 5, RST on GPIO 22.\nMFRC522 rfid(5, 22);\n// The card that opens the door.\nbyte allowed[4] = {0x93, 0x4A, 0x2C, 0x1B};\nconst int GREEN = 2;\nconst int RED = 4;\n\nvoid setup() {\n  Serial.begin(115200);\n  SPI.begin();\n  rfid.PCD_Init();\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  Serial.println(\"Hold a card to the reader\");\n}\n\nvoid loop() {\n  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) {\n    delay(50);\n    return;\n  }\n  bool match = rfid.uid.size == 4;\n  Serial.print(\"UID:\");\n  for (byte i = 0; i < rfid.uid.size; i++) {\n    if (rfid.uid.uidByte[i] < 0x10) {\n      Serial.print(\" 0\");\n    } else {\n      Serial.print(\" \");\n    }\n    Serial.print(rfid.uid.uidByte[i], HEX);\n    if (i < 4 && rfid.uid.uidByte[i] != allowed[i]) match = false;\n  }\n  Serial.println();\n  Serial.println(match ? \"Door open\" : \"Access denied\");\n  digitalWrite(GREEN, match);\n  digitalWrite(RED, !match);\n  rfid.PICC_HaltA();\n  delay(1000);\n  digitalWrite(GREEN, LOW);\n  digitalWrite(RED, LOW);\n}\n"
+        },
+        {
+          "id": "green-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f21"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "green",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "f18"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "f19"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        },
+        {
+          "id": "red-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h22"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "red",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "j20"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "j19"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "cs-c18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sck-c19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "mosi-e20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "miso-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "minus-h19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn13"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-d23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rst-e24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "v33-d25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "denied-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f26"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "open-a36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j25"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "green-a-h18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h21"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "red-a-g20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g22"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-reader",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-reader",
+            "part": {
+              "kind": "rfid-rc522"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-powered",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-powered",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D23"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-no-reset",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "rst"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D22"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "reader-silent",
+            "text": "93 4A 2C 1B",
+            "part": {
+              "kind": "esp32-board"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "door-shut",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "rfid-rc522",
+          "boardId": "bb",
+          "pins": {
+            "sda": "a18",
+            "sck": "a19",
+            "mosi": "a20",
+            "miso": "a21",
+            "irq": "a22",
+            "gnd": "a23",
+            "rst": "a24",
+            "vcc": "a25"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "wrong-tag",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-reader",
+            "part": {
+              "kind": "rfid-rc522"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-powered",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-powered",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D23"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "reader-no-reset",
+            "a": {
+              "part": {
+                "kind": "rfid-rc522"
+              },
+              "pin": "rst"
+            },
+            "b": {
+              "part": {
+                "kind": "esp32-board"
+              },
+              "pin": "D22"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "fob-not-denied",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["red"]
+                }
+              }
+            },
+            "band": {
+              "min": 0.003
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "fob-opened",
+            "part": {
+              "kind": "led",
+              "settings": {
+                "colour": {
+                  "oneOf": ["green"]
+                }
+              }
+            },
+            "band": {
+              "max": 0.0005
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["no-battery", "memory"]
+}

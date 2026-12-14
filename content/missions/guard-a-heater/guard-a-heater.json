@@ -1,0 +1,105 @@
+{
+  "id": "guard-a-heater",
+  "order": 1028,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "heater",
+          "definitionId": "appliance",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "power": 2000, "kind": "heater", "fault": "none" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "heater", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "heater", "pinId": "E" },
+          "to": { "type": "pin", "componentId": "mains", "pinId": "E" },
+          "bendPoints": [],
+          "colour": "#9acd32"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "wire-the-mcb",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "mcb-in",
+            "a": { "part": { "kind": "mcb" }, "pin": "in" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mcb-out",
+            "a": { "part": { "kind": "mcb" }, "pin": "out" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "pick-a-rating",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "mcb-in",
+            "a": { "part": { "kind": "mcb" }, "pin": "in" },
+            "b": { "supply": "+" }
+          },
+          {
+            "type": "sameNet",
+            "reason": "mcb-out",
+            "a": { "part": { "kind": "mcb" }, "pin": "out" },
+            "b": { "part": { "kind": "appliance" }, "pin": "L" }
+          },
+          {
+            "type": "exists",
+            "reason": "rating-low",
+            "part": { "kind": "mcb", "settings": { "rating": { "min": 10 } } },
+            "count": 1
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "heater-cold",
+            "part": { "kind": "mcb" },
+            "band": { "min": 8 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["mcb-curve"],
+  "requires": []
+}

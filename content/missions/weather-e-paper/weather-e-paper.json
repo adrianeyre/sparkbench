@@ -1,0 +1,884 @@
+{
+  "id": "weather-e-paper",
+  "order": 142,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "h60"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "h59"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "h58"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "h57"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "h56"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "h55"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "h54"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "h53"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "h52"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "h51"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "h50"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "h49"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "h48"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "h47"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "h46"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "h45"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "h44"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "c60"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "c59"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "c58"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "c57"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c56"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "c55"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "c54"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "c53"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "c52"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "c51"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "c41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "from machine import Pin, SPI\nimport epaper, dht, time\n\n# A weather card: e-paper shows the reading and keeps it with no power.\nsensor = dht.DHT22(Pin(15))\nspi = SPI(0, baudrate=4000000, sck=Pin(18), mosi=Pin(19))\npaper = epaper.EPD_2in9(spi, Pin(17), Pin(20), Pin(21), Pin(22))\n\nsensor.measure()\n# 0 is black ink; 0xff (anything else) is white paper.\npaper.fill(0xff)\npaper.text('Weather', 8, 8, 0)\npaper.text('Temp ' + str(sensor.temperature()) + ' C', 8, 40, 0)\npaper.text('Damp ' + str(sensor.humidity()) + ' %', 8, 64, 0)\n# A full refresh takes about 2 seconds: BUSY stays high until it is done.\npaper.show()\npaper.sleep()\n",
+          "programLanguage": "python"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v3-d6",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d6"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a56"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-c7",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c7"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn1"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j58",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j58"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn48"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "mosi-c8",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c8"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sck-c9",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c9"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "cs-c10",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c10"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "dc-e11",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e11"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "res-e12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "busy-d13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a49"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "data-j41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dht22",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "e38",
+            "data": "e37",
+            "nc": "e36",
+            "gnd": "e35"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c6",
+          "to": "c38"
+        }
+      ]
+    },
+    {
+      "id": "add-paper",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP20"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "busy"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP22"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-powered",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-powered",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "epaper-29",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a6",
+            "gnd": "a7",
+            "mosi": "a8",
+            "sck": "a9",
+            "cs": "a10",
+            "dc": "a11",
+            "res": "a12",
+            "busy": "a13"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "data"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP15"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "dht22"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP18"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP19"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "cs"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP17"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "dc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP20"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "res"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP21"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-wired",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "busy"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP22"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-powered",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "paper-not-powered",
+            "a": {
+              "part": {
+                "kind": "epaper-29"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "paper-blank",
+            "text": "Temp 20.0 C",
+            "part": {
+              "kind": "epaper-29"
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["ink", "battery"],
+  "programs": {
+    "pico": {
+      "python": "from machine import Pin, SPI\nimport epaper, dht, time\n\n# A weather card: e-paper shows the reading and keeps it with no power.\nsensor = dht.DHT22(Pin(15))\nspi = SPI(0, baudrate=4000000, sck=Pin(18), mosi=Pin(19))\npaper = epaper.EPD_2in9(spi, Pin(17), Pin(20), Pin(21), Pin(22))\n\nsensor.measure()\n# 0 is black ink; 0xff (anything else) is white paper.\npaper.fill(0xff)\npaper.text('Weather', 8, 8, 0)\npaper.text('Temp ' + str(sensor.temperature()) + ' C', 8, 40, 0)\npaper.text('Damp ' + str(sensor.humidity()) + ' %', 8, 64, 0)\n# A full refresh takes about 2 seconds: BUSY stays high until it is done.\npaper.show()\npaper.sleep()\n",
+      "c": "#include <SPI.h>\n#include <GxEPD2_BW.h>\n#include <DHT.h>\n\n// A weather card: e-paper shows the reading and keeps it with no power.\n// CS GP17, DC GP20, RST GP21, BUSY GP22.\nGxEPD2_BW<GxEPD2_290_T94, GxEPD2_290_T94::HEIGHT> paper(GxEPD2_290_T94(17, 20, 21, 22));\nDHT sensor(15, DHT22);\n\nvoid setup() {\n  sensor.begin();\n  paper.init();\n  paper.setFullWindow();\n  paper.firstPage();\n  do {\n    paper.fillScreen(GxEPD_WHITE);\n    paper.setTextColor(GxEPD_BLACK);\n    paper.setCursor(8, 8);\n    paper.print(\"Weather\");\n    paper.setCursor(8, 40);\n    paper.print(\"Temp \");\n    paper.print(sensor.readTemperature(), 1);\n    paper.print(\" C\");\n    paper.setCursor(8, 64);\n    paper.print(\"Damp \");\n    paper.print(sensor.readHumidity(), 1);\n    paper.print(\" %\");\n  } while (paper.nextPage());\n  // A full refresh takes about 2 seconds. Then the picture stays, power or not.\n  paper.hibernate();\n}\n\nvoid loop() {}\n"
+    }
+  }
+}

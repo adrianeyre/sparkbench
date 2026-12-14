@@ -1,0 +1,408 @@
+{
+  "id": "mix-a-colour-anode",
+  "order": 260,
+  "topic": "leds-and-diodes",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-rgb",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rgb",
+            "part": {
+              "kind": "rgb-led-ca"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "common-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "common"
+            },
+            "b": {
+              "supply": "+"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "rgb-led-ca",
+          "boardId": "bb",
+          "pins": {
+            "red": "a28",
+            "common": "a29",
+            "green": "a30",
+            "blue": "a31"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "e30",
+          "to": "e36"
+        }
+      ]
+    },
+    {
+      "id": "add-red-green",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rgb",
+            "part": {
+              "kind": "rgb-led-ca"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "common-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "common"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 2
+          },
+          {
+            "type": "sameNet",
+            "reason": "red-not-joined",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "red"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "green-not-joined",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "green"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "colour-current",
+            "part": {
+              "kind": "resistor"
+            },
+            "band": {
+              "min": 0.004,
+              "max": 0.025
+            },
+            "tooLow": "colour-dark"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "d28",
+            "2": "d32"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a36",
+            "2": "a32"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-blue",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-rgb",
+            "part": {
+              "kind": "rgb-led-ca"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "common-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "common"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-resistors",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 2
+          },
+          {
+            "type": "sameNet",
+            "reason": "red-not-joined",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "red"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "green-not-joined",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "green"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-third",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "sameNet",
+            "reason": "blue-not-joined",
+            "a": {
+              "part": {
+                "kind": "rgb-led-ca"
+              },
+              "pin": "blue"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "blue-current",
+            "part": {
+              "kind": "resistor"
+            },
+            "band": {
+              "min": 0.002,
+              "max": 0.025
+            },
+            "tooLow": "blue-dark"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c31",
+            "2": "c35"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["anode-versus-cathode"]
+}

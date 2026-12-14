@@ -1,0 +1,753 @@
+{
+  "id": "mp3-jukebox",
+  "order": 186,
+  "topic": "microcontroller-boards",
+  "requires": ["missions/i2s-chime"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d36"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d37"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d38"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d39"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d40"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d44"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h39"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h40"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h41"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h42"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h43"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h44"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <SPI.h>\n#include <SD.h>\n#include <Adafruit_VS1053.h>\n\n// XRST D9, XCS D10, XDCS D8, DREQ D3 and the card's CS on D4.\nAdafruit_VS1053_FilePlayer player(9, 10, 8, 3, 4);\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!player.begin()) {\n    Serial.println(\"No VS1053\");\n    while (1) {}\n  }\n  Serial.println(\"VS1053 found\");\n  if (!SD.begin(4)) {\n    Serial.println(\"No card\");\n    while (1) {}\n  }\n  player.setVolume(10, 10);   // lower is louder\n  Serial.println(\"Playing track 1\");\n  player.playFullFile(\"/track001.mp3\");   // waits until the track ends\n  Serial.println(\"Playing track 2\");\n  player.playFullFile(\"/track002.mp3\");\n  Serial.println(\"Playing track 3\");\n  player.playFullFile(\"/track003.mp3\");\n  Serial.println(\"The end\");\n}\n\nvoid loop() {}\n"
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-b20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn11"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sck-c22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "miso-e23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i30"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "mosi-e24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i31"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "xcs-e25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i32"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "xdcs-d26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i34"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "dreq-c28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i39"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "xrst-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i33"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-a44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp37"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-decoder",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-decoder",
+            "part": {
+              "kind": "vs1053"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-powered",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-powered",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D12"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "xcs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "xdcs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "dreq"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "xrst"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-found",
+            "text": "VS1053 found"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "vs1053",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a20",
+            "gnd": "a21",
+            "sck": "a22",
+            "miso": "a23",
+            "mosi": "a24",
+            "xcs": "a25",
+            "xdcs": "a26",
+            "sdcs": "a27",
+            "dreq": "a28",
+            "xrst": "a29"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-card-select",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-decoder",
+            "part": {
+              "kind": "vs1053"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-powered",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-powered",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "sck"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "mosi"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "decoder-not-on-spi",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "miso"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D12"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "xcs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "xdcs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D8"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "dreq"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "controls-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "xrst"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "card-not-wired",
+            "a": {
+              "part": {
+                "kind": "vs1053"
+              },
+              "pin": "sdcs"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D4"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "not-playing",
+            "text": "Playing track 2"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "c27",
+          "to": "i38"
+        }
+      ]
+    }
+  ],
+  "deeper": ["what-mp3-is", "two-chip-selects"]
+}

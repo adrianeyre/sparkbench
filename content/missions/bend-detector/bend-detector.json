@@ -1,0 +1,507 @@
+{
+  "id": "bend-detector",
+  "order": 58,
+  "topic": "sensors",
+  "requires": ["missions/heat-alarm-buzzer"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c32"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 4700
+          }
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e31"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f32"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f28"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a28"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a29"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "green"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "led-a-e28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g28"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "collector-c29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn26"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sense-b36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "plus-j32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp26"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-flex",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flex",
+            "part": {
+              "kind": "flex-sensor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "flex-not-to-plus",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "flex-not-to-plus",
+                "a": {
+                  "part": {
+                    "kind": "flex-sensor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "supply": "+"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "flex-not-to-plus",
+                "a": {
+                  "part": {
+                    "kind": "flex-sensor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "supply": "+"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "flex-sensor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a33",
+            "2": "a35"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-transistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-flex",
+            "part": {
+              "kind": "flex-sensor"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "any",
+            "reason": "flex-not-to-plus",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "flex-not-to-plus",
+                "a": {
+                  "part": {
+                    "kind": "flex-sensor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "supply": "+"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "flex-not-to-plus",
+                "a": {
+                  "part": {
+                    "kind": "flex-sensor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "supply": "+"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-transistor",
+            "part": {
+              "kind": "npn-transistor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "emitter-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "emitter"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "collector-not-to-led",
+            "a": {
+              "part": {
+                "kind": "npn-transistor"
+              },
+              "pin": "collector"
+            },
+            "b": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "cathode"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-on-when-bent",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "max": 0.001
+            }
+          },
+          {
+            "type": "any",
+            "reason": "base-not-on-divider",
+            "checks": [
+              {
+                "type": "series",
+                "reason": "base-not-on-divider",
+                "parts": [
+                  {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 900,
+                        "max": 1100
+                      }
+                    }
+                  }
+                ],
+                "from": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "to": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 4000,
+                        "max": 5000
+                      }
+                    }
+                  },
+                  "pin": "1"
+                }
+              },
+              {
+                "type": "series",
+                "reason": "base-not-on-divider",
+                "parts": [
+                  {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 900,
+                        "max": 1100
+                      }
+                    }
+                  }
+                ],
+                "from": {
+                  "part": {
+                    "kind": "npn-transistor"
+                  },
+                  "pin": "base"
+                },
+                "to": {
+                  "part": {
+                    "kind": "resistor",
+                    "settings": {
+                      "resistance": {
+                        "min": 4000,
+                        "max": 5000
+                      }
+                    }
+                  },
+                  "pin": "2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "npn-transistor",
+          "boardId": "bb",
+          "pins": {
+            "emitter": "a32",
+            "base": "a31",
+            "collector": "a30"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["how-much-bend"]
+}

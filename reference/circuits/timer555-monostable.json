@@ -1,0 +1,191 @@
+{
+  "name": "timer555-monostable",
+  "description": "NE555 monostable on 5 V: R = 10 kΩ, C = 10 µF (1.1·R·C = 110 ms), triggered by a 5 ms low pulse at 0.995 s",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "Vcc",
+        "kind": "voltageSource",
+        "nodes": ["vcc", "0"],
+        "voltage": 5
+      },
+      {
+        "id": "Vtrig",
+        "kind": "voltageSource",
+        "nodes": ["trig", "0"],
+        "voltage": 5,
+        "waveform": {
+          "shape": "square",
+          "frequency": 1,
+          "amplitude": 2.5,
+          "offset": 2.5,
+          "duty": 0.995
+        }
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["vcc", "cap"],
+        "resistance": 10000
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "nodes": ["cap", "0"],
+        "capacitance": 0.00001
+      },
+      {
+        "id": "Rload",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 10000
+      },
+      {
+        "id": "U1/divider1",
+        "component": "U1",
+        "nodes": ["vcc", "U1:5"],
+        "kind": "resistor",
+        "resistance": 5000
+      },
+      {
+        "id": "U1/divider2",
+        "component": "U1",
+        "nodes": ["U1:5", "U1#low"],
+        "kind": "resistor",
+        "resistance": 5000
+      },
+      {
+        "id": "U1/divider3",
+        "component": "U1",
+        "nodes": ["U1#low", "0"],
+        "kind": "resistor",
+        "resistance": 5000
+      },
+      {
+        "id": "U1/resetPullUp",
+        "component": "U1",
+        "nodes": ["U1:4", "vcc"],
+        "kind": "resistor",
+        "resistance": 100000
+      },
+      {
+        "id": "U1/control:out#r",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:out#i",
+        "component": "U1",
+        "kind": "currentSource",
+        "nodes": ["0", "out"],
+        "current": 0
+      },
+      {
+        "id": "U1/control:discharge",
+        "component": "U1",
+        "kind": "switch",
+        "nodes": ["cap", "0"],
+        "closed": false
+      },
+      {
+        "id": "U1/control:leak:8",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["vcc", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:leak:6",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["cap", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:leak:5",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:5", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:leak:2",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["trig", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:leak:internal-low",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1#low", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:leak:4",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["U1:4", "0"],
+        "resistance": 1000000000
+      },
+      {
+        "id": "U1/control:leak:3",
+        "component": "U1",
+        "kind": "resistor",
+        "nodes": ["out", "0"],
+        "resistance": 1000000000
+      }
+    ],
+    "digital": [
+      {
+        "id": "U1/control",
+        "component": "U1",
+        "logic": "timer555",
+        "vcc": "vcc",
+        "gnd": "0",
+        "inputs": {
+          "threshold": {
+            "node": "cap",
+            "against": "U1:5"
+          },
+          "trigger": {
+            "node": "trig",
+            "against": "U1#low",
+            "inverted": true
+          },
+          "reset": {
+            "node": "U1:4"
+          }
+        },
+        "outputs": {
+          "out": {
+            "type": "pushPull",
+            "resistor": "U1/control:out#r",
+            "source": "U1/control:out#i"
+          },
+          "discharge": {
+            "type": "openDrain",
+            "switch": "U1/control:discharge"
+          }
+        },
+        "propagationDelay": 1e-7,
+        "outputResistance": 10
+      }
+    ]
+  },
+  "tran": {
+    "stop": 1.2,
+    "sampleInterval": 0.0002,
+    "nodes": ["out", "cap"]
+  },
+  "compare": {
+    "type": "timing",
+    "node": "out",
+    "threshold": 2.5,
+    "tolerance": 0.02
+  }
+}

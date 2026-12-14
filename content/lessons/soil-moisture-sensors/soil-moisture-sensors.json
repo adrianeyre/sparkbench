@@ -1,0 +1,155 @@
+{
+  "id": "soil-moisture-sensors",
+  "order": 7,
+  "topic": "sensors",
+  "requires": [],
+  "deeper": ["corrosion"],
+  "related": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 5,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": { "type": "hole", "holeId": "tp1" },
+              "negative": { "type": "hole", "holeId": "tn1" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "voltage": 9 }
+        },
+        {
+          "id": "pull-up",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "f28" },
+              "2": { "type": "hole", "holeId": "f32" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "resistance": 47000 }
+        },
+        {
+          "id": "probe",
+          "definitionId": "soil-moisture-sensor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "f34" },
+              "2": { "type": "hole", "holeId": "f36" }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "transistor",
+          "definitionId": "npn-transistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "emitter": { "type": "hole", "holeId": "h33" },
+              "base": { "type": "hole", "holeId": "h32" },
+              "collector": { "type": "hole", "holeId": "h31" }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        },
+        {
+          "id": "resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": { "type": "hole", "holeId": "d32" },
+              "2": { "type": "hole", "holeId": "d28" }
+            }
+          },
+          "rotation": 180,
+          "settings": { "resistance": 470 }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": { "type": "hole", "holeId": "a28" },
+              "cathode": { "type": "hole", "holeId": "a29" }
+            }
+          },
+          "rotation": 0,
+          "settings": { "colour": "red" }
+        }
+      ],
+      "wires": [
+        {
+          "id": "collector-e29",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "e29" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "j31" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-j28",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j28" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tp23" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "a32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp26" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "base-i32",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "i32" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "i34" },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-j33",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j33" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn27" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j36",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "j36" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "tn30" },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": { "type": "hole", "boardId": "bb", "holeId": "tp50" },
+          "to": { "type": "hole", "boardId": "bb", "holeId": "bp50" },
+          "bendPoints": [],
+          "colour": "#d62828"
+        }
+      ]
+    }
+  }
+}

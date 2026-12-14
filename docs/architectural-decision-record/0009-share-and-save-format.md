@@ -1,0 +1,3 @@
+# Share links in the URL fragment; versioned format; IndexedDB saves
+
+A shared circuit is the circuit JSON, compressed with the browser's built-in `CompressionStream('deflate-raw')` and made URL-safe with base64url, and placed in the URL **fragment** (`#c=…`). Fragments are never sent to the server, so the link is private data. Every serialised circuit (share link, JSON export, local save) carries a format version and is migrated forward step by step on load. Imported data is validated before use. Named saves and progress are stored in IndexedDB, and localStorage is used only for small settings. Large circuits that would make URLs too long fall back to JSON file export.

@@ -1,0 +1,711 @@
+{
+  "id": "fan-speed-by-temperature",
+  "order": 408,
+  "topic": "sensors",
+  "requires": ["missions/barrier-gate"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c48"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c49"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c50"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c51"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c52"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g47"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g48"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g49"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g50"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g51"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g52"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// The thermistor is the top of a divider with 10 k: warmer reads higher.\nconst int FAN = 9;\n\nfloat temperature() {\n  // About 512 at 25 C, and about 11 more for each degree warmer.\n  int reading = analogRead(A0);\n  return 25.0 + (reading - 512) / 11.0;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float t = temperature();\n  // 25 C or less: slow. 30 C or more: flat out.\n  int duty = constrain(map(t, 25, 30, 0, 255), 0, 255);\n  analogWrite(FAN, duty);\n  Serial.print(t);\n  Serial.print(\" C  fan \");\n  Serial.println(duty);\n  delay(500);\n}\n"
+        },
+        {
+          "id": "sense-bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c16"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c12"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-e12",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e12"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-g19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn22"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a51",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a51"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn42"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-d13",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d13"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-g18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp8"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a52",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a52"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp43"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pwm-e15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i41"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "sense-a41",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d34"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "sense-e34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e16"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "logic-a49",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d32"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-thermistor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-thermistor",
+            "part": {
+              "kind": "thermistor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "thermistor-not-on-a0",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "thermistor-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "thermistor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "thermistor-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "thermistor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-temperature",
+            "text": " C  fan"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "thermistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c32",
+            "2": "c34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-fan",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-thermistor",
+            "part": {
+              "kind": "thermistor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "thermistor-not-on-a0",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "thermistor-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "thermistor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "thermistor-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "thermistor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-fan",
+            "part": {
+              "kind": "pc-fan-4pin"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "fan-pwm",
+            "a": {
+              "part": {
+                "kind": "pc-fan-4pin"
+              },
+              "pin": "pwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "fan-power",
+            "a": {
+              "part": {
+                "kind": "pc-fan-4pin"
+              },
+              "pin": "v12"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "fan-ground",
+            "a": {
+              "part": {
+                "kind": "pc-fan-4pin"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "pc-fan-4pin",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a12",
+            "v12": "a13",
+            "sense": "a14",
+            "pwm": "a15"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-heat",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-thermistor",
+            "part": {
+              "kind": "thermistor"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "thermistor-not-on-a0",
+            "checks": [
+              {
+                "type": "sameNet",
+                "reason": "thermistor-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "thermistor"
+                  },
+                  "pin": "2"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              },
+              {
+                "type": "sameNet",
+                "reason": "thermistor-not-on-a0",
+                "a": {
+                  "part": {
+                    "kind": "thermistor"
+                  },
+                  "pin": "1"
+                },
+                "b": {
+                  "part": {
+                    "kind": "microcontroller"
+                  },
+                  "pin": "A0"
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-fan",
+            "part": {
+              "kind": "pc-fan-4pin"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "fan-pwm",
+            "a": {
+              "part": {
+                "kind": "pc-fan-4pin"
+              },
+              "pin": "pwm"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "fan-power",
+            "a": {
+              "part": {
+                "kind": "pc-fan-4pin"
+              },
+              "pin": "v12"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "fan-ground",
+            "a": {
+              "part": {
+                "kind": "pc-fan-4pin"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "needs-heat",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "needs-heat",
+                "part": {
+                  "kind": "peltier-module"
+                }
+              },
+              {
+                "type": "exists",
+                "reason": "needs-heat",
+                "part": {
+                  "kind": "usb-heating-pad"
+                }
+              }
+            ]
+          },
+          {
+            "type": "serialContains",
+            "reason": "fan-not-faster",
+            "text": "fan 255"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "peltier-module",
+          "boardId": "bb",
+          "pins": {
+            "positive": "i19",
+            "negative": "i18"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["peltier-faces", "tach-wire"]
+}

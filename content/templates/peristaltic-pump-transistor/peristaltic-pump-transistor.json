@@ -1,0 +1,401 @@
+{
+  "id": "peristaltic-pump-transistor",
+  "order": 541,
+  "topic": "motors-and-movement",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "wall-adapter-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "c42"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "c43"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "c44"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "c45"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c46"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "c47"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "g35"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "g36"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "g37"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "g38"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "g39"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "g40"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "g41"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "g42"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "g43"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "g44"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "g45"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "g46"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "g47"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// D9 drives the TIP120's base through 1 k. The diode catches the motor's kick.\nconst int PUMP = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PUMP, OUTPUT);\n}\n\nvoid loop() {\n  Serial.println(\"Pump on\");\n  digitalWrite(PUMP, HIGH);\n  delay(3000);\n  Serial.println(\"Pump off\");\n  digitalWrite(PUMP, LOW);\n  delay(3000);\n}\n"
+        },
+        {
+          "id": "base-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "h17"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "switch",
+          "definitionId": "darlington-npn",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "base": {
+                "type": "hole",
+                "holeId": "f17"
+              },
+              "collector": {
+                "type": "hole",
+                "holeId": "f18"
+              },
+              "emitter": {
+                "type": "hole",
+                "holeId": "f19"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "pump",
+          "definitionId": "peristaltic-pump",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a17"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a18"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "flyback",
+          "definitionId": "diode-1n4007",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "c18"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "c22"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp4"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-d22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp27"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-a47",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a47"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp39"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "low-e18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i18"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-j19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn15"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a46",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a46"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn38"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "drive-i36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i21"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  }
+}

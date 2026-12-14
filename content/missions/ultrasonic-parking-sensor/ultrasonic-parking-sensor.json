@@ -1,0 +1,270 @@
+{
+  "id": "ultrasonic-parking-sensor",
+  "order": 109,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "mega",
+          "definitionId": "mega-board",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": -43.18,
+              "y": 0,
+              "z": -71.12
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "void setup() {\n  pinMode(9, OUTPUT);\n  pinMode(10, INPUT);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(9, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(9, LOW);\n  long echo = pulseIn(10, HIGH);\n  long cm = echo / 58;\n  if (cm < 30) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n  delay(60);\n}\n",
+          "valueChips": [
+            {
+              "id": "distance",
+              "kind": "number",
+              "label": "distance",
+              "match": {
+                "before": "cm < "
+              },
+              "unit": "centimetres",
+              "min": 5,
+              "max": 200,
+              "componentId": "sonar"
+            }
+          ]
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "sensor-not-wired",
+            "a": {
+              "part": {
+                "kind": "ultrasonic-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "mega-board"
+              },
+              "pin": "GND"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ultrasonic-sensor",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "c10",
+            "trig": "c11",
+            "echo": "c12",
+            "gnd": "c13"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b10",
+          "definitionId": "mega-board",
+          "pin": "5V"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b11",
+          "definitionId": "mega-board",
+          "pin": "D9"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b12",
+          "definitionId": "mega-board",
+          "pin": "D10"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "b13",
+          "definitionId": "mega-board",
+          "pin": "GND"
+        }
+      ]
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "series",
+        "reason": "led-not-wired",
+        "parts": [
+          {
+            "kind": "resistor"
+          },
+          {
+            "kind": "led"
+          }
+        ],
+        "from": {
+          "part": {
+            "kind": "mega-board"
+          },
+          "pin": "D13"
+        },
+        "to": {
+          "part": {
+            "kind": "mega-board"
+          },
+          "pin": "GND"
+        }
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f20",
+            "2": "f24"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "j24",
+            "cathode": "j25"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "j20",
+          "definitionId": "mega-board",
+          "pin": "D13"
+        },
+        {
+          "type": "headerWire",
+          "boardId": "bb",
+          "from": "i25",
+          "definitionId": "mega-board",
+          "pin": "GND_2"
+        }
+      ]
+    },
+    {
+      "id": "come-close",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "bring-it-close",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "min": 0.002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    },
+    {
+      "id": "move-away",
+      "check": {
+        "type": "measure",
+        "quantity": "current",
+        "reason": "move-it-away",
+        "part": {
+          "kind": "led"
+        },
+        "band": {
+          "max": 0.0002
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["echo"]
+}

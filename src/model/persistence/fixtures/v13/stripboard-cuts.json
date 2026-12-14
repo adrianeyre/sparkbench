@@ -1,0 +1,119 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 13,
+  "circuit": {
+    "boards": [
+      {
+        "id": "sb",
+        "kind": "stripboard",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": 0
+      },
+      {
+        "id": "half",
+        "kind": "half-size-breadboard",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -90
+        },
+        "rotation": 0
+      },
+      {
+        "id": "mini",
+        "kind": "mini-breadboard",
+        "position": {
+          "x": 80,
+          "y": 0,
+          "z": -90
+        },
+        "rotation": 0
+      }
+    ],
+    "components": [
+      {
+        "id": "resistor-1",
+        "definitionId": "resistor",
+        "placement": {
+          "type": "board",
+          "boardId": "sb",
+          "pins": {
+            "1": {
+              "type": "pad",
+              "padId": "c2"
+            },
+            "2": {
+              "type": "pad",
+              "padId": "c6"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "led-1",
+        "definitionId": "led",
+        "placement": {
+          "type": "board",
+          "boardId": "sb",
+          "pins": {
+            "anode": {
+              "type": "pad",
+              "padId": "c7"
+            },
+            "cathode": {
+              "type": "pad",
+              "padId": "d7"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "colour": "red"
+        }
+      }
+    ],
+    "wires": [],
+    "joints": [
+      {
+        "id": "joint-1",
+        "componentId": "resistor-1",
+        "pinId": "1"
+      },
+      {
+        "id": "joint-2",
+        "componentId": "resistor-1",
+        "pinId": "2"
+      },
+      {
+        "id": "joint-3",
+        "componentId": "led-1",
+        "pinId": "anode"
+      },
+      {
+        "id": "joint-4",
+        "componentId": "led-1",
+        "pinId": "cathode"
+      }
+    ],
+    "cuts": [
+      {
+        "id": "cut-1",
+        "boardId": "sb",
+        "hole": "c4"
+      },
+      {
+        "id": "cut-2",
+        "boardId": "sb",
+        "hole": "c9"
+      }
+    ]
+  }
+}

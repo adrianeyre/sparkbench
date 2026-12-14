@@ -1,0 +1,168 @@
+{
+  "name": "jfet-characteristics",
+  "description": "JFETs (#271) against ngspice’s JFET: the 2N5457 and J201 at I_DSS (gate on source), the 2N5457 with its gate at −0.9 V, and self-biased through 470 Ω",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "VDD",
+        "kind": "voltageSource",
+        "nodes": ["vdd", "0"],
+        "voltage": 9
+      },
+      {
+        "id": "VGN",
+        "kind": "voltageSource",
+        "nodes": ["gn", "0"],
+        "voltage": -0.9
+      },
+      {
+        "id": "RD1",
+        "kind": "resistor",
+        "nodes": ["vdd", "d1"],
+        "resistance": 100
+      },
+      {
+        "id": "RD2",
+        "kind": "resistor",
+        "nodes": ["vdd", "d2"],
+        "resistance": 100
+      },
+      {
+        "id": "RD3",
+        "kind": "resistor",
+        "nodes": ["vdd", "d3"],
+        "resistance": 100
+      },
+      {
+        "id": "RD4",
+        "kind": "resistor",
+        "nodes": ["vdd", "d4"],
+        "resistance": 1000
+      },
+      {
+        "id": "RS4",
+        "kind": "resistor",
+        "nodes": ["s4", "0"],
+        "resistance": 470
+      },
+      {
+        "id": "Q1/j",
+        "component": "Q1",
+        "kind": "mosfet",
+        "nodes": ["d1", "0", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": -1.8,
+        "transconductance": 0.0018518518518518517,
+        "channelLengthModulation": 0.01,
+        "junction": true
+      },
+      {
+        "id": "Q1/j#gs",
+        "component": "Q1",
+        "kind": "diode",
+        "nodes": ["0", "0"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q1/j#gd",
+        "component": "Q1",
+        "kind": "diode",
+        "nodes": ["0", "d1"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q2/j",
+        "component": "Q2",
+        "kind": "mosfet",
+        "nodes": ["d2", "0", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": -0.8,
+        "transconductance": 0.0018749999999999995,
+        "channelLengthModulation": 0.01,
+        "junction": true
+      },
+      {
+        "id": "Q2/j#gs",
+        "component": "Q2",
+        "kind": "diode",
+        "nodes": ["0", "0"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q2/j#gd",
+        "component": "Q2",
+        "kind": "diode",
+        "nodes": ["0", "d2"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q3/j",
+        "component": "Q3",
+        "kind": "mosfet",
+        "nodes": ["d3", "gn", "0"],
+        "polarity": "nmos",
+        "thresholdVoltage": -1.8,
+        "transconductance": 0.0018518518518518517,
+        "channelLengthModulation": 0.01,
+        "junction": true
+      },
+      {
+        "id": "Q3/j#gs",
+        "component": "Q3",
+        "kind": "diode",
+        "nodes": ["gn", "0"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q3/j#gd",
+        "component": "Q3",
+        "kind": "diode",
+        "nodes": ["gn", "d3"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q4/j",
+        "component": "Q4",
+        "kind": "mosfet",
+        "nodes": ["d4", "0", "s4"],
+        "polarity": "nmos",
+        "thresholdVoltage": -1.8,
+        "transconductance": 0.0018518518518518517,
+        "channelLengthModulation": 0.01,
+        "junction": true
+      },
+      {
+        "id": "Q4/j#gs",
+        "component": "Q4",
+        "kind": "diode",
+        "nodes": ["0", "s4"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      },
+      {
+        "id": "Q4/j#gd",
+        "component": "Q4",
+        "kind": "diode",
+        "nodes": ["0", "d4"],
+        "saturationCurrent": 1e-14,
+        "emissionCoefficient": 1,
+        "seriesResistance": 0
+      }
+    ]
+  },
+  "op": true
+}

@@ -1,0 +1,794 @@
+{
+  "id": "camera-night-light",
+  "order": 202,
+  "topic": "sensors",
+  "requires": ["missions/i2s-sound-meter"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "pico",
+          "definitionId": "pico-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "GP0": {
+                "type": "hole",
+                "holeId": "c20"
+              },
+              "GP1": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "GP2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "GP3": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GP4": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "GP5": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "GND_2": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "GP6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "GP7": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "GP8": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "GP9": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "GND_3": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "GP10": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "GP11": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "GP12": {
+                "type": "hole",
+                "holeId": "c35"
+              },
+              "GP13": {
+                "type": "hole",
+                "holeId": "c36"
+              },
+              "GND_4": {
+                "type": "hole",
+                "holeId": "c37"
+              },
+              "GP14": {
+                "type": "hole",
+                "holeId": "c38"
+              },
+              "GP15": {
+                "type": "hole",
+                "holeId": "c39"
+              },
+              "VBUS": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "VSYS": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "GND_5": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "3V3_EN": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "ADC_VREF": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "GP28": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "AGND": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "GP27": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "GP26": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "RUN": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "GP22": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND_6": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "GP21": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "GP20": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "GP19": {
+                "type": "hole",
+                "holeId": "h35"
+              },
+              "GP18": {
+                "type": "hole",
+                "holeId": "h36"
+              },
+              "GND_7": {
+                "type": "hole",
+                "holeId": "h37"
+              },
+              "GP17": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "GP16": {
+                "type": "hole",
+                "holeId": "h39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "from machine import I2C, Pin\nimport ov7670\nimport time\n\n# An OV7670 on a Pico-style board: SIOD/SIOC on I2C0 (GP4, GP5) with\n# 4.7 kOhm pull-ups, data D0-D7 on GP6-GP13, PCLK GP14, VSYNC GP15,\n# HREF GP16 and XCLK GP17.\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\ndata = [Pin(6), Pin(7), Pin(8), Pin(9), Pin(10), Pin(11), Pin(12), Pin(13)]\ncam = ov7670.OV7670(i2c, data_pins=data, clock=Pin(14), vsync=Pin(15),\n                    href=Pin(16), mclk=Pin(17))\n# An 80 x 60 picture in YUV: every other byte is a pixel's brightness.\ncam.size = ov7670.OV7670_SIZE_DIV8\ncam.colorspace = ov7670.OV7670_COLOR_YUV\nbuf = bytearray(cam.width * cam.height * 2)\nled = Pin(18, Pin.OUT)\n\nwhile True:\n    cam.capture(buf)\n    total = 0\n    for i in range(0, len(buf), 2):\n        total += buf[i]\n    brightness = total // (cam.width * cam.height)\n    print('Brightness', brightness)\n    led.value(brightness < 60)\n    time.sleep(0.5)\n",
+          "programLanguage": "python"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "d45"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "d41"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a41"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a42"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "yellow"
+          }
+        },
+        {
+          "id": "camera",
+          "definitionId": "ov7670-camera",
+          "placement": {
+            "type": "bench",
+            "position": {
+              "x": 116,
+              "y": 0,
+              "z": -13
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-a22",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a22"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn18"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-c42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "sda-a25",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a25"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "scl-a26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "v3-j24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i40"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "dark-j36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e45"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "camera-v33",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "v33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f40"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "camera-gnd",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "gnd"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "camera-sioc",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "sioc"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j45"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "camera-siod",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "siod"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "camera-vsync",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "vsync"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a39"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "camera-href",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "href"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "camera-pclk",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "pclk"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "camera-xclk",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "xclk"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "camera-d7",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d7"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "camera-d6",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d6"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "camera-d5",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d5"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "camera-d4",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d4"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "camera-d3",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d3"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "camera-d2",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d2"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a30"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "camera-d1",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d1"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "camera-d0",
+          "from": {
+            "type": "pin",
+            "componentId": "camera",
+            "pinId": "d0"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a28"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn49"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn49"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-pullups",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-camera",
+            "part": {
+              "kind": "ov7670-camera"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "camera-not-wired",
+            "a": {
+              "part": {
+                "kind": "ov7670-camera"
+              },
+              "pin": "siod"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "camera-not-wired",
+            "a": {
+              "part": {
+                "kind": "ov7670-camera"
+              },
+              "pin": "sioc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-pullups",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-picture",
+            "text": "Brightness"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "j40",
+            "2": "j44"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "f41",
+            "2": "f45"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h40",
+          "to": "h41"
+        }
+      ]
+    },
+    {
+      "id": "go-dark",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-camera",
+            "part": {
+              "kind": "ov7670-camera"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "camera-not-wired",
+            "a": {
+              "part": {
+                "kind": "ov7670-camera"
+              },
+              "pin": "siod"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "camera-not-wired",
+            "a": {
+              "part": {
+                "kind": "ov7670-camera"
+              },
+              "pin": "sioc"
+            },
+            "b": {
+              "part": {
+                "kind": "pico-board"
+              },
+              "pin": "GP5"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-pullups",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 3
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "still-light",
+            "at": {
+              "part": {
+                "kind": "led"
+              },
+              "pin": "anode"
+            },
+            "band": {
+              "min": 1.5
+            }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["pull-ups", "pixels"],
+  "programs": {
+    "pico": {
+      "python": "from machine import I2C, Pin\nimport ov7670\nimport time\n\n# An OV7670 on a Pico-style board: SIOD/SIOC on I2C0 (GP4, GP5) with\n# 4.7 kOhm pull-ups, data D0-D7 on GP6-GP13, PCLK GP14, VSYNC GP15,\n# HREF GP16 and XCLK GP17.\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\ndata = [Pin(6), Pin(7), Pin(8), Pin(9), Pin(10), Pin(11), Pin(12), Pin(13)]\ncam = ov7670.OV7670(i2c, data_pins=data, clock=Pin(14), vsync=Pin(15),\n                    href=Pin(16), mclk=Pin(17))\n# An 80 x 60 picture in YUV: every other byte is a pixel's brightness.\ncam.size = ov7670.OV7670_SIZE_DIV8\ncam.colorspace = ov7670.OV7670_COLOR_YUV\nbuf = bytearray(cam.width * cam.height * 2)\nled = Pin(18, Pin.OUT)\n\nwhile True:\n    cam.capture(buf)\n    total = 0\n    for i in range(0, len(buf), 2):\n        total += buf[i]\n    brightness = total // (cam.width * cam.height)\n    print('Brightness', brightness)\n    led.value(brightness < 60)\n    time.sleep(0.5)\n",
+      "c": "#include <Arduino_OV767X.h>\n\n// An OV7670 camera on a Pico-style board: SIOD/SIOC on I2C (GP4, GP5) with\n// 4.7 kOhm pull-ups to 3.3 V, data D0-D7 on GP6-GP13, PCLK GP14,\n// VSYNC GP15, HREF GP16 and XCLK GP17.\n// A Program's array holds at most 16384 values: the top 100 rows of the 160 x 120 frame.\nbyte pixels[160 * 100];\nint dataPins[8] = {6, 7, 8, 9, 10, 11, 12, 13};\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(18, OUTPUT);\n  Camera.setPins(15, 16, 14, 17, dataPins);\n  if (!Camera.begin(QQVGA, GRAYSCALE, 1)) {\n    Serial.println(\"No camera: check the wiring and the pull-ups\");\n    while (1);\n  }\n}\n\nvoid loop() {\n  Camera.readFrame(pixels);\n  long total = 0;\n  for (int i = 0; i < 160 * 100; i++) {\n    total += pixels[i];\n  }\n  int brightness = total / (160 * 100);\n  Serial.print(\"Brightness \");\n  Serial.println(brightness);\n  // A night light: the LED comes on when the picture is dark.\n  digitalWrite(18, brightness < 60);\n  delay(500);\n}\n"
+    }
+  }
+}

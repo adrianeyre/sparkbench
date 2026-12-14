@@ -1,0 +1,1063 @@
+{
+  "id": "pump-room",
+  "order": 183,
+  "topic": "sensors",
+  "requires": ["missions/which-way-is-up"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d19"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d20"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d21"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d22"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d23"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h19"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h20"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h33"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <INA226.h>\n\n// The pump room: how full is the tank, how fast is the pump turning, and how much current does it take?\nINA226 meter(0x40);\nbool haveMeter = false;\nvolatile unsigned long pulses = 0;\n\nvoid count() {\n  pulses++;\n}\n\nfloat waterDistance() {\n  digitalWrite(9, LOW);\n  delayMicroseconds(5);\n  digitalWrite(9, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(9, LOW);\n  long us = pulseIn(10, HIGH, 60000);\n  return us * 0.0343 / 2;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  pinMode(9, OUTPUT);\n  pinMode(10, INPUT);\n  pinMode(2, INPUT);\n  pinMode(13, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(2), count, RISING);\n}\n\nvoid loop() {\n  float cm = waterDistance();\n  if (cm > 0) {\n    Serial.print(\"Water: \");\n    Serial.print(cm, 0);\n    Serial.println(\" cm down\");\n  }\n  // The pump's encoder wheel has 20 slots: pulses in half a second, times 2, times 60, over 20.\n  delay(500);\n  noInterrupts();\n  unsigned long n = pulses;\n  pulses = 0;\n  interrupts();\n  Serial.print(\"Pump: \");\n  Serial.print(n * 2 * 60 / 20);\n  Serial.println(\" rpm\");\n  if (!haveMeter) {\n    haveMeter = meter.begin();\n    if (haveMeter) meter.setMaxCurrentShunt(0.8, 0.1);\n  }\n  if (haveMeter) {\n    Serial.print(\"Pump current: \");\n    Serial.print(meter.getCurrent_mA(), 0);\n    Serial.println(\" mA\");\n  }\n  // The tank is nearly empty when the water is more than 150 cm down.\n  digitalWrite(13, cm > 150);\n}\n"
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f46"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f50"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "i44"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "i43"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "colour": "yellow"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "v5-b15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-c30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b38"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "trig-c16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i22"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "echo-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "minus-c18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn30"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn35"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-f43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "f43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "empty-c19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "h46"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "sda-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c44"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "scl-c27",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c43"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "plus-b33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp31"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "pulses-i29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a36"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "led-a-g44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g50"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-tank",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tank-sensor",
+            "part": {
+              "kind": "jsn-sr04t"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "tank-not-empty",
+            "at": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D13"
+            },
+            "band": {
+              "min": 3
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "jsn-sr04t",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a15",
+            "trig": "a16",
+            "echo": "a17",
+            "gnd": "a18"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-speed",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tank-sensor",
+            "part": {
+              "kind": "jsn-sr04t"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-speed-sensor",
+            "part": {
+              "kind": "speed-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speed-not-wired",
+            "a": {
+              "part": {
+                "kind": "speed-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speed-not-wired",
+            "a": {
+              "part": {
+                "kind": "speed-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speed-not-wired",
+            "a": {
+              "part": {
+                "kind": "speed-sensor"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-rpm",
+            "text": "Pump: 3"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "speed-sensor",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "c38",
+            "gnd": "c37",
+            "out": "c36"
+          },
+          "rotation": 180
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "a38",
+          "to": "b41"
+        }
+      ]
+    },
+    {
+      "id": "add-meter",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-tank-sensor",
+            "part": {
+              "kind": "jsn-sr04t"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "trig"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D9"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tank-not-wired",
+            "a": {
+              "part": {
+                "kind": "jsn-sr04t"
+              },
+              "pin": "echo"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-speed-sensor",
+            "part": {
+              "kind": "speed-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speed-not-wired",
+            "a": {
+              "part": {
+                "kind": "speed-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speed-not-wired",
+            "a": {
+              "part": {
+                "kind": "speed-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speed-not-wired",
+            "a": {
+              "part": {
+                "kind": "speed-sensor"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D2"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-meter",
+            "part": {
+              "kind": "ina226"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-not-wired",
+            "a": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-not-wired",
+            "a": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-not-wired",
+            "a": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "scl"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A5"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-not-wired",
+            "a": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "sda"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A4"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-not-in-supply",
+            "a": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "inp"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "meter-not-in-supply",
+            "a": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "inm"
+            },
+            "b": {
+              "part": {
+                "kind": "ina226"
+              },
+              "pin": "vbus"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-current",
+            "text": "Pump current"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ina226",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "a41",
+            "gnd": "a42",
+            "scl": "a43",
+            "sda": "a44",
+            "alert": "a45",
+            "vbus": "a46",
+            "inp": "a47",
+            "inm": "a48"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "led",
+          "boardId": "bb",
+          "pins": {
+            "anode": "f41",
+            "cathode": "f42"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c46",
+            "2": "c50"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "d41",
+          "to": "d47"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b46",
+          "to": "b48"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "h41",
+          "to": "e50"
+        }
+      ]
+    }
+  ],
+  "deeper": ["waterproof", "encoder-wheel", "shunt"]
+}

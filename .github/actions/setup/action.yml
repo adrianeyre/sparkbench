@@ -1,0 +1,37 @@
+name: Set up Node and pnpm
+description: Installs Node from .nvmrc, pnpm via corepack (version from packageManager), restores the pnpm store cache and installs dependencies.
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+
+    # Node 25+ no longer ships corepack, so install a pinned version first.
+    - name: Enable pnpm via corepack
+      shell: bash
+      env:
+        # renovate: datasource=npm depName=corepack
+        COREPACK_VERSION: 0.37.0
+      run: |
+        npm install --global "corepack@${COREPACK_VERSION}"
+        corepack enable
+        pnpm --version
+
+    - name: Find the pnpm store
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache the pnpm store
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

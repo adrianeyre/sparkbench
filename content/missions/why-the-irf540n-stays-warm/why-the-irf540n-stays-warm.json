@@ -1,0 +1,474 @@
+{
+  "id": "why-the-irf540n-stays-warm",
+  "order": 380,
+  "topic": "transistors",
+  "requires": ["missions/switch-a-motor-with-a-logic-level-mosfet"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c40"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c36"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "bottom",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "f36"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "f40"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "solenoid",
+          "definitionId": "solenoid-12v",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "coil-diode",
+          "definitionId": "diode-1n4004",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "a44"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "a40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp17"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "plus-b40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp33"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "coil-low-b24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d37"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "coil-low-e37",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e37"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e44"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "logic-e36",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e36"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "g36"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-d38",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d38"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn31"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j40",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j40"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn33"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-mosfet",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mosfet",
+            "part": {
+              "kind": "irf540n-mosfet"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "source-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "source"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drain-not-to-coil",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "drain"
+            },
+            "b": {
+              "part": {
+                "kind": "solenoid-12v"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gate-not-to-divider",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "gate"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9900,
+                    "max": 10100
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "gate-too-high",
+            "at": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "drain"
+            },
+            "band": {
+              "min": 0.012
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "irf540n-mosfet",
+          "boardId": "bb",
+          "pins": {
+            "gate": "a36",
+            "drain": "a37",
+            "source": "a38"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "full-gate",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-mosfet",
+            "part": {
+              "kind": "irf540n-mosfet"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "source-not-to-minus",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "source"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "drain-not-to-coil",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "drain"
+            },
+            "b": {
+              "part": {
+                "kind": "solenoid-12v"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gate-not-to-divider",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "gate"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 9900,
+                    "max": 10100
+                  }
+                }
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "gate-not-to-plus",
+            "a": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "gate"
+            },
+            "b": {
+              "supply": "+"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "reason": "still-half-on",
+            "at": {
+              "part": {
+                "kind": "irf540n-mosfet"
+              },
+              "pin": "drain"
+            },
+            "band": {
+              "max": 0.01
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "j36",
+          "to": "tp30"
+        }
+      ]
+    }
+  ],
+  "deeper": ["heat", "logic-level"]
+}

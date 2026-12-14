@@ -1,0 +1,635 @@
+{
+  "id": "divider-and-dimmer",
+  "order": 4,
+  "topic": "resistors",
+  "requires": ["missions/why-resistors-matter"],
+  "tolerances": false,
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 1,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "battery",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "top",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i24"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "led-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "i38"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "led",
+          "definitionId": "led",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "anode": {
+                "type": "hole",
+                "holeId": "h38"
+              },
+              "cathode": {
+                "type": "hole",
+                "holeId": "h39"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "colour": "red"
+          }
+        }
+      ],
+      "wires": [
+        {
+          "id": "divider-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "divider-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn23"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "dimmer-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp27"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j33"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "dimmer-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "led-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn32"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "build-divider",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-second-resistor",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "resistor"
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "g24",
+            "2": "g28"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "measure-middle",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-second-resistor",
+            "part": {
+              "kind": "resistor"
+            },
+            "count": 2
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "not-in-series",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "resistor"
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "netVoltage",
+            "at": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            },
+            "band": {
+              "min": 4.3,
+              "max": 4.7
+            },
+            "reason": "middle-voltage",
+            "tooLow": "middle-too-low",
+            "tooHigh": "middle-too-high",
+            "settle": 0.005
+          }
+        ]
+      }
+    },
+    {
+      "id": "add-pot",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pot",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "pot-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "series",
+            "reason": "wiper-not-to-led",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "potentiometer",
+          "boardId": "bb",
+          "pins": {
+            "1": "g33",
+            "wiper": "g34",
+            "2": "g35"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "brighten",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pot",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "pot-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "series",
+            "reason": "wiper-not-to-led",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.01,
+              "max": 0.02
+            },
+            "reason": "led-current",
+            "tooLow": "still-dim",
+            "tooHigh": "too-bright",
+            "settle": 0.005
+          }
+        ]
+      }
+    },
+    {
+      "id": "dim",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pot",
+            "part": {
+              "kind": "potentiometer"
+            }
+          },
+          {
+            "type": "any",
+            "reason": "pot-ends",
+            "checks": [
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "checks": [
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "2"
+                    },
+                    "b": {
+                      "supply": "+"
+                    }
+                  },
+                  {
+                    "type": "sameNet",
+                    "reason": "pot-ends",
+                    "a": {
+                      "part": {
+                        "kind": "potentiometer"
+                      },
+                      "pin": "1"
+                    },
+                    "b": {
+                      "supply": "-"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "series",
+            "reason": "wiper-not-to-led",
+            "parts": [
+              {
+                "kind": "resistor"
+              },
+              {
+                "kind": "led"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "potentiometer"
+              },
+              "pin": "wiper"
+            }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "part": {
+              "kind": "led"
+            },
+            "band": {
+              "min": 0.0002,
+              "max": 0.003
+            },
+            "reason": "led-current",
+            "tooLow": "led-off",
+            "tooHigh": "still-bright",
+            "settle": 0.005
+          }
+        ]
+      }
+    }
+  ],
+  "deeper": ["divider-formula"]
+}

@@ -1,0 +1,696 @@
+{
+  "id": "heart-rate-monitor-on-a-screen",
+  "order": 187,
+  "topic": "screens-and-displays",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "d21"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "d22"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "d23"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "d24"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "d25"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "d26"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "d27"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "d28"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "d29"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "d30"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "d31"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "d32"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "d33"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "d34"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "d35"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "h21"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "h22"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "h23"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "h24"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "h25"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "h26"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "h27"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "h28"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "h29"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "h30"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "h31"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "h32"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "h33"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "h34"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "h35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\n// A heart-rate monitor: a pulse sensor on A0, an AD8232 on A1\n// (LO+ on 10, LO- on 11), and an OLED on I2C.\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nconst int THRESHOLD = 600;\nbool beat = false;\nunsigned long lastBeat = 0;\nint bpm = 0;\nunsigned long lastDraw = 0;\n\nvoid setup() {\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  pinMode(10, INPUT);\n  pinMode(11, INPUT);\n}\n\nvoid loop() {\n  int signal = analogRead(A0);\n  if (signal > THRESHOLD && !beat) {\n    beat = true;\n    unsigned long now = millis();\n    if (lastBeat > 0) {\n      bpm = 60000 / (now - lastBeat);\n    }\n    lastBeat = now;\n  }\n  if (signal < THRESHOLD - 50) {\n    beat = false;\n  }\n  // No beat for 2 seconds: no finger.\n  if (millis() - lastBeat > 2000) {\n    bpm = 0;\n  }\n  if (millis() - lastDraw > 250) {\n    lastDraw = millis();\n    oled.clearDisplay();\n    oled.setTextColor(SSD1306_WHITE);\n    oled.setCursor(0, 0);\n    if (bpm > 0) {\n      oled.print(\"BPM \");\n      oled.print(bpm);\n    } else {\n      oled.print(\"Finger on the sensor\");\n    }\n    oled.setCursor(0, 20);\n    if (digitalRead(10) == HIGH || digitalRead(11) == HIGH) {\n      oled.print(\"ECG pads off\");\n    } else {\n      oled.print(\"ECG \");\n      oled.print(analogRead(A1));\n    }\n    oled.display();\n  }\n  delay(20);\n}\n"
+        },
+        {
+          "id": "oled",
+          "definitionId": "oled-screen",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "gnd": {
+                "type": "hole",
+                "holeId": "d43"
+              },
+              "vcc": {
+                "type": "hole",
+                "holeId": "d42"
+              },
+              "scl": {
+                "type": "hole",
+                "holeId": "d41"
+              },
+              "sda": {
+                "type": "hole",
+                "holeId": "d40"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "minus-b15",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b15"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn8"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a43",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a43"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-b48",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b48"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn37"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v3-b16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b22"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "ecg-c17",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c17"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c25"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "lom-c18",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c18"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j22"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "lop-c19",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c19"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j23"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "pulse-b24",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c50"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "sda-c28",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c28"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b40"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "scl-a29",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a29"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a41"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "v5-b32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b42"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "v5-a42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d49"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "plus-a35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp29"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-pulse-sensor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pulse",
+            "part": {
+              "kind": "pulse-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pulse-not-wired",
+            "a": {
+              "part": {
+                "kind": "pulse-sensor"
+              },
+              "pin": "s"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pulse-not-wired",
+            "a": {
+              "part": {
+                "kind": "pulse-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pulse-not-wired",
+            "a": {
+              "part": {
+                "kind": "pulse-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "no-bpm",
+            "text": "BPM",
+            "part": {
+              "kind": "oled-screen"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "pulse-sensor",
+          "boardId": "bb",
+          "pins": {
+            "s": "a50",
+            "vcc": "a49",
+            "gnd": "a48"
+          },
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "add-ecg",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-pulse",
+            "part": {
+              "kind": "pulse-sensor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pulse-not-wired",
+            "a": {
+              "part": {
+                "kind": "pulse-sensor"
+              },
+              "pin": "s"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A0"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pulse-not-wired",
+            "a": {
+              "part": {
+                "kind": "pulse-sensor"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "pulse-not-wired",
+            "a": {
+              "part": {
+                "kind": "pulse-sensor"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-ad8232",
+            "part": {
+              "kind": "ad8232"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ad8232-not-wired",
+            "a": {
+              "part": {
+                "kind": "ad8232"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "3V3"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ad8232-not-wired",
+            "a": {
+              "part": {
+                "kind": "ad8232"
+              },
+              "pin": "out"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "A1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ad8232-not-wired",
+            "a": {
+              "part": {
+                "kind": "ad8232"
+              },
+              "pin": "lop"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "ad8232-not-wired",
+            "a": {
+              "part": {
+                "kind": "ad8232"
+              },
+              "pin": "lom"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D11"
+            }
+          },
+          {
+            "type": "screenShows",
+            "reason": "no-ecg",
+            "text": "ECG",
+            "part": {
+              "kind": "oled-screen"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "ad8232",
+          "boardId": "bb",
+          "pins": {
+            "gnd": "a15",
+            "vcc": "a16",
+            "out": "a17",
+            "lom": "a18",
+            "lop": "a19",
+            "sdn": "a20"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["two-ways", "bpm"]
+}

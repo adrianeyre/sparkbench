@@ -1,0 +1,186 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 13,
+  "circuit": {
+    "boards": [
+      {
+        "id": "bb",
+        "kind": "breadboard",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": 0
+      },
+      {
+        "id": "proto",
+        "kind": "prototyping-shield",
+        "position": {
+          "x": -20.32,
+          "y": 13.1,
+          "z": -101.6
+        },
+        "rotation": 90,
+        "stackedOn": "uno"
+      }
+    ],
+    "components": [
+      {
+        "id": "uno",
+        "definitionId": "uno-board",
+        "placement": {
+          "type": "bench",
+          "position": {
+            "x": -20.32,
+            "y": 0,
+            "z": -101.6
+          }
+        },
+        "rotation": 90,
+        "settings": {},
+        "program": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n"
+      },
+      {
+        "id": "r1",
+        "definitionId": "resistor",
+        "placement": {
+          "type": "board",
+          "boardId": "proto",
+          "pins": {
+            "1": {
+              "type": "hole",
+              "holeId": "a3"
+            },
+            "2": {
+              "type": "hole",
+              "holeId": "a7"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "resistance": 330
+        }
+      },
+      {
+        "id": "led1",
+        "definitionId": "led",
+        "placement": {
+          "type": "board",
+          "boardId": "proto",
+          "pins": {
+            "anode": {
+              "type": "hole",
+              "holeId": "b7"
+            },
+            "cathode": {
+              "type": "hole",
+              "holeId": "b8"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "colour": "green"
+        }
+      },
+      {
+        "id": "r2",
+        "definitionId": "resistor",
+        "placement": {
+          "type": "board",
+          "boardId": "proto",
+          "pins": {
+            "1": {
+              "type": "pad",
+              "padId": "r1c1"
+            },
+            "2": {
+              "type": "pad",
+              "padId": "r1c5"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "type": "hole",
+          "boardId": "proto",
+          "holeId": "D13"
+        },
+        "to": {
+          "type": "hole",
+          "boardId": "proto",
+          "holeId": "c3"
+        },
+        "bendPoints": [],
+        "colour": "#d62828"
+      },
+      {
+        "id": "w2",
+        "from": {
+          "type": "hole",
+          "boardId": "proto",
+          "holeId": "c8"
+        },
+        "to": {
+          "type": "hole",
+          "boardId": "proto",
+          "holeId": "GND_2"
+        },
+        "bendPoints": [],
+        "colour": "#1d1d1d"
+      },
+      {
+        "id": "w3",
+        "from": {
+          "type": "pad",
+          "boardId": "proto",
+          "padId": "r1c1"
+        },
+        "to": {
+          "type": "hole",
+          "boardId": "proto",
+          "holeId": "5V"
+        },
+        "bendPoints": [],
+        "colour": "#d62828"
+      },
+      {
+        "id": "w4",
+        "from": {
+          "type": "pad",
+          "boardId": "proto",
+          "padId": "r1c5"
+        },
+        "to": {
+          "type": "hole",
+          "boardId": "proto",
+          "holeId": "GND_3"
+        },
+        "bendPoints": [],
+        "colour": "#1d1d1d"
+      }
+    ],
+    "joints": [
+      {
+        "id": "j1",
+        "componentId": "r2",
+        "pinId": "1"
+      },
+      {
+        "id": "j2",
+        "componentId": "r2",
+        "pinId": "2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "usb-socket-light",
+  "order": 1022,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-socket",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-socket", "part": { "kind": "usb-wall-socket" } },
+              {
+                "type": "sameNet",
+                "reason": "no-socket",
+                "a": { "part": { "kind": "usb-wall-socket" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-socket",
+                "a": { "part": { "kind": "usb-wall-socket" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "add-led",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              { "type": "exists", "reason": "no-socket", "part": { "kind": "usb-wall-socket" } },
+              {
+                "type": "sameNet",
+                "reason": "no-socket",
+                "a": { "part": { "kind": "usb-wall-socket" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-socket",
+                "a": { "part": { "kind": "usb-wall-socket" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "led-dark",
+            "part": { "kind": "led" },
+            "band": { "min": 0.005 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["how-much"],
+  "requires": []
+}

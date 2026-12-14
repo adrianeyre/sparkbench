@@ -1,0 +1,135 @@
+{
+  "id": "quieten-a-doorbell",
+  "order": 1027,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        },
+        {
+          "id": "transformer",
+          "definitionId": "transformer",
+          "placement": { "type": "bench", "position": { "x": -66.76, "y": 0, "z": 95.24 } },
+          "rotation": 0,
+          "settings": { "primaryTurns": 230, "secondaryTurns": 12 }
+        },
+        {
+          "id": "bell",
+          "definitionId": "electromagnet",
+          "placement": { "type": "bench", "position": { "x": -11.14, "y": 0, "z": 92.7 } },
+          "rotation": 0,
+          "settings": { "resistance": 20 }
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "L" },
+          "to": { "type": "pin", "componentId": "transformer", "pinId": "P1" },
+          "bendPoints": [],
+          "colour": "#6b3a14"
+        },
+        {
+          "id": "w2",
+          "from": { "type": "pin", "componentId": "mains", "pinId": "N" },
+          "to": { "type": "pin", "componentId": "transformer", "pinId": "P2" },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "w3",
+          "from": { "type": "pin", "componentId": "transformer", "pinId": "S1" },
+          "to": { "type": "pin", "componentId": "bell", "pinId": "A" },
+          "bendPoints": [],
+          "colour": "#665566"
+        },
+        {
+          "id": "w4",
+          "from": { "type": "pin", "componentId": "bell", "pinId": "B" },
+          "to": { "type": "pin", "componentId": "transformer", "pinId": "S2" },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-the-capacitor",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "no-capacitor",
+            "part": {
+              "kind": "x2-safety-capacitor",
+              "settings": { "capacitance": { "min": 9e-7 } }
+            },
+            "count": 1
+          },
+          {
+            "type": "series",
+            "reason": "across-secondary",
+            "parts": [{ "kind": "x2-safety-capacitor" }],
+            "from": { "part": { "kind": "transformer" }, "pin": "S1" },
+            "to": { "part": { "kind": "transformer" }, "pin": "S2" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "run-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "no-capacitor",
+            "part": {
+              "kind": "x2-safety-capacitor",
+              "settings": { "capacitance": { "min": 9e-7 } }
+            },
+            "count": 1
+          },
+          {
+            "type": "series",
+            "reason": "across-secondary",
+            "parts": [{ "kind": "x2-safety-capacitor" }],
+            "from": { "part": { "kind": "transformer" }, "pin": "S1" },
+            "to": { "part": { "kind": "transformer" }, "pin": "S2" }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "bell-silent",
+            "part": { "kind": "electromagnet" },
+            "band": { "min": 0.3 }
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "capacitor-idle",
+            "part": { "kind": "x2-safety-capacitor" },
+            "band": { "min": 0.002, "max": 0.008 }
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["x2-rating"],
+  "requires": ["missions/fuse-a-doorbell"]
+}

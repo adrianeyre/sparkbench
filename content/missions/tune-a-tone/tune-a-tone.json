@@ -1,0 +1,478 @@
+{
+  "id": "tune-a-tone",
+  "order": 377,
+  "topic": "sound-and-music",
+  "requires": ["missions/tune-the-fm-radio"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "osc",
+          "definitionId": "schmitt-inverter",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e20"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e21"
+              },
+              "3": {
+                "type": "hole",
+                "holeId": "e22"
+              },
+              "4": {
+                "type": "hole",
+                "holeId": "e23"
+              },
+              "5": {
+                "type": "hole",
+                "holeId": "e24"
+              },
+              "6": {
+                "type": "hole",
+                "holeId": "e25"
+              },
+              "7": {
+                "type": "hole",
+                "holeId": "e26"
+              },
+              "8": {
+                "type": "hole",
+                "holeId": "f26"
+              },
+              "9": {
+                "type": "hole",
+                "holeId": "f25"
+              },
+              "10": {
+                "type": "hole",
+                "holeId": "f24"
+              },
+              "11": {
+                "type": "hole",
+                "holeId": "f23"
+              },
+              "12": {
+                "type": "hole",
+                "holeId": "f22"
+              },
+              "13": {
+                "type": "hole",
+                "holeId": "f21"
+              },
+              "14": {
+                "type": "hole",
+                "holeId": "f20"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        },
+        {
+          "id": "osc-r",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "b31"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "b35"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 10000000
+          }
+        },
+        {
+          "id": "speaker-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "c41"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "c45"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 470
+          }
+        },
+        {
+          "id": "speaker",
+          "definitionId": "speaker",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "a30"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "a26"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "osc-a-b20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a35"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "osc-a-c20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c40"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "tone-a21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a31"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "tone-d21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "d41"
+          },
+          "bendPoints": [],
+          "colour": "#88ee22"
+        },
+        {
+          "id": "minus-c26",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "c26"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn6"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j35",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j35"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn29"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-e42",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "e42"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn34"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "plus-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp16"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "spk-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b45"
+          },
+          "bendPoints": [],
+          "colour": "#f0a020"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-tuner",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-tuner",
+            "part": {
+              "kind": "tuning-capacitor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tuner-not-on-input",
+            "a": {
+              "part": {
+                "kind": "tuning-capacitor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "schmitt-inverter"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tuner-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "tuning-capacitor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "tuning-capacitor",
+          "boardId": "bb",
+          "pins": {
+            "1": "e35",
+            "2": "g35"
+          },
+          "rotation": 90
+        }
+      ]
+    },
+    {
+      "id": "add-trimmer",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "exists",
+            "reason": "needs-tuner",
+            "part": {
+              "kind": "tuning-capacitor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tuner-not-on-input",
+            "a": {
+              "part": {
+                "kind": "tuning-capacitor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "schmitt-inverter"
+              },
+              "pin": "1"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "tuner-not-on-minus",
+            "a": {
+              "part": {
+                "kind": "tuning-capacitor"
+              },
+              "pin": "2"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-trimmer",
+            "part": {
+              "kind": "trimmer-capacitor"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "trimmer-not-across",
+            "a": {
+              "part": {
+                "kind": "trimmer-capacitor"
+              },
+              "pin": "1"
+            },
+            "b": {
+              "part": {
+                "kind": "schmitt-inverter"
+              },
+              "pin": "1"
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "trimmer-capacitor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a40",
+            "2": "a42"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["radio-tuning"]
+}

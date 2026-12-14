@@ -1,0 +1,638 @@
+{
+  "id": "doorbell-that-plays-a-tune",
+  "order": 151,
+  "topic": "sound-and-music",
+  "requires": ["missions/door-alarm-mission"],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "battery",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "voltage": 9
+          }
+        },
+        {
+          "id": "board",
+          "definitionId": "microcontroller",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D13": {
+                "type": "hole",
+                "holeId": "g34"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "g33"
+              },
+              "AREF": {
+                "type": "hole",
+                "holeId": "g32"
+              },
+              "A0": {
+                "type": "hole",
+                "holeId": "g31"
+              },
+              "A1": {
+                "type": "hole",
+                "holeId": "g30"
+              },
+              "A2": {
+                "type": "hole",
+                "holeId": "g29"
+              },
+              "A3": {
+                "type": "hole",
+                "holeId": "g28"
+              },
+              "A4": {
+                "type": "hole",
+                "holeId": "g27"
+              },
+              "A5": {
+                "type": "hole",
+                "holeId": "g26"
+              },
+              "A6": {
+                "type": "hole",
+                "holeId": "g25"
+              },
+              "A7": {
+                "type": "hole",
+                "holeId": "g24"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "g23"
+              },
+              "RST": {
+                "type": "hole",
+                "holeId": "g22"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "g21"
+              },
+              "VIN": {
+                "type": "hole",
+                "holeId": "g20"
+              },
+              "D12": {
+                "type": "hole",
+                "holeId": "c34"
+              },
+              "D11": {
+                "type": "hole",
+                "holeId": "c33"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "c32"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "c31"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "c30"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "c29"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "c28"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "c27"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "c26"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "c25"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "c24"
+              },
+              "GND2": {
+                "type": "hole",
+                "holeId": "c23"
+              },
+              "RST_2": {
+                "type": "hole",
+                "holeId": "c22"
+              },
+              "D0": {
+                "type": "hole",
+                "holeId": "c21"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "c20"
+              }
+            }
+          },
+          "rotation": 180,
+          "settings": {},
+          "program": "#include <SoftwareSerial.h>\n#include <DFRobotDFPlayerMini.h>\n\n// The player's TX into D10, and D11 through 1 kOhm into its RX.\nSoftwareSerial playerSerial(10, 11);\nDFRobotDFPlayerMini player;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  playerSerial.begin(9600);\n  if (!player.begin(playerSerial)) {\n    Serial.println(\"No player: check the wiring and the card\");\n    return;\n  }\n  player.volume(20);\n  Serial.println(\"Press the doorbell\");\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    // Track 6 on the card is a ding-dong.\n    player.play(6);\n    Serial.println(\"Ding dong!\");\n    delay(1500);\n  }\n}\n"
+        },
+        {
+          "id": "rx-resistor",
+          "definitionId": "resistor",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "a47"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "a51"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "button",
+          "definitionId": "push-button",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "1": {
+                "type": "hole",
+                "holeId": "e14"
+              },
+              "2": {
+                "type": "hole",
+                "holeId": "e16"
+              },
+              "1b": {
+                "type": "hole",
+                "holeId": "f14"
+              },
+              "2b": {
+                "type": "hole",
+                "holeId": "f16"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "press-b14",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b14"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b24"
+          },
+          "bendPoints": [],
+          "colour": "#4433ee"
+        },
+        {
+          "id": "minus-a16",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a16"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn21"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-j21",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j21"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn17"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "minus-a44",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a44"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn36"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "v5-i23",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "i23"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a38"
+          },
+          "bendPoints": [],
+          "colour": "#f0f0f0"
+        },
+        {
+          "id": "plus-j20",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "j20"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp16"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "board-tx-a33",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a33"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b47"
+          },
+          "bendPoints": [],
+          "colour": "#9b30d0"
+        },
+        {
+          "id": "player-tx-a32",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a32"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "a40"
+          },
+          "bendPoints": [],
+          "colour": "#20b0c0"
+        },
+        {
+          "id": "player-rx-b39",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b39"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b51"
+          },
+          "bendPoints": [],
+          "colour": "#e060a0"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-player",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-player",
+            "part": {
+              "kind": "dfplayer-mini"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-not-powered",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-not-powered",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-serial-not-wired",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "tx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-serial-not-wired",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "rx"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "player-not-answering",
+            "text": "Press the doorbell"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "dfplayer-mini",
+          "boardId": "bb",
+          "pins": {
+            "vcc": "c38",
+            "rx": "c39",
+            "tx": "c40",
+            "dacR": "c41",
+            "dacL": "c42",
+            "spk1": "c43",
+            "gnd": "c44",
+            "spk2": "c45",
+            "busy": "h45",
+            "usbMinus": "h44",
+            "usbPlus": "h43",
+            "adkey2": "h42",
+            "adkey1": "h41",
+            "io2": "h40",
+            "gnd2": "h39",
+            "io1": "h38"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b19",
+          "to": "b43"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b15",
+          "to": "b45"
+        }
+      ]
+    },
+    {
+      "id": "add-speaker",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-player",
+            "part": {
+              "kind": "dfplayer-mini"
+            }
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-not-powered",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "vcc"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "5V"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-not-powered",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "gnd"
+            },
+            "b": {
+              "supply": "-"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-serial-not-wired",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "tx"
+            },
+            "b": {
+              "part": {
+                "kind": "microcontroller"
+              },
+              "pin": "D10"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "player-serial-not-wired",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "rx"
+            },
+            "b": {
+              "part": {
+                "kind": "resistor"
+              },
+              "pin": "2"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speaker-not-wired",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "spk1"
+            },
+            "b": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "positive"
+            }
+          },
+          {
+            "type": "sameNet",
+            "reason": "speaker-not-wired",
+            "a": {
+              "part": {
+                "kind": "dfplayer-mini"
+              },
+              "pin": "spk2"
+            },
+            "b": {
+              "part": {
+                "kind": "speaker"
+              },
+              "pin": "negative"
+            }
+          },
+          {
+            "type": "serialContains",
+            "reason": "no-ding-dong",
+            "text": "Ding dong!"
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "speaker",
+          "boardId": "bb",
+          "pins": {
+            "positive": "a19",
+            "negative": "a15"
+          },
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "deeper": ["why-the-resistor", "serial-commands"]
+}

@@ -1,0 +1,119 @@
+{
+  "format": "sparkbench-circuit",
+  "version": 12,
+  "circuit": {
+    "boards": [
+      {
+        "id": "board-1",
+        "kind": "breadboard",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": 0
+      }
+    ],
+    "components": [
+      {
+        "id": "battery-1",
+        "definitionId": "battery",
+        "placement": {
+          "type": "bench",
+          "position": {
+            "x": -80,
+            "y": 0,
+            "z": 20
+          }
+        },
+        "rotation": 90,
+        "settings": {
+          "voltage": 9
+        },
+        "label": "Main battery"
+      },
+      {
+        "id": "resistor-1",
+        "definitionId": "resistor",
+        "placement": {
+          "type": "board",
+          "boardId": "board-1",
+          "pins": {
+            "1": {
+              "type": "hole",
+              "holeId": "a10"
+            },
+            "2": {
+              "type": "hole",
+              "holeId": "a14"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "led-1",
+        "definitionId": "led",
+        "placement": {
+          "type": "board",
+          "boardId": "board-1",
+          "pins": {
+            "anode": {
+              "type": "hole",
+              "holeId": "b14"
+            },
+            "cathode": {
+              "type": "hole",
+              "holeId": "b15"
+            }
+          }
+        },
+        "rotation": 0,
+        "settings": {
+          "colour": "red"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "wire-1",
+        "from": {
+          "type": "pin",
+          "componentId": "battery-1",
+          "pinId": "positive"
+        },
+        "to": {
+          "type": "hole",
+          "boardId": "board-1",
+          "holeId": "c10"
+        },
+        "bendPoints": [
+          {
+            "x": -40,
+            "y": 5,
+            "z": 10
+          }
+        ],
+        "colour": "#d62828"
+      },
+      {
+        "id": "wire-2",
+        "from": {
+          "type": "pin",
+          "componentId": "battery-1",
+          "pinId": "negative"
+        },
+        "to": {
+          "type": "hole",
+          "boardId": "board-1",
+          "holeId": "c15"
+        },
+        "bendPoints": [],
+        "colour": "#1d3557"
+      }
+    ]
+  }
+}

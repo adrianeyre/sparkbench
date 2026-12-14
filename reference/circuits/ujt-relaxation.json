@@ -1,0 +1,113 @@
+{
+  "name": "ujt-relaxation",
+  "description": "2N2646 UJT relaxation oscillator (#272): 47 kΩ and 100 nF from 12 V, 470 Ω to B2 and 47 Ω from B1, about 225 Hz; compared by the timing of the emitter voltage",
+  "netlist": {
+    "ground": "0",
+    "elements": [
+      {
+        "id": "V1",
+        "kind": "voltageSource",
+        "nodes": ["v", "0"],
+        "voltage": 12
+      },
+      {
+        "id": "R2",
+        "kind": "resistor",
+        "nodes": ["v", "b2"],
+        "resistance": 470
+      },
+      {
+        "id": "R1",
+        "kind": "resistor",
+        "nodes": ["b1", "0"],
+        "resistance": 47
+      },
+      {
+        "id": "RE",
+        "kind": "resistor",
+        "nodes": ["v", "e"],
+        "resistance": 47000
+      },
+      {
+        "id": "CE",
+        "kind": "capacitor",
+        "nodes": ["e", "0"],
+        "capacitance": 1e-7
+      },
+      {
+        "id": "U/urb2",
+        "component": "U",
+        "nodes": ["b2", "U#un"],
+        "kind": "resistor",
+        "resistance": 2450
+      },
+      {
+        "id": "U/urb1",
+        "component": "U",
+        "nodes": ["U#un", "b1"],
+        "kind": "resistor",
+        "resistance": 4550
+      },
+      {
+        "id": "U/ure",
+        "component": "U",
+        "nodes": ["e", "U#ue"],
+        "kind": "resistor",
+        "resistance": 20
+      },
+      {
+        "id": "U/uqp",
+        "component": "U",
+        "kind": "bjt",
+        "nodes": ["U#uq", "U#un", "U#ue"],
+        "polarity": "pnp",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 1,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "U/uqn",
+        "component": "U",
+        "kind": "bjt",
+        "nodes": ["U#un", "U#uq", "b1"],
+        "polarity": "npn",
+        "saturationCurrent": 1e-14,
+        "forwardBeta": 2,
+        "reverseBeta": 0.1
+      },
+      {
+        "id": "U/urgk",
+        "component": "U",
+        "nodes": ["U#uq", "b1"],
+        "kind": "resistor",
+        "resistance": 200000
+      },
+      {
+        "id": "U/ucq",
+        "component": "U",
+        "nodes": ["U#uq", "b1"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      },
+      {
+        "id": "U/ucn",
+        "component": "U",
+        "nodes": ["U#ue", "U#un"],
+        "kind": "capacitor",
+        "capacitance": 1e-10
+      }
+    ]
+  },
+  "tran": {
+    "stop": 0.03,
+    "sampleInterval": 0.00002,
+    "nodes": ["e", "b1"]
+  },
+  "compare": {
+    "type": "timing",
+    "node": "e",
+    "threshold": 5,
+    "tolerance": 0.02
+  },
+  "spiceReltol": 0.0001
+}

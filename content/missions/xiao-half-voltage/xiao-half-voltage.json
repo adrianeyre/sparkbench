@@ -1,0 +1,187 @@
+{
+  "id": "xiao-half-voltage",
+  "order": 124,
+  "topic": "microcontroller-boards",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "xiao",
+          "definitionId": "xiao-board",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "D0": {
+                "type": "hole",
+                "holeId": "e30"
+              },
+              "D1": {
+                "type": "hole",
+                "holeId": "e31"
+              },
+              "D2": {
+                "type": "hole",
+                "holeId": "e32"
+              },
+              "D3": {
+                "type": "hole",
+                "holeId": "e33"
+              },
+              "D4": {
+                "type": "hole",
+                "holeId": "e34"
+              },
+              "D5": {
+                "type": "hole",
+                "holeId": "e35"
+              },
+              "D6": {
+                "type": "hole",
+                "holeId": "e36"
+              },
+              "5V": {
+                "type": "hole",
+                "holeId": "i30"
+              },
+              "GND": {
+                "type": "hole",
+                "holeId": "i31"
+              },
+              "3V3": {
+                "type": "hole",
+                "holeId": "i32"
+              },
+              "D10": {
+                "type": "hole",
+                "holeId": "i33"
+              },
+              "D9": {
+                "type": "hole",
+                "holeId": "i34"
+              },
+              "D8": {
+                "type": "hole",
+                "holeId": "i35"
+              },
+              "D7": {
+                "type": "hole",
+                "holeId": "i36"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {},
+          "program": "// A0 on the XIAO-style board is a DAC: 0 to 255 gives 0 V to 3.3 V.\nvoid setup() {\n  analogWrite(A0, 128);\n}\n\nvoid loop() {\n}\n"
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-load",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "series",
+            "reason": "load-not-wired",
+            "parts": [
+              {
+                "kind": "resistor"
+              }
+            ],
+            "from": {
+              "part": {
+                "kind": "xiao-board"
+              },
+              "pin": "D0"
+            },
+            "to": {
+              "part": {
+                "kind": "xiao-board"
+              },
+              "pin": "GND"
+            }
+          },
+          {
+            "type": "exists",
+            "reason": "needs-10k",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 9000,
+                  "max": 11000
+                }
+              }
+            },
+            "count": 1
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a20",
+            "2": "a24"
+          },
+          "rotation": 0
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b20",
+          "to": "b30"
+        },
+        {
+          "type": "wire",
+          "boardId": "bb",
+          "from": "b24",
+          "to": "j31"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "check": {
+        "type": "measure",
+        "quantity": "netVoltage",
+        "reason": "not-half",
+        "at": {
+          "part": {
+            "kind": "xiao-board"
+          },
+          "pin": "D0"
+        },
+        "band": {
+          "min": 1.5,
+          "max": 1.8
+        },
+        "settle": 0.1,
+        "window": 0.2
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["dac"]
+}

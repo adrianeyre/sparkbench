@@ -1,0 +1,291 @@
+{
+  "id": "watts-and-heat",
+  "order": 88,
+  "topic": "circuit-laws",
+  "requires": [],
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        {
+          "id": "bb",
+          "kind": "breadboard",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "supply",
+          "definitionId": "usb-supply",
+          "placement": {
+            "type": "board",
+            "boardId": "bb",
+            "pins": {
+              "positive": {
+                "type": "hole",
+                "holeId": "tp1"
+              },
+              "negative": {
+                "type": "hole",
+                "holeId": "tn1"
+              }
+            }
+          },
+          "rotation": 0,
+          "settings": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "plus-b30",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b30"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp25"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "minus-b34",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "b34"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn28"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        },
+        {
+          "id": "rail-plus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tp50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bp50"
+          },
+          "bendPoints": [],
+          "colour": "#d62828"
+        },
+        {
+          "id": "rail-minus",
+          "from": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "tn50"
+          },
+          "to": {
+            "type": "hole",
+            "boardId": "bb",
+            "holeId": "bn50"
+          },
+          "bendPoints": [],
+          "colour": "#1a1a1a"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "add-first",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-100",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 90,
+                  "max": 110.00000000000001
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "100-not-across",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 90,
+                    "max": 110.00000000000001
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "current-100",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 90,
+                  "max": 110.00000000000001
+                }
+              }
+            },
+            "band": {
+              "min": 0.045,
+              "max": 0.052
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "a30",
+            "2": "a34"
+          },
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "add-second",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "exists",
+            "reason": "needs-100",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 90,
+                  "max": 110.00000000000001
+                }
+              }
+            },
+            "count": 1
+          },
+          {
+            "type": "noShort",
+            "reason": "short-circuit"
+          },
+          {
+            "type": "series",
+            "reason": "100-not-across",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 90,
+                    "max": 110.00000000000001
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "exists",
+            "reason": "needs-second-100",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 90,
+                  "max": 110.00000000000001
+                }
+              }
+            },
+            "count": 2
+          },
+          {
+            "type": "parallel",
+            "reason": "not-side-by-side",
+            "parts": [
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 90,
+                    "max": 110.00000000000001
+                  }
+                }
+              },
+              {
+                "kind": "resistor",
+                "settings": {
+                  "resistance": {
+                    "min": 90,
+                    "max": 110.00000000000001
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "measure",
+            "quantity": "current",
+            "reason": "current-each",
+            "part": {
+              "kind": "resistor",
+              "settings": {
+                "resistance": {
+                  "min": 90,
+                  "max": 110.00000000000001
+                }
+              }
+            },
+            "band": {
+              "min": 0.045,
+              "max": 0.052
+            }
+          }
+        ]
+      },
+      "ghost": [
+        {
+          "type": "component",
+          "definitionId": "resistor",
+          "boardId": "bb",
+          "pins": {
+            "1": "c30",
+            "2": "c34"
+          },
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "deeper": ["p-equals-v-times-i"]
+}

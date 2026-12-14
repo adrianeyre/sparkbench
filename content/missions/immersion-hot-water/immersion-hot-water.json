@@ -1,0 +1,113 @@
+{
+  "id": "immersion-hot-water",
+  "order": 1024,
+  "topic": "household-wiring",
+  "circuit": {
+    "format": "sparkbench-circuit",
+    "version": 13,
+    "circuit": {
+      "boards": [
+        { "id": "bb", "kind": "breadboard", "position": { "x": 0, "y": 0, "z": 0 }, "rotation": 0 }
+      ],
+      "components": [
+        {
+          "id": "mains",
+          "definitionId": "mains-supply",
+          "placement": { "type": "bench", "position": { "x": -130, "y": 0, "z": 80 } },
+          "rotation": 0,
+          "settings": { "supply": "230V50Hz", "on": true }
+        }
+      ],
+      "wires": []
+    }
+  },
+  "steps": [
+    {
+      "id": "add-immersion",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "no-immersion",
+                "part": { "kind": "immersion-heater" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-immersion",
+                "a": { "part": { "kind": "immersion-heater" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-immersion",
+                "a": { "part": { "kind": "immersion-heater" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-earth",
+            "a": { "part": { "kind": "immersion-heater" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          }
+        ]
+      },
+      "ghost": []
+    },
+    {
+      "id": "heat-it",
+      "check": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "all",
+            "checks": [
+              {
+                "type": "exists",
+                "reason": "no-immersion",
+                "part": { "kind": "immersion-heater" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-immersion",
+                "a": { "part": { "kind": "immersion-heater" }, "pin": "L" },
+                "b": { "supply": "+" }
+              },
+              {
+                "type": "sameNet",
+                "reason": "no-immersion",
+                "a": { "part": { "kind": "immersion-heater" }, "pin": "N" },
+                "b": { "supply": "-" }
+              }
+            ]
+          },
+          {
+            "type": "sameNet",
+            "reason": "no-earth",
+            "a": { "part": { "kind": "immersion-heater" }, "pin": "E" },
+            "b": { "part": { "kind": "mains-supply" }, "pin": "E" }
+          },
+          {
+            "type": "measure",
+            "quantity": "temperature",
+            "reason": "not-held",
+            "part": { "kind": "immersion-heater" },
+            "band": { "min": 55, "max": 65 },
+            "settle": 25,
+            "window": 4,
+            "tooLow": "too-cold",
+            "tooHigh": "not-held"
+          }
+        ]
+      },
+      "ghost": []
+    }
+  ],
+  "deeper": ["two-stats"],
+  "requires": ["missions/contactor-heater-control"]
+}
