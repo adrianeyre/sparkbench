@@ -27,7 +27,7 @@ export const releaseOptions = JSON.parse(
 /**
  * The release semantic-release would make of the repository at `cwd`, or
  * `undefined` when there is nothing to release. While it runs, Git's every
- * use of the `origin` address (semantic-release's fetches, and its `git
+ * use of the `origin` address (with or without '.git') (semantic-release's fetches, and its `git
  * push --dry-run` to check it may push) goes to `cwd` itself instead, so no
  * credential is needed; the address still names the repository in the
  * notes' links. The redirection is in the clone's own Git configuration,
@@ -45,7 +45,12 @@ export async function planRelease({
     execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   const origin = git('remote', 'get-url', 'origin');
   const redirect = `url.${cwd}`;
-  git('config', '--local', `${redirect}.insteadOf`, origin);
+  // Both spellings of the address: a checkout's has no '.git', while package.json's
+  // (which semantic-release uses) has. Git picks the longest matching prefix, so
+  // without the '.git' form 'repo.git' would become '<clone>.git', which does not exist.
+  const bare = origin.replace(/\.git$/, '');
+  for (const address of [bare, `${bare}.git`])
+    git('config', '--local', '--add', `${redirect}.insteadOf`, address);
   try {
     const result = await semanticRelease({ ...releaseOptions, dryRun: true }, { cwd, env });
     if (result === false) {

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { reveal } from './helpers';
+import { reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 async function openQuiz(page: Page) {
   await page.goto('/quiz');
@@ -8,7 +8,7 @@ async function openQuiz(page: Page) {
   await page.waitForFunction(
     () => (window.__sparkbenchEmbeds?.predict?.frameCount() ?? 0) > 3,
     null,
-    { timeout: 30_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
 }
 

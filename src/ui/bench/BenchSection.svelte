@@ -420,6 +420,11 @@
   }
 
   .unsupported a {
+    /* Its own line, not a link in a sentence: a full-size touch target (WCAG 2.5.8). */
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 24px;
     color: var(--color-overlay-text);
   }
 

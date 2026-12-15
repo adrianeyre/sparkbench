@@ -88,7 +88,7 @@ test.describe('board comparison (#181)', () => {
   test('sorting by Logic voltage groups the 3.3 V boards together', async ({ page }) => {
     await openLibrary(page);
     const table = page.getByTestId('board-compare');
-    await expect(table.locator('tbody tr')).toHaveCount(9);
+    await expect(table.locator('tbody tr')).toHaveCount(23);
     await expect(table).not.toContainText(/price|£|\$/i);
     await table.getByRole('button', { name: /Logic voltage/ }).click();
     await expect(table.getByRole('columnheader', { name: /Logic voltage/ })).toHaveAttribute(
@@ -98,13 +98,13 @@ test.describe('board comparison (#181)', () => {
     const voltages = await table
       .locator('tbody tr')
       .evaluateAll((rows) => rows.map((r) => Number((r as HTMLElement).dataset.logicVoltage)));
-    expect(voltages).toEqual([3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 5, 5, 5]);
+    expect(voltages).toEqual([...Array(15).fill(3.3), ...Array(8).fill(5)]);
 
     await table.getByRole('button', { name: /Logic voltage/ }).click();
     const descending = await table
       .locator('tbody tr')
       .evaluateAll((rows) => rows.map((r) => Number((r as HTMLElement).dataset.logicVoltage)));
-    expect(descending).toEqual([5, 5, 5, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3]);
+    expect(descending).toEqual([...Array(8).fill(5), ...Array(15).fill(3.3)]);
   });
 
   test("a board's row opens its datasheet", async ({ page }) => {

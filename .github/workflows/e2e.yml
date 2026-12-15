@@ -1,14 +1,15 @@
 name: End-to-end
 
-# The Playwright suite, apart from CI so the blocking checks (ci.yml) finish in about
-# five minutes. It reports but does not block yet: the imported suite has known
-# failures, tracked in an issue. Make it blocking again (drop `continue-on-error`
-# and fail the gate job) once they are fixed.
+# The Playwright suite, apart from CI so the other checks (ci.yml) finish in about
+# five minutes. It blocks merging like CI does, and release.yml runs it before a
+# release, so nothing ships with a failing end-to-end test.
 
 on:
   pull_request:
   push:
     branches: [main]
+  # release.yml runs these same tests before releasing.
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -19,15 +20,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Playwright splits the specs across 12 machines, each building the app itself.
+  # Playwright splits the specs across 24 machines, each building the app itself and
+  # running one browser at a time (see playwright.config.ts).
   e2e-shard:
-    name: End-to-end tests (${{ matrix.shard }}/12)
+    name: End-to-end tests (${{ matrix.shard }}/24)
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        shard:
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
@@ -46,36 +49,45 @@ jobs:
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: pnpm exec playwright install chromium firefox webkit
 
+      # Usually 40 s, but now and then one machine gets the Ubuntu mirror at a crawl and
+      # takes half an hour, so its tests are cancelled. Give each try four minutes (apt
+      # keeps what it already fetched), and make the last try from the main archive.
       - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm exec playwright install-deps chromium firefox webkit
-
-      # Non-blocking for now (see the top of this file). One retry, not two, so the
-      # known failures don't triple the run. Playwright stops itself after 25 minutes,
-      # before the job's own timeout, so a slow shard reports rather than being cancelled.
-      - name: Run the end-to-end tests
-        id: e2e
-        continue-on-error: true
-        run: pnpm test:e2e --shard=${{ matrix.shard }}/12 --retries=1 --global-timeout=1500000
-
-      - name: Report failures
-        if: steps.e2e.outcome == 'failure'
+        timeout-minutes: 15
         run: |
-          echo "::warning title=End-to-end tests (${{ matrix.shard }}/12)::Some end-to-end tests failed (non-blocking). See the log and the playwright-report-${{ matrix.shard }} artifact."
-          echo "### End-to-end tests (${{ matrix.shard }}/12) had failures (non-blocking)" >> "$GITHUB_STEP_SUMMARY"
+          for attempt in 1 2 3; do
+            if [ "$attempt" = 3 ]; then
+              sudo sed -i 's|http://azure.archive.ubuntu.com|http://archive.ubuntu.com|g' \
+                /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+            fi
+            if timeout 240 pnpm exec playwright install-deps chromium firefox webkit; then
+              exit 0
+            fi
+            echo "::warning::Installing the browsers' system dependencies failed or took too long (try $attempt of 3)"
+            sudo pkill -x apt-get || true
+            sleep 5
+            sudo dpkg --configure -a || true
+          done
+          exit 1
+
+      # One retry, not two, so a real failure doesn't triple the run. Playwright stops
+      # itself after 25 minutes, before the job's own timeout, so a slow shard reports
+      # what it ran rather than being cancelled.
+      - name: Run the end-to-end tests
+        run: pnpm test:e2e --shard=${{ matrix.shard }}/24 --retries=1 --global-timeout=1500000
 
       - name: Upload the Playwright report
-        if: steps.e2e.outcome == 'failure'
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 14
 
-  # One check named "End-to-end tests", whatever the shard count. It passes while the
-  # suite is non-blocking; a shard that could not run at all (setup or build) still fails it.
+  # One check named "End-to-end tests", whatever the shard count: it passes only when
+  # every shard passed.
   e2e:
     name: End-to-end tests
     needs: e2e-shard

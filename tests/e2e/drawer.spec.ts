@@ -1,13 +1,27 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { clickHole, expectNoSeriousAxeViolations, holeAt, topView, waitForBench } from './helpers';
+import {
+  clickHole,
+  expectNoSeriousAxeViolations,
+  holeAt,
+  SOFTWARE_WEBGPU,
+  softwareWebGPU,
+  topView,
+  waitForBench,
+} from './helpers';
 
 const drawer = (page: Page) => page.getByTestId('parts-drawer');
 /** Built-in Components in the drawer. */
-const PARTS = 409;
+const PARTS = 644;
+
+/**
+ * Drawing every part's thumbnail: a few seconds on a GPU, a couple of minutes on CI's
+ * software renderer.
+ */
+const THUMBNAILS_TIMEOUT = 180_000;
 
 test.describe('parts drawer (#24)', () => {
-  test('lists every Component under twelve groups', async ({ page }) => {
+  test('lists every Component under thirteen groups', async ({ page }) => {
     await page.goto('/');
     const groups = drawer(page).locator('section.group');
     await expect(groups.locator('h3')).toHaveText([
@@ -22,6 +36,7 @@ test.describe('parts drawer (#24)', () => {
       'Actuators',
       'Sound & music',
       'Microcontrollers',
+      'Connectors',
       'Household wiring',
     ]);
     const names = (i: number) => groups.nth(i).locator('button.part .name');
@@ -60,6 +75,18 @@ test.describe('parts drawer (#24)', () => {
       '3.3 V regulator (AMS1117)',
       'Low-dropout 5 V regulator (LM2940)',
       'Small 3.3 V regulator (LP2950)',
+      'Nixie high-voltage supply (170 V)',
+      'Adjustable regulator (LM317)',
+      'Negative adjustable regulator (LM337)',
+      '−5 V regulator (7905)',
+      '−12 V regulator (7912)',
+      'Low-dropout regulator (MCP1700)',
+      'Adjustable shunt reference (TL431)',
+      'Voltage inverter (ICL7660)',
+      'Li-ion charger module (TP4056)',
+      'Boost converter module (MT3608)',
+      'Buck converter module (LM2596)',
+      'Breadboard power module (MB102)',
     ]);
     await expect(names(1)).toHaveText([
       'Resistor',
@@ -95,6 +122,19 @@ test.describe('parts drawer (#24)', () => {
       'Thumbwheel potentiometer',
       'Resettable fuse (polyfuse)',
       'Blade fuse',
+      'Quartz crystal (HC-49)',
+      'Watch crystal (32.768 kHz)',
+      'Ceramic resonator (3-pin)',
+      'Crystal oscillator module',
+      'Varistor (MOV)',
+      'Gas discharge tube (GDT)',
+      'Inrush current limiter (NTC)',
+      'Resistor array (SIP-9, bussed)',
+      'Resistor network (DIP-16, isolated)',
+      'Trimmer capacitor',
+      'Air-spaced tuning capacitor',
+      'Common-mode choke',
+      'Centre-tapped transformer',
     ]);
     await expect(names(2)).toHaveText([
       'Diode',
@@ -148,6 +188,19 @@ test.describe('parts drawer (#24)', () => {
       'Darlington transistor (TIP122)',
       'Darlington transistor (TIP127)',
       'Small Darlington transistor (MPSA13)',
+      'Varactor diode (BB910)',
+      'N-channel MOSFET (2N7000)',
+      'N-channel MOSFET (BS170)',
+      'Logic-level MOSFET (IRLZ44N)',
+      'Power MOSFET (IRF540N)',
+      'P-channel MOSFET (IRF9540)',
+      'MOSFET breakout (AO3400)',
+      'N-channel JFET (J201)',
+      'N-channel JFET (2N5457)',
+      'SCR thyristor (C106)',
+      'TRIAC (BT136)',
+      'DIAC (DB3)',
+      'Unijunction transistor (2N2646)',
     ]);
     await expect(names(3)).toHaveText([
       'Op-amp',
@@ -174,6 +227,26 @@ test.describe('parts drawer (#24)', () => {
       'Optocoupler (LTV817)',
       'Optocoupler (4N25)',
       'Optocoupler (4N35)',
+      'Analog multiplexer, 8-channel (CD4051)',
+      'Analog multiplexer, 16-channel (74HC4067)',
+      'PCF8574 I/O expander',
+      'MCP23017 16-bit I/O expander',
+      'ADS1115 16-bit ADC',
+      'MCP4725 12-bit DAC',
+      '24LC256 EEPROM',
+      'nRF24L01 radio',
+      'HC-05 Bluetooth module',
+      'MCP3008 8-channel ADC',
+      'ADC0804 8-bit ADC',
+      'DAC0808 8-bit DAC',
+      'MCP4131 digital potentiometer',
+      '23LC1024 SPI SRAM',
+      'Opto-TRIAC (MOC3021)',
+      'Bar graph driver (LM3914)',
+      'Tone decoder (NE567)',
+      'Phase-locked loop (CD4046)',
+      'Function generator chip (XR2206)',
+      'RS-232 level shifter (MAX232)',
     ]);
     await expect(names(4)).toHaveText([
       'AND gate (74HC08)',
@@ -230,6 +303,23 @@ test.describe('parts drawer (#24)', () => {
       'CMOS 4-input NOR gate (CD4002)',
       'CMOS hex buffer (CD4050)',
       'Hex buffer (74HC4050)',
+      'Shift register, out (74HC595)',
+      'Shift register, in (74HC165)',
+      'Shift register latch (74HC595)',
+      'Decade counter (CD4017)',
+      'Counter with oscillator (CD4060)',
+      '12-stage counter (CD4040)',
+      'Dual D flip-flop (CD4013)',
+      'Counter with 7-segment outputs (CD4026)',
+      'BCD to 7-segment decoder (CD4511)',
+      'BCD to 7-segment decoder (74HC4511)',
+      '3-to-8 decoder (74HC138)',
+      '4-bit counter (74HC161)',
+      'Quad 2-to-1 multiplexer (74HC157)',
+      'Octal bus transceiver (74HC245)',
+      'Octal latch (74HC573)',
+      '4-bit adder (74HC283)',
+      '4-bit comparator (74HC85)',
     ]);
     await expect(names(5)).toHaveText([
       'LED',
@@ -238,7 +328,6 @@ test.describe('parts drawer (#24)', () => {
       'RGB LED (common cathode)',
       'RGB LED (common anode)',
       'OLED screen (128×64)',
-      // Screens and displays (#229-#233).
       'LCD 1602 (16×2, parallel)',
       'LCD 1602 with I2C backpack',
       'LCD 2004 (20×4) with I2C backpack',
@@ -265,6 +354,24 @@ test.describe('parts drawer (#24)', () => {
       'LED bar graph',
       'Green 7-segment display (common cathode)',
       'Green 7-segment display (common anode)',
+      '4-digit 7-segment display (common cathode)',
+      '4-digit 7-segment display (common anode)',
+      '16-segment display',
+      'Nixie tube (IN-14 style)',
+      'VFD tube (IV-6 style)',
+      'Colour TFT screen 1.3" (240×240, ST7789)',
+      'Round colour TFT 1.28" (GC9A01)',
+      'Graphic LCD 128×64 (ST7920)',
+      'APA102 LED strip (SPI)',
+      'Panel voltmeter (moving coil)',
+      'Panel ammeter (moving coil)',
+      'Digital panel voltmeter/ammeter',
+      'Laser diode (650 nm, 5 mW)',
+      'Neon lamp (NE-2)',
+      'Grain-of-wheat bulb (12 V)',
+      'Flashing LED',
+      'Power LED on a star (1 W / 3 W)',
+      'Laser module (KY-008)',
     ]);
     await expect(names(6)).toHaveText([
       'Toggle switch',
@@ -296,6 +403,15 @@ test.describe('parts drawer (#24)', () => {
       'Joystick module',
       '5-way navigation switch',
       'AD keypad (5 buttons)',
+      '4-channel relay module',
+      'Solid-state relay (DC to AC)',
+      'MOSFET module (IRF520)',
+      'Reed relay (DIP-8)',
+      'Rotary selector switch (1 pole, 12 ways)',
+      'BCD thumbwheel switch',
+      'Pressure mat',
+      'Emergency stop',
+      'Footswitch',
     ]);
     await expect(names(7)).toHaveText([
       'Light sensor (LDR)',
@@ -309,6 +425,11 @@ test.describe('parts drawer (#24)', () => {
       'TCS34725 colour sensor',
       'TCS3200 colour sensor',
       'APDS-9960 gesture sensor',
+      'BMP280 pressure sensor',
+      'BME280 weather sensor',
+      'SHT31 temperature and humidity sensor',
+      'AHT20 temperature and humidity sensor',
+      'SGP30 air quality sensor',
       'Flex sensor',
       'Force sensor (FSR)',
       'Soil moisture probe',
@@ -327,7 +448,6 @@ test.describe('parts drawer (#24)', () => {
       'Rain sensor pad',
       'Flame sensor module',
       'Line tracking sensor',
-      'Microwave radar sensor',
       'Mini PIR sensor',
       'Big sound sensor module',
       'Knock sensor module',
@@ -351,6 +471,67 @@ test.describe('parts drawer (#24)', () => {
       'Capacitive soil-moisture sensor v1.2',
       'Water-flow sensor (YF-S201)',
       'MAX30102 heart-rate and SpO₂ sensor',
+      'MPU6050 motion sensor',
+      'ADXL345 accelerometer',
+      'QMC5883L compass',
+      'VL53L0X laser distance sensor',
+      'GP2Y0A21 IR distance sensor',
+      'RCWL-0516 radar motion sensor',
+      'SW-420 vibration sensor',
+      'DS1307 real-time clock',
+      'DS3231 precision real-time clock',
+      'NEO-6M GPS module',
+      'RC522 RFID reader',
+      'DS18B20 waterproof temperature probe',
+      'LM35 temperature sensor',
+      'MAX6675 thermocouple amplifier',
+      'Carbon monoxide sensor module (MQ-7)',
+      'Air-quality sensor module (MQ-135)',
+      'Alcohol sensor module (MQ-3)',
+      'Pulse sensor',
+      'AD8232 heart monitor (ECG)',
+      'MLX90614 infrared thermometer',
+      'AMG8833 thermal camera',
+      'MAX31865 PT100 amplifier',
+      'PMS5003 particle sensor',
+      'GP2Y1010 dust sensor',
+      'MH-Z19 CO₂ sensor',
+      'SCD40 CO₂ sensor',
+      'Smoke and gas sensor (MQ-2, analog)',
+      'Gas sensor module (MQ-4)',
+      'Gas sensor module (MQ-5)',
+      'Gas sensor module (MQ-8)',
+      'Gas sensor module (MQ-9)',
+      'TSL2561 light sensor',
+      'VEML7700 light sensor',
+      'GUVA-S12SD UV sensor',
+      'AS7341 spectral colour sensor',
+      'MPU9250 9-axis motion sensor',
+      'BNO055 orientation sensor',
+      'ADXL335 analogue accelerometer',
+      'PAJ7620 gesture sensor',
+      'JSN-SR04T waterproof ultrasonic sensor',
+      'TF-Luna lidar distance sensor',
+      'Speed sensor with encoder wheel',
+      'INA226 power monitor',
+      'pH probe and board',
+      'TDS sensor',
+      'Turbidity sensor',
+      'Cup anemometer',
+      'Wind vane',
+      'Tipping-bucket rain gauge',
+      'MAX4466 microphone module',
+      'MAX9814 microphone module',
+      'INMP441 I2S microphone',
+      'Electret microphone capsule',
+      'Optical fingerprint reader',
+      'OV7670 camera module',
+      'Geiger counter',
+      'PN532 NFC module',
+      'RDM6300 125 kHz RFID reader',
+      'Photodiode (BPW34)',
+      'Slotted optical switch',
+      'Laser receiver module',
     ]);
     await expect(names(8)).toHaveText([
       'Servo',
@@ -381,6 +562,21 @@ test.describe('parts drawer (#24)', () => {
       'Magnetic buzzer',
       'Mini piezo buzzer',
       'Robot chassis',
+      'Electromagnet module (5 V)',
+      'Dual motor driver (DRV8833)',
+      'Dual motor driver (L9110S)',
+      'High-power motor driver (BTS7960)',
+      'Silent stepper driver (TMC2208)',
+      'Brushless motor (2212 1000 KV)',
+      'Brushless speed controller (30 A ESC)',
+      'PC fan (4-pin PWM)',
+      'Linear actuator (12 V)',
+      'Peristaltic pump (12 V)',
+      'Solenoid water valve (12 V)',
+      'Solenoid door lock (12 V)',
+      'Haptic driver (DRV2605) with vibration motor',
+      'Peltier module (TEC1-12706)',
+      'USB heating pad (5 V)',
     ]);
     await expect(names(9)).toHaveText([
       'Speaker (8 Ω)',
@@ -414,6 +610,13 @@ test.describe('parts drawer (#24)', () => {
       'Kick drum pad',
       'Laser sound module',
       'Melody IC (UM3481)',
+      'DFPlayer Mini MP3 player',
+      'ISD1820 voice recorder',
+      'MAX98357 I2S amplifier',
+      'VS1053 MP3 decoder',
+      'Audio output transformer',
+      'Stereo amplifier module (PAM8403)',
+      'Power amplifier (TDA2030)',
     ]);
     // The board family (#165, #167, #168, #169): no brand names, each named by its chip;
     // then the Pi-style single-board computer (#178). The Pico W- and ESP32-S3-style
@@ -428,18 +631,64 @@ test.describe('parts drawer (#24)', () => {
       'Pico-style board (RP2040)',
       'Pico W-style board (RP2040 + Wi-Fi)',
       'Blue Pill-style board (STM32F103)',
+      'Pro Mini-style board (ATmega328P)',
+      'Pro Micro-style board (ATmega32U4)',
+      'Due-style board (SAM3X8E)',
+      'XIAO-style board (SAMD21)',
+      'Black Pill-style board (STM32F411)',
+      'Digispark-style board (ATtiny85)',
+      'USB-serial adapter (FTDI-style)',
       'Pi-style single-board computer',
+      'ESP-01-style module (ESP8266)',
+      'D1 mini-style board (ESP8266)',
+      'ESP32-C3-style board (RISC-V)',
+      'Pico 2-style board (RP2350)',
+      'micro:bit-style board (nRF52833)',
+      'ESP32-CAM-style board (OV2640 camera)',
+      'Pi Zero-style single-board computer',
       'Level shifter (4-channel)',
       'Motor driver module (L298N)',
+      'Level shifter (8-channel, TXS0108)',
+      'microSD card module',
+      '433 MHz radio transmitter (ASK)',
+      '433 MHz radio receiver',
+      'HC-06 Bluetooth serial module',
+      'HM-10 Bluetooth Low Energy module',
+      'LoRa radio module (SX1278 / RFM95)',
+      'MAX485 RS-485 module',
+      'MCP2515 CAN bus module',
+      'W5500 Ethernet module',
+      'SIM800L GSM module',
+      'TEA5767 FM radio module',
+      'ATmega328P chip (DIP-28)',
+      'ATtiny85 chip (DIP-8)',
+      'USB-serial module (CH340)',
+      'USB-serial module (FT232)',
+    ]);
+    await expect(names(11)).toHaveText([
+      'Screw terminal block (2-way)',
+      'Screw terminal block (3-way)',
+      'DC barrel jack (2.1 mm)',
+      'USB-C breakout',
+      '9 V battery snap',
+      'DIP IC socket (16-pin)',
+      'Crocodile clip lead',
+      'JST-XH leads (2-pin)',
+      '4 mm banana sockets',
     ]);
     await expect(drawer(page).locator('section.group button.part')).toHaveCount(PARTS);
   });
 
   test('shows a thumbnail rendered from each procedural model', async ({ page }) => {
+    test.setTimeout(THUMBNAILS_TIMEOUT + 30_000);
     await page.goto('/');
     await waitForBench(page);
-    // One per Component, plus the two Boards.
-    await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + 2, { timeout: 30_000 });
+    test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
+    // One per Component, plus one per Board.
+    const boards = await drawer(page).locator('button[data-board]').count();
+    await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
+      timeout: THUMBNAILS_TIMEOUT,
+    });
     const src = await drawer(page).locator('img.thumb').first().getAttribute('src');
     expect(src).toMatch(/^data:image\/png;base64,/);
   });
@@ -473,12 +722,10 @@ test.describe('parts drawer (#24)', () => {
     await expect(parts.nth(2)).toBeFocused();
     // Power, Passives and Indicators start open: End reaches the last of those.
     const open = await parts.count();
-    expect(open).toBe(99);
+    expect(open).toBe(142);
     await page.keyboard.press('End');
     await expect(parts.nth(open - 1)).toBeFocused();
-    await expect(parts.nth(open - 1)).toHaveAccessibleName(
-      /^Green 7-segment display \(common anode\)/,
-    );
+    await expect(parts.nth(open - 1)).toHaveAccessibleName(/^Laser module \(KY-008\)/);
     await page.keyboard.press('ArrowUp');
     await expect(parts.nth(open - 2)).toBeFocused();
     // Parts in closed groups are out of the accessibility tree until their group opens.
@@ -486,9 +733,7 @@ test.describe('parts drawer (#24)', () => {
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => window.__sparkbench!.placing())).toBe(true);
     await expect(
-      page
-        .getByRole('status')
-        .filter({ hasText: 'Placing Green 7-segment display (common cathode)' }),
+      page.getByRole('status').filter({ hasText: 'Placing Power LED on a star (1 W / 3 W)' }),
     ).toBeVisible();
   });
 
@@ -524,9 +769,8 @@ test.describe('parts drawer (#24)', () => {
     await waitForBench(page);
     // Boards starts closed (ADR-0054).
     await drawer(page).locator('summary[data-category="boards"]').click();
-    await drawer(page)
-      .getByRole('button', { name: /^Breadboard/ })
-      .click();
+    // The Board list's breadboard, not the breadboard power module among the parts.
+    await drawer(page).locator('button[data-board="breadboard"]').click();
     const boards = await page.evaluate(() => window.__sparkbench!.circuit().boards);
     expect(boards.map((b) => b.kind)).toEqual(['breadboard', 'breadboard']);
     expect(boards[1]!.position.z).toBeLessThan(-50);
@@ -567,10 +811,17 @@ test.describe('parts drawer (#24)', () => {
   });
 
   test('axe reports no violations for the drawer', async ({ page }) => {
+    test.setTimeout(THUMBNAILS_TIMEOUT + 30_000);
     await page.goto('/');
     await waitForBench(page);
-    // One per Component, plus the two Boards.
-    await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + 2, { timeout: 30_000 });
+    // Check the drawer with its thumbnails in, where they can be drawn.
+    if (!(await softwareWebGPU(page))) {
+      // One per Component, plus one per Board.
+      const boards = await drawer(page).locator('button[data-board]').count();
+      await expect(drawer(page).locator('img.thumb')).toHaveCount(PARTS + boards, {
+        timeout: THUMBNAILS_TIMEOUT,
+      });
+    }
     const results = await new AxeBuilder({ page })
       .include('[data-testid="parts-drawer"]')
       .analyze();
@@ -670,8 +921,9 @@ test.describe('parts drawer search and favourites (#80)', () => {
       'Slide potentiometer',
       'Panel potentiometer',
       'Thumbwheel potentiometer',
+      'MCP4131 digital potentiometer',
     ]);
-    await expect(count(page)).toHaveText('Components found: 5');
+    await expect(count(page)).toHaveText('Components found: 6');
     await expect(count(page)).toHaveAttribute('role', 'status');
 
     // Aliases (#80): the LDR is found by its other names, in any case.
@@ -690,7 +942,11 @@ test.describe('parts drawer search and favourites (#80)', () => {
     await search(page).fill('light emitting');
     await expect(shown(page)).toHaveText(['LED', 'LED (3 mm)']);
     await search(page).fill('variable resistor');
-    await expect(shown(page)).toHaveText(['Potentiometer', 'Trimmer potentiometer']);
+    await expect(shown(page)).toHaveText([
+      'Potentiometer',
+      'Trimmer potentiometer',
+      'MCP4131 digital potentiometer',
+    ]);
     await search(page).fill('switches');
     await expect(shown(page)).toHaveText([
       'Toggle switch',
@@ -722,6 +978,15 @@ test.describe('parts drawer search and favourites (#80)', () => {
       'Joystick module',
       '5-way navigation switch',
       'AD keypad (5 buttons)',
+      '4-channel relay module',
+      'Solid-state relay (DC to AC)',
+      'MOSFET module (IRF520)',
+      'Reed relay (DIP-8)',
+      'Rotary selector switch (1 pole, 12 ways)',
+      'BCD thumbwheel switch',
+      'Pressure mat',
+      'Emergency stop',
+      'Footswitch',
     ]);
 
     await search(page).fill('flux capacitor');
@@ -744,7 +1009,8 @@ test.describe('parts drawer search and favourites (#80)', () => {
     await page.getByRole('button', { name: 'Hide parts' }).focus();
     await page.keyboard.press('Tab');
     await expect(search(page)).toBeFocused();
-    await page.keyboard.type('led');
+    // "led" alone also finds parts whose aliases mention LEDs, listed before the LED itself.
+    await page.keyboard.type('light emitting');
     await expect(count(page)).toHaveText(/Components found: [1-9]/);
     // Arrow down moves from the search box into the results.
     await page.keyboard.press('ArrowDown');

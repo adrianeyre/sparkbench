@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { load, openWithHooks, runFor, shortCircuit, topView } from './circuits';
-import { componentIn, disableGpu, loadParts, wire } from './helpers';
+import { componentIn, disableGpu, loadParts, softwareRendering, wire } from './helpers';
 
 /**
  * Quality levels and draw-call batching (#113, ADR-0044).
@@ -133,6 +133,9 @@ test.describe('quality levels (#113)', () => {
   }) => {
     test.setTimeout(120_000);
     await openWithHooks(page);
+    // Its frame budget needs a GPU: in software one frame of this Circuit takes seconds. The
+    // WebGL 2 test below still checks the draw-call budget there.
+    test.skip(await softwareRendering(page), 'The frame budget needs a GPU');
     await chooseQuality(page, 'medium');
     const circuit = benchmark();
     expect(circuit.components).toHaveLength(50);

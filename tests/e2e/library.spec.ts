@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { waitForBench, choose } from './helpers';
+import { waitForBench, choose, hasWebGL } from './helpers';
 
 /** Datasheet cards, the Components index and the compare table (#79). */
 
@@ -62,6 +62,7 @@ test.describe('placing from the Library (#79)', () => {
     page,
   }) => {
     await openLibrary(page);
+    test.skip(!(await hasWebGL(page)), 'Placing needs the 3D Bench');
     await entry(page, 'led').getByRole('button', { name: 'Place on Bench' }).click();
     await expect(page).toHaveURL(/\/$/);
     await waitForBench(page);
@@ -78,6 +79,7 @@ test.describe('placing from the Library (#79)', () => {
 
   test('choosing a row in the compare table places that Component', async ({ page }) => {
     await openLibrary(page);
+    test.skip(!(await hasWebGL(page)), 'Placing needs the 3D Bench');
     await page
       .getByTestId('compare-table')
       .locator('tr[data-definition="resistor"] td')
@@ -102,11 +104,13 @@ test.describe('compare table (#79)', () => {
     const total = await rows.count();
     expect(total).toBeGreaterThan(30);
     await page.getByLabel('Search by name').fill('diode');
-    await expect(rows).toHaveCount(18);
+    await expect(rows).toHaveCount(21);
     await expect(table.getByRole('rowheader')).toHaveText([
       'Diode',
       'Fast recovery diode (UF4007)',
       'Germanium diode (1N34A)',
+      'Laser diode (650 nm, 5 mW)',
+      'Photodiode (BPW34)',
       'Rectifier diode (1N4004)',
       'Rectifier diode (1N4007)',
       'Rectifier diode (1N5408)',
@@ -115,6 +119,7 @@ test.describe('compare table (#79)', () => {
       'Signal diode (1N914)',
       'Small Schottky diode (BAT85)',
       'TVS diode (15 V)',
+      'Varactor diode (BB910)',
       'Zener diode',
       'Zener diode (12 V)',
       'Zener diode (3.3 V)',
@@ -123,7 +128,7 @@ test.describe('compare table (#79)', () => {
       'Zener diode (6.2 V)',
       'Zener diode (9.1 V)',
     ]);
-    await expect(page.getByTestId('compare-count')).toHaveText(`Showing 18 of ${total} Components`);
+    await expect(page.getByTestId('compare-count')).toHaveText(`Showing 21 of ${total} Components`);
     await page.getByLabel('Search by name').fill('nothing like this');
     await expect(rows).toHaveCount(0);
     await expect(page.getByText('No Component matches')).toBeVisible();
@@ -160,7 +165,7 @@ test.describe('compare table (#79)', () => {
     );
     await expect(nameHeader).not.toHaveAttribute('aria-sort', /.+/);
     await expect(table.getByRole('rowheader').first()).toHaveText('IR remote');
-    await expect(table.getByRole('rowheader').last()).toHaveText('Mega-style board (ATmega2560)');
+    await expect(table.getByRole('rowheader').last()).toHaveText('Due-style board (SAM3X8E)');
 
     // Up and down arrows move between the rows' Place on Bench buttons.
     const place = table.getByRole('button', { name: 'Place on Bench' });

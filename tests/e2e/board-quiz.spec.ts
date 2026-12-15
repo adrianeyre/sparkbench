@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { reveal } from './helpers';
+import { reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** Find the part on a board (#182). */
 
@@ -12,7 +12,7 @@ async function openQuiz(page: Page, id: string, storage: Record<string, string> 
   await reveal(page, `[data-quiz="${id}"]`);
   await page.locator(`[data-quiz="${id}"]`).click();
   await page.waitForFunction(() => (window.__sparkbenchStages?.quiz?.frameCount() ?? 0) > 0, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 }
 

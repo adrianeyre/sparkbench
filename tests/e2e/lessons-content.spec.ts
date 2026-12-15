@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoSeriousAxeViolations, reveal } from './helpers';
+import { expectNoSeriousAxeViolations, reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /**
  * Every Lesson topic (#58–#60, #88–#95): each Lesson's live Circuit tab opens
@@ -24,7 +24,7 @@ const TOPICS = [...new Set(lessons.map((l) => l.topic))];
 
 const embed = (page: Page) =>
   page.waitForFunction(() => (window.__sparkbenchEmbeds?.lesson?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 const ledLevel = (page: Page, id: string) =>
   page.evaluate((c) => window.__sparkbenchEmbeds!.lesson!.ledLevel(c), id);

@@ -46,10 +46,16 @@ export function inHoles(board: string, pins: Record<string, string>) {
   };
 }
 
+/**
+ * How long to wait for the Bench's (or a 3D stage's) first frames. Seconds with a GPU; on
+ * CI's software renderer, building and compiling the first scene can take over a minute.
+ */
+export const FIRST_FRAMES_TIMEOUT = 90_000;
+
 /** Waits until the Bench has rendered a few frames. */
 export async function waitForBench(page: Page): Promise<void> {
   await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 }
 
@@ -63,7 +69,7 @@ export async function waitForBenchSettled(page: Page): Promise<void> {
       (window.__sparkbench?.frameCount() ?? 0) > 3 ||
       document.querySelector('[data-testid="renderer-unsupported"]') !== null,
     null,
-    { timeout: 30_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
 }
 
@@ -283,7 +289,8 @@ export async function dragPart(page: Page, part: string, from: string, to: strin
 export async function tabTo(
   page: Page,
   target: Locator,
-  max = 200,
+  // The open Parts drawer groups come first in the tab order, so this grows with the catalogue.
+  max = 1000,
   key: 'Tab' | 'Shift+Tab' = 'Tab',
 ): Promise<void> {
   for (let i = 0; i < max && !(await target.evaluate((el) => el === document.activeElement)); i++)
@@ -467,4 +474,45 @@ export function blinker() {
       wire('a40', 'tn40'),
     ],
   };
+}
+
+/**
+ * Whether the page renders in software (SwiftShader or llvmpipe), as on CI's GPU-less
+ * runners. The Bench draws well under a frame a second there, so checks that need it
+ * to draw in real time (recording a GIF of a Run) cannot pass.
+ */
+export async function softwareRendering(page: Page): Promise<boolean> {
+  return page.evaluate(() => {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return true;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    return /swiftshader|llvmpipe|software/i.test(renderer);
+  });
+}
+
+/**
+ * Whether the page renders with WebGPU on a software adapter (Chromium on CI's GPU-less
+ * runners). That draws the Bench, but a second renderer (Parts drawer thumbnails, the
+ * part-info picture, a Board's datasheet stage) and reading pixels back (Save picture)
+ * never finish there.
+ */
+export const SOFTWARE_WEBGPU =
+  'A software WebGPU cannot draw a second renderer or read pixels back';
+export async function softwareWebGPU(page: Page): Promise<boolean> {
+  const hasAdapter = await page.evaluate(async () => {
+    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
+    if (!gpu) return false;
+    try {
+      return (await gpu.requestAdapter()) !== null;
+    } catch {
+      return false;
+    }
+  });
+  return hasAdapter && (await softwareRendering(page));
+}
+
+/** Whether the browser has WebGL 2 (Firefox on CI runs without it; see playwright.config.ts). */
+export async function hasWebGL(page: Page): Promise<boolean> {
+  return page.evaluate(() => document.createElement('canvas').getContext('webgl2') !== null);
 }

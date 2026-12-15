@@ -283,6 +283,20 @@ describe('release/plan.ts, end to end', () => {
     );
   }, 60_000);
 
+  it("still reaches the clone when package.json names the repository with '.git' and the checkout without", async () => {
+    const { clone } = await releasedOnce();
+    // As on a runner: actions/checkout sets origin with no '.git', and semantic-release
+    // reads package.json's repository URL, which has one.
+    const pkg = JSON.parse(await readFile(join(clone, 'package.json'), 'utf8'));
+    pkg.repository = { type: 'git', url: 'https://github.com/owner/repo.git' };
+    await writeFile(join(clone, 'package.json'), `${JSON.stringify(pkg, null, 2)}\n`);
+    git(clone, 'commit', '--quiet', '--all', '--message', 'fix: name the repository');
+    git(clone, 'remote', 'set-url', 'origin', 'https://github.com/owner/repo');
+    const plan = await planRelease({ cwd: clone, env: gitEnv });
+    expect(plan?.version).toBe('1.1.0');
+    expect(git(clone, 'config', '--local', '--list')).not.toContain('insteadof');
+  }, 60_000);
+
   it('plans nothing when there is nothing to release', async () => {
     const { clone } = await releasedOnce();
     git(clone, 'tag', 'v1.1.0');

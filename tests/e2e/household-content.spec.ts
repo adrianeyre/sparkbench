@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { expect, test, type Page } from '@playwright/test';
 import { openWithHooks, pressRun, selectInList, simTime } from './circuits';
-import { choose, reveal, startMission } from './helpers';
+import { choose, reveal, startMission, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /**
  * The household wiring Topic (#192–#198, #202) end to end: its Templates
@@ -196,7 +196,7 @@ async function finishLesson(page: Page, id: string): Promise<void> {
   await page.waitForFunction(
     () => (window.__sparkbenchEmbeds?.lesson?.frameCount() ?? 0) > 3,
     null,
-    { timeout: 30_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
   const panel = page.getByRole('tabpanel', { name: 'Circuit' });
   await panel.getByTestId('run-toggle').click();
@@ -389,7 +389,7 @@ test.describe('household wiring spot-the-fault Quiz (#197)', () => {
     await page.waitForFunction(
       () => (window.__sparkbenchEmbeds?.spot?.frameCount() ?? 0) > 3,
       null,
-      { timeout: 30_000 },
+      { timeout: FIRST_FRAMES_TIMEOUT },
     );
     for (const { answer } of quiz.questions) {
       await page.locator(`[data-testid="spot-choice"][data-id="${answer.id}"]`).click();

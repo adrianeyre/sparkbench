@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 import { expect, test, type Page } from '@playwright/test';
 
+import { CURRENT_VERSION } from '../../src/model/persistence/migrations';
 import { waitForBenchSettled } from './helpers';
 
 const fixturePath = new URL(
@@ -44,7 +45,11 @@ async function captureClipboard(page: Page, { fail = false } = {}) {
   }, fail);
 }
 
-/** Import a file using only the keyboard: Tab to the Import button and press Enter. */
+/**
+ * Import a file using only the keyboard: Tab to the Import button and press Enter. It starts
+ * from the Export button beside it: tabbing from the top of the page goes through every open
+ * Parts drawer entry first, which takes minutes on a slow (software-rendered) browser.
+ */
 async function importWithKeyboard(page: Page, path: string, browserName: string) {
   const importButton = page.getByRole('button', { name: 'Import JSON' });
   // Start waiting before any key press: Playwright turns on file-chooser interception
@@ -52,9 +57,10 @@ async function importWithKeyboard(page: Page, path: string, browserName: string)
   const chooser = page.waitForEvent('filechooser');
   // Safari (WebKit) only tabs to buttons with Option+Tab by default.
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await page.getByRole('button', { name: 'Export JSON' }).focus();
   for (
     let i = 0;
-    i < 200 && !(await importButton.evaluate((b) => b === document.activeElement));
+    i < 5 && !(await importButton.evaluate((b) => b === document.activeElement));
     i++
   ) {
     await page.keyboard.press(tab);
@@ -108,14 +114,16 @@ test.describe('JSON export and import', () => {
 
     const exported = await exportJson(page);
     // The v2 file is upgraded on import, so it is exported at the current version.
-    expect(exported).toEqual({ ...fixture, version: 9 });
+    expect(exported).toEqual({ ...fixture, version: CURRENT_VERSION });
 
     // Change the Circuit, then bring the exported file back in.
     await page.getByRole('button', { name: 'Remove Main battery' }).click();
     await expect(components(page)).toHaveCount(2);
     const path = testInfo.outputPath('exported.json');
     await writeFile(path, JSON.stringify(exported));
-    await importWithKeyboard(page, path, browserName);
+    // Straight into the Import button's file input: the keyboard route is tested above, and
+    // Firefox does not open a second file chooser in one page.
+    await page.locator('input[type="file"][accept=".json,application/json"]').setInputFiles(path);
     await expect(components(page)).toHaveCount(3);
 
     expect(await exportJson(page)).toEqual(exported);

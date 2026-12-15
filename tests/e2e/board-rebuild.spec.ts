@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { reveal } from './helpers';
+import { reveal, FIRST_FRAMES_TIMEOUT, SOFTWARE_WEBGPU, softwareWebGPU } from './helpers';
 
 /** Rebuild the board (#183). */
 
@@ -14,7 +14,7 @@ async function stageReady(page: Page) {
   await page.waitForFunction(
     () => (window.__sparkbenchStages?.rebuild?.frameCount() ?? 0) > 0,
     null,
-    { timeout: 30_000 },
+    { timeout: FIRST_FRAMES_TIMEOUT },
   );
 }
 
@@ -103,6 +103,7 @@ test.describe('Rebuild the board (#183)', () => {
 
   test("starts from the board's Library datasheet", async ({ page }) => {
     await page.goto('/library');
+    test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
     const entry = page.locator('[data-testid="index-entry"][data-definition="uno-board"]');
     await entry.getByRole('button', { name: 'Datasheet' }).click();
     await entry.getByTestId('datasheet-rebuild').click();

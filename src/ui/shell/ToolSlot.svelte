@@ -57,7 +57,7 @@
 <style>
   .tool {
     position: relative;
-    padding: var(--space-4) calc(var(--space-4) + 1.75rem) 0 var(--space-4);
+    padding: var(--space-4) calc(var(--space-4) + max(1.75rem, var(--size-target))) 0 var(--space-4);
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -74,6 +74,8 @@
     place-items: center;
     width: 1.75rem;
     height: 1.75rem;
+    /* As wide as it is tall: a full touch target on a phone (44 px), like every button. */
+    min-width: var(--size-target);
     padding: 0;
     border: 0;
     border-radius: var(--radius-md);
@@ -89,7 +91,7 @@
 
   .title {
     margin: 0;
-    padding-right: 2rem;
+    padding-right: calc(max(1.75rem, var(--size-target)) + 0.25rem);
     font-weight: 650;
     line-height: 1.75rem;
   }

@@ -57,11 +57,11 @@ export function describeMissionPlays(part: number, parts: number): void {
     for (const { id, json } of dealt.filter((_, i) => i % parts === part - 1)) {
       // A robot Mission drives in the Arena for a few simulated seconds per Run (#211).
       const robot = isRobot(json);
-      // Three audio-rate oscillators (#276) need many small time steps per Run.
-      const audio = id === 'tones-and-oscillators';
+      // The rest still simulate every Step twice, and a shared CI runner can take well
+      // over the 30 s default (a motor with an encoder did): this checks the plays, not speed.
       it(
         `${id}: each Step fails before and passes after its Ghost hint`,
-        { timeout: robot ? 180_000 : audio ? 120_000 : undefined },
+        { timeout: robot ? 180_000 : 120_000 },
         () => {
           const play = plays[id]!;
           const b = open(id);

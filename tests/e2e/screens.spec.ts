@@ -40,7 +40,8 @@ test('clicking the TFT during a Run touches it there (#254)', async ({ page }) =
   await page.mouse.move(screen.x, screen.y);
   await page.mouse.down();
   const lines = page.getByTestId('serial-line');
-  await expect(lines.first()).toContainText(/\d+, \d+/, { timeout: 15_000 });
+  // The Program polls the touch panel; under software rendering the Run goes slowly.
+  await expect(lines.first()).toContainText(/\d+, \d+/, { timeout: 45_000 });
   const text = await lines.first().locator('.text').textContent();
   const [x, y] = (text ?? '').split(',').map((v) => Number(v.trim()));
   expect(Math.abs(x! - 120)).toBeLessThan(30);

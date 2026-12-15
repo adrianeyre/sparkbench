@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { tabTo, reveal } from './helpers';
+import { tabTo, reveal, FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** The answers, in question order (content/quizzes/spot-the-fault). */
 const ANSWERS = ['short', 'led', 'bypass', 'plus', 'led', 'resistor', 'minus'];
@@ -9,7 +9,7 @@ async function openQuiz(page: Page) {
   await reveal(page, '[data-quiz="spot-the-fault"]');
   await page.locator('[data-quiz="spot-the-fault"]').click();
   await page.waitForFunction(() => (window.__sparkbenchEmbeds?.spot?.frameCount() ?? 0) > 3, null, {
-    timeout: 30_000,
+    timeout: FIRST_FRAMES_TIMEOUT,
   });
 }
 

@@ -106,7 +106,8 @@ function station(
 }
 
 function run(parts: readonly Part[], seconds = 0.8) {
-  const sim = new TransientSimulation(partsNetlist(parts), { sampleInterval: 1e-3 });
+  // Simulated time only (no wall-clock solver budget), so a busy CI machine gives the same result.
+  const sim = new TransientSimulation(partsNetlist(parts), { sampleInterval: 1e-3, now: () => 0 });
   sim.advance(seconds);
   const messages = sim.takeMessages().messages;
   const serial = (component: string) =>
@@ -120,7 +121,10 @@ function run(parts: readonly Part[], seconds = 0.8) {
   return { sim, serial, radio };
 }
 
-describe('Radio link with nRF24L01 (#223, #245)', () => {
+// Each test simulates two boards and their radios for about a second: slow on CI.
+const SLOW = { timeout: 120_000 };
+
+describe('Radio link with nRF24L01 (#223, #245)', SLOW, () => {
   it('a message reaches the other board with matching channel and address', () => {
     const { serial, radio } = run([...station('a', SENDER()), ...station('b', RECEIVER())]);
     expect(serial('amcu')).toContain('sent');
@@ -246,7 +250,7 @@ function pyStation(p: string, program: string): Part[] {
   ];
 }
 
-describe('nrf24l01 for MicroPython (#245)', () => {
+describe('nrf24l01 for MicroPython (#245)', SLOW, () => {
   it('two Picos talk over the radio with MicroPython’s driver', () => {
     const { serial } = run([...pyStation('a', PY_SENDER), ...pyStation('b', PY_RECEIVER)], 1.2);
     expect(serial('amcu')).toContain('sent 1');

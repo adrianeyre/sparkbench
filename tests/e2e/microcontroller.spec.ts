@@ -198,7 +198,7 @@ test.describe('code editor (#100)', () => {
     await expect(editorContent(page)).toContainText('delay(1000)');
     // Redo from inside the editor uses the same history.
     await editorContent(page).click();
-    await page.keyboard.press('ControlOrMeta+Shift+z');
+    await page.keyboard.press('ControlOrMeta+Shift+KeyZ');
     await expect.poll(() => programNow(page)).toBe('void setup() {}\nvoid loop() {}\n');
   });
 

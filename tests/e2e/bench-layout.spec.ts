@@ -8,6 +8,8 @@ import {
   pin,
   topView,
   waitForBench,
+  SOFTWARE_WEBGPU,
+  softwareWebGPU,
   wire,
 } from './helpers';
 
@@ -103,12 +105,15 @@ test.describe('side menus', () => {
 });
 
 test('the Parts drawer shows a picture of each Board', async ({ page }) => {
+  // Board pictures are drawn after every part's: a couple of minutes in software (CI).
+  test.setTimeout(210_000);
   await page.goto('/');
   await waitForBench(page);
+  test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
   for (const board of ['breadboard', 'perfboard'])
     await expect(
       page.getByTestId('parts-drawer').locator(`button[data-board="${board}"] img.thumb`),
-    ).toHaveAttribute('src', /^data:image\/png/, { timeout: 30_000 });
+    ).toHaveAttribute('src', /^data:image\/png/, { timeout: 180_000 });
 });
 
 test.describe('Run check column', () => {
@@ -262,7 +267,8 @@ test.describe("moving a Component's Pin to another Hole", () => {
     page,
   }) => {
     const bodyAt = () =>
-      page.evaluate(() => window.__sparkbench!.partClientPosition('bat', 'body'));
+      // The 9 V battery's label sleeve covers its case, so it is what the eye (and a ray) meets.
+      page.evaluate(() => window.__sparkbench!.partClientPosition('bat', 'label'));
     const body = await bodyAt();
     expect(body).not.toBeNull();
     await dragWireEnd(page, 'e20', 'b28');

@@ -6,6 +6,7 @@ import { extname, join, normalize } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { ledCircuit, load, openWithHooks } from './circuits';
+import { FIRST_FRAMES_TIMEOUT } from './helpers';
 
 /** #108: installable PWA, offline use, and the update prompt. */
 
@@ -64,6 +65,8 @@ async function waitForServiceWorker(page: Page) {
 
 test.describe('Installable PWA (#108)', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'Service worker checks use Chromium');
+  // The service worker precaches the whole build (thousands of files) before it is ready.
+  test.describe.configure({ timeout: 240_000 });
 
   test('the manifest and service worker make the app installable', async ({ page }) => {
     await page.goto('/');
@@ -98,7 +101,7 @@ test.describe('Installable PWA (#108)', () => {
     await context.setOffline(true);
     await page.reload();
     await page.waitForFunction(() => (window.__sparkbench?.frameCount() ?? 0) > 3, null, {
-      timeout: 30_000,
+      timeout: FIRST_FRAMES_TIMEOUT,
     });
     await expect(page.getByTestId('network-status')).toContainText('Offline');
     await expect

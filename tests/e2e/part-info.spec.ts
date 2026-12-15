@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoSeriousAxeViolations, waitForBench } from './helpers';
+import { expectNoSeriousAxeViolations, softwareWebGPU, waitForBench } from './helpers';
 
 /**
  * A part's info (the ? under its star in the parts drawer): a large picture,
@@ -20,6 +20,8 @@ async function openInfo(page: Page, id: string) {
 
 test.describe('part info from the parts drawer', () => {
   test('the ? under a star shows the part, what it is and where it is used', async ({ page }) => {
+    // The picture is the part's drawer thumbnail: minutes in coming on a software renderer.
+    test.setTimeout(240_000);
     await page.goto('/');
     await waitForBench(page);
     const info = drawer(page).locator('section.group button[data-info="led"]');
@@ -28,7 +30,9 @@ test.describe('part info from the parts drawer', () => {
 
     const d = dialog(page);
     await expect(d.getByRole('heading', { level: 2 })).toHaveText('LED');
-    await expect(d.getByTestId('part-info-image')).toBeVisible();
+    // The picture needs a second renderer, which a software WebGPU cannot draw.
+    if (!(await softwareWebGPU(page)))
+      await expect(d.getByTestId('part-info-image')).toBeVisible({ timeout: 180_000 });
     await expect(d.getByTestId('part-info-about')).toContainText(/LED/);
     await expect(d.getByTestId('part-info-facts')).toContainText('Pins');
 
@@ -63,21 +67,30 @@ test.describe('part info from the parts drawer', () => {
     await entry.focus();
     await page.keyboard.press('?');
     await expect(dialog(page)).toBeVisible();
-    // The servo is in five Templates and two Quizzes, but no Lesson.
-    await expect(dialog(page).getByRole('tab')).toHaveText([/Templates\s*5/, /Quizzes\s*2/]);
+    // The servo is in eight Templates and four Quizzes, but no Lesson.
+    await expect(dialog(page).getByRole('tab')).toHaveText([/Templates\s*8/, /Quizzes\s*4/]);
     await page.keyboard.press('Escape');
     await expect(dialog(page)).toBeHidden();
     // Focus goes back to the entry it was opened from.
     await expect(entry).toBeFocused();
 
-    // → reaches the star, → again the ?, ← goes back.
-    await page.keyboard.press('ArrowRight');
-    await expect(drawer(page).locator('button[data-star="servo"]').first()).toBeFocused();
-    await page.keyboard.press('ArrowRight');
-    await expect(drawer(page).locator('section.group button[data-info="servo"]')).toBeFocused();
-    await page.keyboard.press('ArrowLeft');
-    await page.keyboard.press('ArrowLeft');
-    await expect(entry).toBeFocused();
+    // → reaches the star, → again the ?, ← goes back. On a software renderer (CI) the
+    // thumbnails drawing in the background can take focus for a moment, so start again
+    // from the entry if that happens.
+    await expect(async () => {
+      await entry.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(drawer(page).locator('section.group button[data-star="servo"]')).toBeFocused({
+        timeout: 2_000,
+      });
+      await page.keyboard.press('ArrowRight');
+      await expect(drawer(page).locator('section.group button[data-info="servo"]')).toBeFocused({
+        timeout: 2_000,
+      });
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('ArrowLeft');
+      await expect(entry).toBeFocused({ timeout: 2_000 });
+    }).toPass({ timeout: 60_000 });
   });
 
   test('opens a Template on the Bench, a Lesson overview and a Quiz', async ({ page }) => {

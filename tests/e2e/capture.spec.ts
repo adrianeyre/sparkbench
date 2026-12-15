@@ -3,7 +3,14 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 import { ledCircuit, load, openWithHooks } from './circuits';
-import { blinker, EXPECTED_PERIOD_S, loadParts } from './helpers';
+import {
+  blinker,
+  EXPECTED_PERIOD_S,
+  loadParts,
+  SOFTWARE_WEBGPU,
+  softwareRendering,
+  softwareWebGPU,
+} from './helpers';
 import { GIF_LIMITS, palette } from '../../src/ui/capture/gif';
 import { decodeGif } from '../../src/ui/capture/gif-decode.testing';
 
@@ -44,7 +51,10 @@ function gifInfo(gif: Buffer) {
 
 test.describe('Screenshot and GIF export (#111)', () => {
   test('Save picture downloads a PNG matching the canvas size', async ({ page }) => {
+    // Slow to draw, read back and encode on a software renderer.
+    test.setTimeout(240_000);
     await openWithHooks(page);
+    test.skip(await softwareWebGPU(page), SOFTWARE_WEBGPU);
     await load(page, ledCircuit());
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Save picture' }).click();
@@ -62,6 +72,10 @@ test.describe('Screenshot and GIF export (#111)', () => {
   }) => {
     test.setTimeout(60_000);
     await openWithHooks(page);
+    test.skip(
+      await softwareRendering(page),
+      'A GIF of a Run needs the Bench drawn in real time (a GPU)',
+    );
     await load(page, ledCircuit());
     const button = page.getByRole('button', { name: /^Record GIF/ });
     await expect(button).toHaveAttribute(
@@ -93,6 +107,10 @@ test.describe('Screenshot and GIF export (#111)', () => {
 
   test('a GIF recording can be stopped early', async ({ page }) => {
     await openWithHooks(page);
+    test.skip(
+      await softwareRendering(page),
+      'A GIF of a Run needs the Bench drawn in real time (a GPU)',
+    );
     await load(page, ledCircuit());
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: /^Record GIF/ }).click();
@@ -106,6 +124,10 @@ test.describe('Screenshot and GIF export (#111)', () => {
   test('a GIF of a 555 blinker shows its LED blinking', async ({ page }) => {
     test.setTimeout(60_000);
     await openWithHooks(page);
+    test.skip(
+      await softwareRendering(page),
+      'A GIF of a Run needs the Bench drawn in real time (a GPU)',
+    );
     await loadParts(page, blinker());
     // Close in on the LED so it is a good part of each frame.
     await page.evaluate(() => {
