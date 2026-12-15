@@ -81,7 +81,10 @@ test.describe('loading feedback: a spinner, a progress bar and what is happening
 
     release();
     await expect(loading).toHaveCount(0, { timeout: 60_000 });
-    await expect(page.getByRole('application', { name: /Bench/ })).toBeVisible();
+    // Then the Bench draws, or says it cannot (no WebGL, as in Firefox on CI).
+    await expect(
+      page.getByRole('application', { name: /Bench/ }).or(page.getByTestId('renderer-unsupported')),
+    ).toBeVisible();
   });
 
   test('a content page names what is loading while its code downloads', async ({ page }) => {
