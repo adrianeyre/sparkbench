@@ -15,6 +15,8 @@
   import { text } from '../componentText';
   import { readStored, writeStored } from '../storage';
   import { bench } from '../bench/benchState.svelte';
+  import LoadingImage from '../loading/LoadingImage.svelte';
+  import Spinner from '../loading/Spinner.svelte';
   import { sidePanels } from '../shell/side-panels.svelte';
   import { aliasesFor } from './componentAliases';
   import { colourName } from '../wireText';
@@ -89,6 +91,9 @@
   /** The entry last used, so I on the Bench comes back to it (#105). */
   let lastUsed = $state<string | null>(null);
   let thumbnails = $state.raw<ReadonlyMap<string, string>>(new Map());
+  /** The Bench is still drawing the pictures: they spin until it has finished or can't. */
+  let thumbnailsDone = $state(false);
+  const thumbnailsPending = $derived(!thumbnailsDone && !bench.unsupported);
   let list = $state<HTMLElement | null>(null);
   let started = false;
 
@@ -108,6 +113,9 @@
       )
       .catch(() => {
         // Thumbnails are decoration; the names still work without them.
+      })
+      .finally(() => {
+        if (!cancelled) thumbnailsDone = true;
       });
     return () => {
       cancelled = true;
@@ -181,8 +189,18 @@
   let PartInfoDialog = $state.raw<typeof PartInfoDialogComponent | null>(null);
   let info = $state<{ id: string; board: boolean; from: HTMLElement | null } | null>(null);
 
+  /** The info dialog's code is downloading for this entry: its ? button spins. */
+  let infoLoading = $state<string | null>(null);
+
   async function openInfo(id: string, board: boolean, from: HTMLElement | null) {
-    PartInfoDialog ??= (await import('./PartInfoDialog.svelte')).default;
+    if (!PartInfoDialog) {
+      infoLoading = id;
+      try {
+        PartInfoDialog = (await import('./PartInfoDialog.svelte')).default;
+      } finally {
+        infoLoading = null;
+      }
+    }
     info = null;
     await tick();
     info = { id, board, from };
@@ -469,18 +487,15 @@
                   onclick={() => addBoard(def)}
                   onkeydown={(e) => onBoardKeydown(e, def)}
                 >
-                  {#if thumbnails.get(def.id)}
-                    <img
-                      class="thumb"
-                      src={thumbnails.get(def.id)}
-                      alt=""
-                      width="48"
-                      height="48"
-                      draggable="false"
-                    />
-                  {:else}
-                    <span class="thumb placeholder" aria-hidden="true"></span>
-                  {/if}
+                  <LoadingImage
+                    class="thumb"
+                    src={thumbnails.get(def.id)}
+                    pending={thumbnailsPending}
+                    alt=""
+                    width={48}
+                    height={48}
+                    draggable="false"
+                  />
                   <span class="text">
                     <span class="name">{text(def.nameKey)}</span>
                     <span class="description">{text(def.descriptionKey)}</span>
@@ -551,18 +566,15 @@
     onpointerdown={(e) => onPointerDown(e, def)}
     onkeydown={(e) => onKeydown(e, def)}
   >
-    {#if thumbnails.get(def.id)}
-      <img
-        class="thumb"
-        src={thumbnails.get(def.id)}
-        alt=""
-        width="48"
-        height="48"
-        draggable="false"
-      />
-    {:else}
-      <span class="thumb placeholder" aria-hidden="true"></span>
-    {/if}
+    <LoadingImage
+      class="thumb"
+      src={thumbnails.get(def.id)}
+      pending={thumbnailsPending}
+      alt=""
+      width={48}
+      height={48}
+      draggable="false"
+    />
     <span class="text">
       <span class="name">{name}</span>
       <span class="description">{text(def.descriptionKey)}</span>
@@ -597,10 +609,15 @@
     data-tooltip={m['drawer.info']({ name })}
     data-info={id}
     tabindex="-1"
+    aria-busy={infoLoading === id ? 'true' : undefined}
     onclick={(e) => void openInfo(id, board, e.currentTarget)}
     onkeydown={onSideKeydown}
   >
-    <span aria-hidden="true">?</span>
+    {#if infoLoading === id}
+      <Spinner />
+    {:else}
+      <span aria-hidden="true">?</span>
+    {/if}
   </button>
 {/snippet}
 
@@ -858,7 +875,8 @@
     border-color: var(--color-border);
   }
 
-  .thumb {
+  /* The picture's box, drawn by LoadingImage (a spinner until the picture is ready). */
+  .part :global(.thumb) {
     flex: none;
     width: 48px;
     height: 48px;

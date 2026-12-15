@@ -6,6 +6,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { m } from '../paraglide/messages.js';
+  import Spinner from './loading/Spinner.svelte';
   import type { CircuitState } from './circuit-state.svelte';
   import { exportJson, feedback, importFile, share } from './circuitActions.svelte';
   import { actionName } from './labels';
@@ -31,9 +32,18 @@
   // Named saves (#114) load on first use, keeping them out of the first download.
   let SavesDialog = $state.raw<typeof SavesDialogComponent | null>(null);
   let savesOpen = $state(false);
+  /** The dialog's code is downloading: the button spins. */
+  let savesLoading = $state(false);
 
   async function openSaves() {
-    SavesDialog ??= (await import('./saves/SavesDialog.svelte')).default;
+    if (!SavesDialog) {
+      savesLoading = true;
+      try {
+        SavesDialog = (await import('./saves/SavesDialog.svelte')).default;
+      } finally {
+        savesLoading = false;
+      }
+    }
     // Mount afresh each time: the dialog opens itself (showModal) when mounted.
     savesOpen = false;
     await tick();
@@ -49,9 +59,17 @@
   let TemplatesDialog = $state.raw<typeof TemplatesDialogComponent | null>(null);
   let templatesOpen = $state(false);
   let templatesButton: HTMLButtonElement | undefined = $state();
+  let templatesLoading = $state(false);
 
   async function openTemplates() {
-    TemplatesDialog ??= (await import('./templates/TemplatesDialog.svelte')).default;
+    if (!TemplatesDialog) {
+      templatesLoading = true;
+      try {
+        TemplatesDialog = (await import('./templates/TemplatesDialog.svelte')).default;
+      } finally {
+        templatesLoading = false;
+      }
+    }
     templatesOpen = false;
     await tick();
     templatesOpen = true;
@@ -147,9 +165,14 @@
     data-testid="saves-button"
     onclick={openSaves}
     aria-label={m.toolbar_saves()}
+    aria-busy={savesLoading ? 'true' : undefined}
     data-tooltip={m.toolbar_saves()}
   >
-    <ToolIcon name="saves" />
+    {#if savesLoading}
+      <Spinner />
+    {:else}
+      <ToolIcon name="saves" />
+    {/if}
   </button>
   <button
     class="icon-button"
@@ -159,9 +182,14 @@
     data-testid="templates-button"
     onclick={openTemplates}
     aria-label={m.toolbar_templates()}
+    aria-busy={templatesLoading ? 'true' : undefined}
     data-tooltip={m.toolbar_templates()}
   >
-    <ToolIcon name="templates" />
+    {#if templatesLoading}
+      <Spinner />
+    {:else}
+      <ToolIcon name="templates" />
+    {/if}
   </button>
   <button
     type="button"

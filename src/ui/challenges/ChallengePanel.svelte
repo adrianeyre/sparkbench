@@ -11,6 +11,8 @@
   import { unlockState } from '../../learning/progress/record';
   import type { LiveMeasurement } from '../../model/checks/types';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import { formatSig } from '../explain/explain-values';
   import { currentLocale } from '../i18n';
   import { componentName } from '../labels';
@@ -31,6 +33,8 @@
   const challenges = listContent('challenges');
   let loadError = $state(false);
   let starting = $state<string | null>(null);
+  /** Which of CONTENT_STEPS the Challenge being started is on. */
+  let loadStep = $state(1);
 
   $effect(() => {
     void progress.ready();
@@ -51,9 +55,11 @@
   /** Loads a Challenge's JSON and words (#46) and opens it on the Bench. */
   async function start(id: string) {
     starting = id;
+    loadStep = 1;
     loadError = false;
     try {
       const { loadContent } = await import('../../learning/content/loader');
+      loadStep = 2;
       const { item, text } = await loadContent('challenges', id, language);
       session.start({ id, item, text });
     } catch {
@@ -249,10 +255,20 @@
               data-testid="challenge-start"
               data-challenge={challenge.id}
               disabled={!lock.unlocked || starting !== null}
+              aria-busy={starting === challenge.id ? 'true' : undefined}
               onclick={() => start(challenge.id)}
             >
               {m.challenge_start({ title: localised(challenge.titles, language) })}
             </button>
+            {#if starting === challenge.id}
+              <LoadingIndicator
+                title={m['loading.challenge']()}
+                detail={CONTENT_STEPS[loadStep - 1]?.()}
+                step={loadStep}
+                steps={CONTENT_STEPS.length}
+                compact
+              />
+            {/if}
             {#if !lock.unlocked}
               <p class="muted" data-testid="challenge-lock">
                 <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

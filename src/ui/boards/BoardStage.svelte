@@ -5,6 +5,9 @@
 -->
 <script lang="ts">
   import { onMount, type Snippet } from 'svelte';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { afterPaint } from '../loading/paint';
+  import { SCENE_STEPS } from '../loading/steps';
   import type { ComponentDefinition } from '../../model';
   import { m } from '../../paraglide/messages.js';
   import type { BoardStage, StageLabel, StagePreset } from '../../scene';
@@ -52,6 +55,8 @@
   let host = $state<HTMLDivElement | null>(null);
   let stage = $state.raw<BoardStage | null>(null);
   let loading = $state(true);
+  /** Which of SCENE_STEPS the close-up is on while it loads. */
+  let loadStep = $state(1);
   let unsupported = $state(false);
   let preset = $state<StagePreset>('top');
   let turn = $state(true);
@@ -71,8 +76,11 @@
     let cleanup: (() => void)[] = [];
     void (async () => {
       const scene = await import('../../scene');
+      loadStep = 2;
       try {
         const handle = await scene.createRenderer();
+        loadStep = 3;
+        await afterPaint();
         if (disposed || !host) {
           handle.renderer.dispose();
           return;
@@ -199,7 +207,15 @@
         </div>
       {/if}
       {#if loading}
-        <p class="overlay" role="status">{m['bench.loading']()}</p>
+        <div class="overlay">
+          <LoadingIndicator
+            title={m['bench.loading']()}
+            detail={SCENE_STEPS[loadStep - 1]?.()}
+            step={loadStep}
+            steps={SCENE_STEPS.length}
+            tone="overlay"
+          />
+        </div>
       {/if}
       {#if unsupported}
         <p class="overlay">{m['boardStage.unsupported']()}</p>

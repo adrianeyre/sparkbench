@@ -12,6 +12,8 @@
   import { RebuildRound, type RebuildPart } from '../../learning/quiz/rebuild-board';
   import { definitions, featureCentre, type ComponentDefinition } from '../../model';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import BoardStage from '../boards/BoardStage.svelte';
   import { featureName } from '../featureText';
   import { currentLocale } from '../i18n';
@@ -58,10 +60,17 @@
 
   onDestroy(stopClock);
 
+  /** Which of CONTENT_STEPS the content is on while it loads. */
+  let loadStep = $state(1);
+
   $effect(() => {
     let cancelled = false;
+    loadStep = 1;
     void import('../../learning/content/loader')
-      .then(({ loadContent }) => loadContent('quizzes', id, currentLocale()))
+      .then(({ loadContent }) => {
+        loadStep = 2;
+        return loadContent('quizzes', id, currentLocale());
+      })
       .then((loaded) => {
         if (cancelled || loaded.item.type !== 'rebuild-board') return;
         const def = definitions.requireComponent(loaded.item.board);
@@ -224,7 +233,12 @@
   {#if failed}
     <p role="alert">{m['learning.loadFailed']()}</p>
   {:else if !quiz || !board || !view}
-    <p role="status">{m['learning.loading']()}</p>
+    <LoadingIndicator
+      title={m['loading.quiz']()}
+      detail={CONTENT_STEPS[loadStep - 1]?.()}
+      step={loadStep}
+      steps={CONTENT_STEPS.length}
+    />
   {:else}
     <h1 id="{uid}-title" tabindex="-1" bind:this={heading}>{title}</h1>
     <p class="intro">{m['quiz.rebuild.intro']()}</p>

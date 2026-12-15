@@ -4,6 +4,7 @@
 -->
 <script lang="ts">
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
   import { formatScale } from './format';
   import type { SimulationState } from './simulation-state.svelte';
 
@@ -26,10 +27,11 @@
       {/if}
     </p>
     <!-- An Arena Run's physics engine, downloaded the first time (#207, ADR-0073). -->
+    {#if view.physics === 'loading'}
+      <LoadingIndicator title={m['run.physics.loading']()} compact />
+    {/if}
     <p role="status" aria-live="polite" data-testid="physics-status">
-      {#if view.physics === 'loading'}
-        {m['run.physics.loading']()}
-      {:else if view.physics === 'failed'}
+      {#if view.physics === 'failed'}
         <strong>{m['run.physics.failed']()}</strong>
       {/if}
     </p>

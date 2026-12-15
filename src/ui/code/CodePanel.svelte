@@ -45,6 +45,7 @@
   import type { ComponentDefinition, ProgramLanguage } from '../../model/definitions/types';
   import type { Diagnostic } from '../../sim/mcu';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
   import type { CircuitState } from '../circuit-state.svelte';
   import { componentName } from '../labels';
   import { currentSave } from '../saves/saves.svelte';
@@ -560,7 +561,7 @@
       aria-labelledby="code-file-tab-{files.indexOf(shown)}"
     >
       {#await import('./CodeEditor.svelte')}
-        <p class="muted" role="status">{m['code.loading']()}</p>
+        <LoadingIndicator title={m['code.loading']()} compact />
       {:then { default: CodeEditor }}
         {#key `${board.id}:${language}:${shown.name}`}
           <CodeEditor
@@ -598,7 +599,7 @@
   >
     {#if tab === 'flow'}
       {#await import('./flowchart/FlowChartView.svelte')}
-        <p class="muted" role="status">{m['code.flow.loading']()}</p>
+        <LoadingIndicator title={m['code.flow.loading']()} compact />
       {:then { default: FlowChartView }}
         <FlowChartView {files} {language} {running} onselect={selectLines} />
       {:catch}

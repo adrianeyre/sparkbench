@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
   import { currentLocale } from '../i18n';
   import { renderDocument } from './document';
   import { loadDocument, type FooterDocumentName } from './documents';
@@ -19,7 +20,7 @@
 </script>
 
 {#await source}
-  <p role="status">{m['learning.loading']()}</p>
+  <LoadingIndicator title={m['loading.page']()} />
 {:then text}
   <div class="document">
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped by renderDocument -->

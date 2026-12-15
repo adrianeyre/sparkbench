@@ -21,6 +21,7 @@
   import type { ProgramLanguage } from '../../../model/definitions/types';
   import type { buildPythonFlow } from '../../../sim/flowchart/build-python';
   import { m } from '../../../paraglide/messages.js';
+  import LoadingIndicator from '../../loading/LoadingIndicator.svelte';
   import { diagnosticLine } from '../diagnostic-text';
   import FlowBlocks from './FlowBlocks.svelte';
   import { HeldValue } from './held';
@@ -91,7 +92,7 @@
 
 <div class="flow" data-testid="flow-chart">
   {#if result === null}
-    <p class="muted" role="status">{m['code.flow.loading']()}</p>
+    <LoadingIndicator title={m['code.flow.loading']()} compact />
   {:else if !result.ok}
     <p role="alert" class="error" data-testid="flow-chart-error">
       {m['code.flow.error']({ error: diagnosticLine(result.errors[0]!) })}

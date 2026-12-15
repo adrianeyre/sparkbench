@@ -1,6 +1,9 @@
 <script lang="ts">
   import { preferences } from '../settings/preferences.svelte';
   import { onMount } from 'svelte';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { afterPaint } from '../loading/paint';
+  import { SCENE_STEPS } from '../loading/steps';
   import { m } from '../../paraglide/messages.js';
   import { definitions } from '../../model';
   import { editor } from '../editor.svelte';
@@ -57,6 +60,8 @@
     };
   });
   let loading = $state(true);
+  /** Which of SCENE_STEPS the Bench is on while it loads. */
+  let loadStep = $state(1);
   const params = new URLSearchParams(window.location.search);
   const debug = params.has('debug');
 
@@ -69,8 +74,12 @@
     void (async () => {
       // three.js is only downloaded when the Bench is first shown (#14).
       const scene = await import('../../scene');
+      loadStep = 2;
       try {
         const handle = await scene.createRenderer();
+        loadStep = 3;
+        // Show the step before building the scene, which holds the page for a moment.
+        await afterPaint();
         if (disposed || !host) {
           handle.renderer.dispose();
           return;
@@ -328,7 +337,15 @@
   <FocusAnnouncer />
   <QualityHint {active} />
   {#if loading}
-    <p class="overlay-message" role="status">{m['bench.loading']()}</p>
+    <div class="overlay-message loading-overlay">
+      <LoadingIndicator
+        title={m['bench.loading']()}
+        detail={SCENE_STEPS[loadStep - 1]?.()}
+        step={loadStep}
+        steps={SCENE_STEPS.length}
+        tone="overlay"
+      />
+    </div>
   {/if}
   {#if bench.unsupported}
     <div class="unsupported" data-testid="renderer-unsupported">
@@ -399,6 +416,11 @@
     margin: 0;
     text-align: center;
     color: var(--color-overlay-text);
+  }
+
+  /* Below the middle, clear of the empty Bench's start card, which sits at the top. */
+  .loading-overlay {
+    inset: 55% 0 auto 0;
   }
 
   .unsupported {

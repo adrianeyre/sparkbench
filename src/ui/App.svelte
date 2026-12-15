@@ -2,6 +2,7 @@
   import { MediaQuery } from 'svelte/reactivity';
   import { onMount, untrack } from 'svelte';
   import { m } from '../paraglide/messages.js';
+  import LoadingIndicator from './loading/LoadingIndicator.svelte';
   import CircuitToolbar from './CircuitToolbar.svelte';
   import { usesFieldBus } from './code/field-bus';
   import CircuitSummary from './shell/CircuitSummary.svelte';
@@ -125,6 +126,14 @@
     quiz: () => import('./learning/QuizSection.svelte'),
     library: () => import('./library/LibrarySection.svelte'),
     settings: () => import('./settings/SettingsSection.svelte'),
+  };
+  /** Each section's name, for its loading message. */
+  const sectionNames = {
+    missions: m['app.nav.missions'],
+    lessons: m['app.nav.lessons'],
+    quiz: m['app.nav.quiz'],
+    library: m['app.nav.library'],
+    settings: m['app.nav.settings'],
   };
 
   onMount(() => {
@@ -364,7 +373,7 @@
            scene survives a switch to another view and back. -->
           {#await import('./arena/ArenaView.svelte')}
             {#if onBench && views.view === 'arena'}
-              <p class="loading" role="status">{m['learning.loading']()}</p>
+              <LoadingIndicator title={m['loading.named']({ name: m['view.arena']() })} />
             {/if}
           {:then { default: ArenaView }}
             <ArenaView active={onBench && views.view === 'arena'} />
@@ -378,7 +387,7 @@
           <div class="view" data-view={views.view}>
             {#if views.view === 'schematic'}
               {#await import('./schematic/SchematicView.svelte')}
-                <p class="loading" role="status">{m['learning.loading']()}</p>
+                <LoadingIndicator title={m['loading.named']({ name: m['view.schematic']() })} />
               {:then { default: SchematicView }}
                 <SchematicView {editor} {selection} {run} {simulation} explain={modes.explain} />
               {:catch}
@@ -386,7 +395,7 @@
               {/await}
             {:else}
               {#await import('./pcb/PcbView.svelte')}
-                <p class="loading" role="status">{m['learning.loading']()}</p>
+                <LoadingIndicator title={m['loading.named']({ name: m['view.pcb']() })} />
               {:then { default: PcbView }}
                 <PcbView {editor} />
               {:catch}
@@ -419,7 +428,7 @@
             <!-- Learning content loads per language: reload it when the language changes (#122). -->
             {#key currentLocale()}
               {#await sections[section]()}
-                <p class="loading" role="status">{m['learning.loading']()}</p>
+                <LoadingIndicator title={m['loading.named']({ name: sectionNames[section]() })} />
               {:then { default: Section }}
                 <Section />
               {:catch}
@@ -442,7 +451,7 @@
       >
         <!-- Lazy (#177): the code and Serial panels, and their words, load when first shown. -->
         {#await import('./code/CodePanel.svelte')}
-          <p class="loading" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['code.loading']()} />
         {:then { default: CodePanel }}
           <CodePanel
             {editor}
@@ -461,7 +470,7 @@
     {#if serial.open && hasBoard}
       <ToolSlot id="serial" title={m['serial.heading']()} code>
         {#await import('./code/SerialPanel.svelte')}
-          <p class="loading" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['loading.named']({ name: m['serial.heading']() })} />
         {:then { default: SerialPanel }}
           <SerialPanel
             {serial}
@@ -476,7 +485,7 @@
     {#if runOutput.networkOpen && (hasWifi || hasFieldBus || hasRadio)}
       <ToolSlot id="network" title={m['network.heading']()} code>
         {#await import('./code/NetworkPanel.svelte')}
-          <p class="loading" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['loading.named']({ name: m['network.heading']() })} />
         {:then { default: NetworkPanel }}
           <NetworkPanel
             output={runOutput}
@@ -493,7 +502,7 @@
     {#if runOutput.computerOpen && usbHidBoards.length > 0}
       <ToolSlot id="computer" title={m['computer.heading']()} code>
         {#await import('./code/ComputerPanel.svelte')}
-          <p class="loading" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['loading.named']({ name: m['computer.heading']() })} />
         {:then { default: ComputerPanel }}
           <ComputerPanel output={runOutput} boards={usbHidBoards} />
         {:catch}
@@ -504,7 +513,7 @@
     {#if runOutput.sdCardOpen && hasSdCard}
       <ToolSlot id="sd-card" title={m['sdCard.heading']()} code>
         {#await import('./code/SdCardPanel.svelte')}
-          <p class="loading" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['loading.named']({ name: m['sdCard.heading']() })} />
         {:then { default: SdCardPanel }}
           <SdCardPanel output={runOutput} components={editor.circuit.components} />
         {:catch}
@@ -542,7 +551,7 @@
     {#if logic.open}
       <ToolSlot id="logic" title={m['logic.heading']()}>
         {#await import('./instruments/LogicAnalyserPanel.svelte')}
-          <p class="loading" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['loading.named']({ name: m['logic.heading']() })} />
         {:then { default: LogicAnalyserPanel }}
           <LogicAnalyserPanel {logic} {editor} {run} />
         {:catch}
@@ -785,10 +794,6 @@
     :global(.region-panel:not(.collapsed):has([data-code-panel])) {
       width: max(var(--size-panel), min(34rem, 45vw));
     }
-  }
-
-  .loading {
-    padding: var(--space-4);
   }
 
   /* A content page: it flows, and the Shell scrolls it with the footer after it (ADR-0116). */

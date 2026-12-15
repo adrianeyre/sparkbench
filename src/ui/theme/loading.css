@@ -1,0 +1,212 @@
+/*
+ * Loading feedback: a spinner, a progress bar and a line saying what is happening.
+ * Shared by `src/ui/loading/LoadingIndicator.svelte`, `Spinner.svelte`, `LoadingImage.svelte`
+ * and the start-up screen in index.html, which shows before any Svelte code has run.
+ *
+ * A stepped load (the Bench: download the 3D engine, start the graphics, build the scene)
+ * draws one segment per step: finished steps are solid, the current one striped and the
+ * rest empty. A load with no known steps draws a bar that slides along. The words always
+ * say the same thing, so colour and motion are never the only cue.
+ */
+.loading-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text);
+}
+
+.loading-indicator[data-tone='overlay'] {
+  color: var(--color-overlay-text);
+}
+
+/* In a narrow panel or a status line: left-aligned and tight. */
+.loading-indicator[data-size='compact'] {
+  align-items: flex-start;
+  padding: var(--space-2) 0;
+  text-align: start;
+}
+
+.loading-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.loading-detail {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.loading-indicator[data-tone='overlay'] .loading-detail {
+  color: inherit;
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 1.25em;
+  height: 1.25em;
+  border: 0.18em solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  animation: loading-turn 0.8s linear infinite;
+}
+
+.loading-bar {
+  box-sizing: border-box;
+  display: flex;
+  gap: 2px;
+  width: min(16rem, 100%);
+  height: 0.625rem;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+}
+
+.loading-bar > span {
+  flex: 1;
+  border-radius: 999px;
+}
+
+.loading-bar > [data-state='done'] {
+  background: var(--color-accent);
+}
+
+.loading-bar > [data-state='active'] {
+  background: repeating-linear-gradient(-45deg, var(--color-accent) 0 4px, transparent 4px 8px);
+  background-size: 11.3px 100%;
+  animation: loading-stripes 0.6s linear infinite;
+}
+
+.loading-bar[data-indeterminate] > span {
+  flex: none;
+  width: 40%;
+  background: var(--color-accent);
+  animation: loading-slide 1.4s ease-in-out infinite;
+}
+
+.loading-indicator[data-tone='overlay'] .loading-bar {
+  border-color: var(--color-overlay-text);
+  background: var(--color-overlay-bg);
+}
+
+.loading-indicator[data-tone='overlay'] .loading-bar > [data-state='done'],
+.loading-indicator[data-tone='overlay'] .loading-bar[data-indeterminate] > span {
+  background: var(--color-overlay-text);
+}
+
+.loading-indicator[data-tone='overlay'] .loading-bar > [data-state='active'] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-overlay-text) 0 4px,
+    transparent 4px 8px
+  );
+  background-size: 11.3px 100%;
+}
+
+/* An image still on its way: a spinner over its usual grey box. */
+.loading-image {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+.loading-image > img {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: inherit;
+}
+
+.loading-image > img[data-loading] {
+  opacity: 0;
+}
+
+.loading-image > .spinner {
+  grid-area: 1 / 1;
+  width: min(1.5rem, 45%);
+  height: auto;
+  aspect-ratio: 1;
+  border-width: 2px;
+}
+
+@keyframes loading-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes loading-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes loading-stripes {
+  to {
+    background-position: 11.3px 0;
+  }
+}
+
+/*
+ * Reduced motion (#109): tokens.css stops every animation at its last frame, which would
+ * leave the sliding bar off the end. Hold it still in the middle instead; the spinner
+ * stays as a still ring with a gap and the current step keeps its stripes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) .loading-bar[data-indeterminate] > span {
+    margin-inline: auto;
+    animation: none;
+    transform: none;
+  }
+}
+
+:root[data-motion='reduced'] .loading-bar[data-indeterminate] > span {
+  margin-inline: auto;
+  animation: none;
+  transform: none;
+}
+
+/* Windows Contrast Themes drop backgrounds: draw the filled parts in the system's colours. */
+@media (forced-colors: active) {
+  .loading-bar > span {
+    forced-color-adjust: none;
+  }
+
+  .loading-bar > [data-state='done'],
+  .loading-bar[data-indeterminate] > span {
+    background: Highlight;
+  }
+
+  .loading-bar > [data-state='active'] {
+    background: repeating-linear-gradient(-45deg, Highlight 0 4px, transparent 4px 8px);
+    background-size: 11.3px 100%;
+  }
+}
+
+/* The start-up screen in index.html, until the app mounts. */
+.boot-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg);
+}
