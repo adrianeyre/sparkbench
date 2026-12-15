@@ -2,6 +2,12 @@
 
 Each release adds its notes to the top of this file. semantic-release writes them from the commit messages, so nothing here is edited by hand.
 
+## [1.1.0](https://github.com/adrianeyre/sparkbench/compare/v1.0.0...v1.1.0) (2026-12-15)
+
+### Features
+
+* show a spinner, progress bar and status for everything that loads ([b0d73b1](https://github.com/adrianeyre/sparkbench/commit/b0d73b14c61bbd94ab1f52a2274f1c947567da7c))
+
 ## 1.0.0 (2026-12-15)
 
 ### Features
