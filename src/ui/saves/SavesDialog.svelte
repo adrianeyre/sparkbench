@@ -6,6 +6,8 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import LoadingImage from '../loading/LoadingImage.svelte';
   import { getLocale } from '../../paraglide/runtime.js';
   import type { CircuitState } from '../circuit-state.svelte';
   import { feedback } from '../circuitActions.svelte';
@@ -297,7 +299,7 @@
 
   <h3 id="saves-list-heading">{m['saves.listHeading']()}</h3>
   {#if saves === null}
-    <p class="muted">{m['saves.loading']()}</p>
+    <LoadingIndicator title={m['saves.loading']()} compact />
   {:else if saves.length === 0}
     <p class="muted" data-testid="saves-empty">{m['saves.empty']()}</p>
   {/if}
@@ -312,7 +314,7 @@
       {@const isOpen = currentSave.value?.id === save.id}
       <li data-save={save.id} class:open-now={isOpen}>
         {#if save.thumbnail}
-          <img class="thumb" src={save.thumbnail} alt="" width="80" height="50" />
+          <LoadingImage class="thumb" src={save.thumbnail} alt="" width={80} height={50} />
         {:else}
           <span class="thumb placeholder" aria-hidden="true"></span>
         {/if}
@@ -527,7 +529,8 @@
     border-width: 2px;
   }
 
-  .thumb {
+  .thumb,
+  li :global(.loading-image.thumb) {
     flex: none;
     width: 80px;
     height: 50px;

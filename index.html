@@ -27,9 +27,38 @@
     <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#0f2747" />
     <link rel="author" href="https://github.com/adrianeyre" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <!-- With JavaScript off there is nothing to wait for: hide the start-up screen. -->
+    <noscript
+      ><style>
+        .boot-loading {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- The start-up screen (src/ui/loading/boot.ts): shown until the app mounts. -->
+      <div class="boot-loading" id="boot-loading" data-step="1">
+        <div class="loading-indicator" role="status">
+          <p class="loading-title">
+            <span class="spinner" aria-hidden="true"></span>Loading Sparkbench…
+          </p>
+          <div
+            class="loading-bar"
+            role="progressbar"
+            aria-label="Loading Sparkbench…"
+            aria-valuemin="0"
+            aria-valuemax="2"
+            aria-valuenow="0"
+            aria-valuetext="Step 1 of 2: Downloading Sparkbench"
+          >
+            <span data-state="active"></span><span data-state="todo"></span>
+          </div>
+          <p class="loading-detail">Step 1 of 2: Downloading Sparkbench</p>
+        </div>
+      </div>
+    </div>
     <!-- Read by crawlers and shown when JavaScript is off; the app replaces nothing here. -->
     <noscript>
       <main class="noscript">

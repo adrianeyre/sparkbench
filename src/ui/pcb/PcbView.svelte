@@ -9,6 +9,8 @@
   import { definitions } from '../../model';
   import { layoutPcb } from '../../model/pcb/layout';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { PREVIEW_STEPS } from '../loading/steps';
   import type { PcbPreview, PcbViewPreset } from '../../scene/pcb/preview';
   import type { CircuitState } from '../circuit-state.svelte';
   import { download } from '../schematic/schematic-svg';
@@ -32,13 +34,18 @@
   let preview = $state.raw<Preview | null>(null);
   /** 'loading' until the 3D preview is ready; 'flat' when it can't start. */
   let mode = $state<'loading' | '3d' | 'flat'>('loading');
+  /** Which of PREVIEW_STEPS the 3D preview is on while it loads. */
+  let loadStep = $state(1);
   let disposed = false;
 
   $effect(() => {
     if (!host || preview || mode !== 'loading') return;
     const target = host;
     void import('../../scene/pcb/preview')
-      .then(({ PcbPreview }) => PcbPreview.create())
+      .then(({ PcbPreview }) => {
+        loadStep = 2;
+        return PcbPreview.create();
+      })
       .then((created) => {
         if (disposed) return created.dispose();
         created.canvas.classList.add('pcb-canvas');
@@ -201,7 +208,15 @@
     {#if mode === 'flat'}
       <canvas bind:this={flat} class="flat" data-testid="pcb-flat"></canvas>
     {:else if mode === 'loading'}
-      <p class="hint" role="status">{m['learning.loading']()}</p>
+      <div class="hint">
+        <LoadingIndicator
+          title={m['loading.named']({ name: m['view.pcb']() })}
+          detail={PREVIEW_STEPS[loadStep - 1]?.()}
+          step={loadStep}
+          steps={PREVIEW_STEPS.length}
+          tone="overlay"
+        />
+      </div>
     {/if}
   </div>
 </section>

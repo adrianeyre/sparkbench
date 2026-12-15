@@ -22,6 +22,8 @@
   import { builtInDefinitions } from '../../model/definitions';
   import { createCircuitStore } from '../../model/store';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import { CircuitState } from '../circuit-state.svelte';
   import { formatSig } from '../explain/explain-values';
   import { currentLocale } from '../i18n';
@@ -70,10 +72,17 @@
   const run = new RunController(quizEditor, simulation, builtInDefinitions);
   let stopWatching: (() => void) | null = null;
 
+  /** Which of CONTENT_STEPS the content is on while it loads. */
+  let loadStep = $state(1);
+
   $effect(() => {
     let cancelled = false;
+    loadStep = 1;
     void import('../../learning/content/loader')
-      .then(({ loadContent }) => loadContent('quizzes', id, currentLocale()))
+      .then(({ loadContent }) => {
+        loadStep = 2;
+        return loadContent('quizzes', id, currentLocale());
+      })
       .then((loaded) => {
         if (cancelled || loaded.item.type !== 'predict-output') return;
         quiz = loaded.item;
@@ -208,7 +217,12 @@
   {#if failed}
     <p role="alert">{m['learning.loadFailed']()}</p>
   {:else if !quiz || !view}
-    <p role="status">{m['learning.loading']()}</p>
+    <LoadingIndicator
+      title={m['loading.quiz']()}
+      detail={CONTENT_STEPS[loadStep - 1]?.()}
+      step={loadStep}
+      steps={CONTENT_STEPS.length}
+    />
   {:else}
     <h1 id="predict-title" tabindex="-1" bind:this={heading}>{text.title}</h1>
     <div class="bar">

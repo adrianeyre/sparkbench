@@ -12,6 +12,9 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { afterPaint } from '../loading/paint';
+  import { SCENE_STEPS } from '../loading/steps';
   import { definitions, ROBOT_CHASSIS } from '../../model';
   import { m } from '../../paraglide/messages.js';
   import type { ArenaCameraMode, ArenaScene } from '../../scene/arena/arena-scene';
@@ -59,6 +62,8 @@
   let host = $state<HTMLDivElement | null>(null);
   let scene = $state.raw<ArenaScene | null>(null);
   let status = $state<'loading' | 'ready' | 'unsupported'>('loading');
+  /** Which of SCENE_STEPS the Arena is on while it loads. */
+  let loadStep = $state(1);
 
   const arena = $derived(arenaOf(editor.circuit));
   const robotIds = $derived(robotChassisIds(editor.circuit, definitions));
@@ -86,8 +91,11 @@
         import('../../scene/renderer'),
         import('../../scene/arena/arena-scene'),
       ]);
+      loadStep = 2;
       try {
         const handle = await createRenderer();
+        loadStep = 3;
+        await afterPaint();
         if (disposed || !host) {
           handle.renderer.dispose();
           return;
@@ -465,7 +473,15 @@
   <div class="stage">
     <div class="canvas-host" bind:this={host}></div>
     {#if status === 'loading'}
-      <p class="overlay-message" role="status">{m['bench.loading']()}</p>
+      <div class="overlay-message">
+        <LoadingIndicator
+          title={m['loading.named']({ name: m['view.arena']() })}
+          detail={SCENE_STEPS[loadStep - 1]?.()}
+          step={loadStep}
+          steps={SCENE_STEPS.length}
+          tone="overlay"
+        />
+      </div>
     {:else if status === 'unsupported'}
       <div class="overlay-message" data-testid="arena-unsupported">
         <p>{m['bench.unsupported.body']()}</p>

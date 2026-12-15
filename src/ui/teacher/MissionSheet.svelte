@@ -8,6 +8,8 @@
   import type { Sections } from '../../learning/content/markdown';
   import type { Mission } from '../../learning/content/types';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import { currentLocale } from '../i18n';
   import { boardName, componentName } from '../labels';
   import Markdown from '../learning/Markdown.svelte';
@@ -21,6 +23,8 @@
 
   let loaded = $state<{ mission: Mission; text: Sections } | null>(null);
   let failed = $state(false);
+  /** Which of CONTENT_STEPS the sheet is on while it loads. */
+  let loadStep = $state(1);
   let copied = $state<'practice' | 'exam' | null>(null);
   let dialog = $state<HTMLDialogElement | null>(null);
 
@@ -28,8 +32,12 @@
     const wanted = id;
     loaded = null;
     failed = false;
+    loadStep = 1;
     void import('../../learning/content/loader')
-      .then(({ loadContent }) => loadContent('missions', wanted, currentLocale()))
+      .then(({ loadContent }) => {
+        loadStep = 2;
+        return loadContent('missions', wanted, currentLocale());
+      })
       .then(({ item, text }) => {
         if (wanted === id) loaded = { mission: item, text };
       })
@@ -117,7 +125,12 @@
     {#if failed}
       <p role="alert">{m['learning.loadFailed']()}</p>
     {:else if !loaded}
-      <p role="status">{m['teacher.sheet.loading']()}</p>
+      <LoadingIndicator
+        title={m['teacher.sheet.loading']()}
+        detail={CONTENT_STEPS[loadStep - 1]?.()}
+        step={loadStep}
+        steps={CONTENT_STEPS.length}
+      />
     {:else}
       {@const { mission, text } = loaded}
       <article class="sheet" data-testid="mission-sheet-page">

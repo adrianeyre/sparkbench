@@ -9,6 +9,8 @@
   import { createHistory } from '../../model/commands/history';
   import { createCircuitStore } from '../../model/store';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import type { SceneController, SceneHighlight } from '../../scene';
   import { currentLocale } from '../i18n';
   import { componentName } from '../labels';
@@ -59,10 +61,17 @@
 
   onDestroy(() => countdown?.stop());
 
+  /** Which of CONTENT_STEPS the content is on while it loads. */
+  let loadStep = $state(1);
+
   $effect(() => {
     let cancelled = false;
+    loadStep = 1;
     void import('../../learning/content/loader')
-      .then(({ loadContent }) => loadContent('quizzes', id, currentLocale()))
+      .then(({ loadContent }) => {
+        loadStep = 2;
+        return loadContent('quizzes', id, currentLocale());
+      })
       .then((loaded) => {
         if (cancelled || loaded.item.type !== 'find-the-part') return;
         quiz = loaded.item;
@@ -141,7 +150,12 @@
   {#if failed}
     <p role="alert">{m['learning.loadFailed']()}</p>
   {:else if !quiz || !session || !view}
-    <p role="status">{m['learning.loading']()}</p>
+    <LoadingIndicator
+      title={m['loading.quiz']()}
+      detail={CONTENT_STEPS[loadStep - 1]?.()}
+      step={loadStep}
+      steps={CONTENT_STEPS.length}
+    />
   {:else}
     <h1 id="find-title" tabindex="-1" bind:this={heading}>{title}</h1>
     <div class="bar">

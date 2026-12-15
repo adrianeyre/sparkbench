@@ -5,6 +5,9 @@
 <script lang="ts">
   import { preferences } from '../settings/preferences.svelte';
   import { onMount } from 'svelte';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { afterPaint } from '../loading/paint';
+  import { SCENE_STEPS } from '../loading/steps';
   import type { History } from '../../model/commands/history';
   import type { Circuit } from '../../model/circuit';
   import PinCallouts from '../bench/PinCallouts.svelte';
@@ -55,6 +58,8 @@
   let host = $state<HTMLDivElement | null>(null);
   let controller = $state.raw<SceneController | null>(null);
   let loading = $state(true);
+  /** Which of SCENE_STEPS the Bench is on while it loads. */
+  let loadStep = $state(1);
   let unsupported = $state(false);
 
   // The Settings choice, defaulting to the operating system's (#109).
@@ -65,8 +70,11 @@
     let cleanup: (() => void)[] = [];
     void (async () => {
       const scene = await import('../../scene');
+      loadStep = 2;
       try {
         const handle = await scene.createRenderer();
+        loadStep = 3;
+        await afterPaint();
         if (disposed || !host) {
           handle.renderer.dispose();
           return;
@@ -130,7 +138,15 @@
     <PinCallouts {controller} circuit={pinCalloutsFor} />
   {/if}
   {#if loading}
-    <p class="overlay" role="status">{m['bench.loading']()}</p>
+    <div class="overlay">
+      <LoadingIndicator
+        title={m['bench.loading']()}
+        detail={SCENE_STEPS[loadStep - 1]?.()}
+        step={loadStep}
+        steps={SCENE_STEPS.length}
+        tone="overlay"
+      />
+    </div>
   {/if}
   {#if unsupported}
     <p class="overlay">{m['bench.unsupported.body']()}</p>

@@ -13,6 +13,8 @@
   import { createHistory } from '../../model/commands/history';
   import { createCircuitStore } from '../../model/store';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import type { SceneController, SceneHighlight } from '../../scene';
   import { currentLocale } from '../i18n';
   import { componentName } from '../labels';
@@ -47,10 +49,17 @@
   const store = createCircuitStore({ boards: [], components: [], wires: [] });
   const history = createHistory(store);
 
+  /** Which of CONTENT_STEPS the content is on while it loads. */
+  let loadStep = $state(1);
+
   $effect(() => {
     let cancelled = false;
+    loadStep = 1;
     void import('../../learning/content/loader')
-      .then(({ loadContent }) => loadContent('quizzes', id, currentLocale()))
+      .then(({ loadContent }) => {
+        loadStep = 2;
+        return loadContent('quizzes', id, currentLocale());
+      })
       .then((loaded) => {
         if (cancelled || loaded.item.type !== 'spot-the-fault') return;
         quiz = loaded.item;
@@ -171,7 +180,12 @@
   {#if failed}
     <p role="alert">{m['learning.loadFailed']()}</p>
   {:else if !quiz || !view}
-    <p role="status">{m['learning.loading']()}</p>
+    <LoadingIndicator
+      title={m['loading.quiz']()}
+      detail={CONTENT_STEPS[loadStep - 1]?.()}
+      step={loadStep}
+      steps={CONTENT_STEPS.length}
+    />
   {:else}
     <h1 id="spot-title" tabindex="-1" bind:this={heading}>{text.title}</h1>
     <div class="bar">

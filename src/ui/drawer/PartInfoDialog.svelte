@@ -8,6 +8,9 @@
   import { onMount } from 'svelte';
   import { definitions } from '../../model';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import LoadingImage from '../loading/LoadingImage.svelte';
+  import Spinner from '../loading/Spinner.svelte';
   import { listContent } from '../../learning/content/entries';
   import { loadPartAbout } from '../../learning/content/parts';
   import { text } from '../componentText';
@@ -104,6 +107,8 @@
   let about = $state<string | null>(null);
   let aboutLoaded = $state(false);
   let image = $state<string | null>(null);
+  /** The large picture is still being drawn. */
+  let imagePending = $state(false);
   let error = $state('');
   let busy = false;
 
@@ -117,13 +122,17 @@
       .then((markdown) => (about = markdown))
       .catch(() => (about = null))
       .finally(() => (aboutLoaded = true));
-    bench.controller
-      ?.renderThumbnails([definitionId], IMAGE_PX)
-      .then((urls) => {
+    const drawing = bench.controller?.renderThumbnails([definitionId], IMAGE_PX);
+    imagePending = drawing !== undefined;
+    drawing
+      ?.then((urls) => {
         if (!destroyed) image = urls.get(definitionId) ?? null;
       })
       .catch(() => {
         // The picture is decoration; the drawer's small one stays.
+      })
+      .finally(() => {
+        if (!destroyed) imagePending = false;
       });
     return () => {
       destroyed = true;
@@ -193,17 +202,18 @@
 
   <div class="intro">
     <div class="picture">
-      {#if image ?? thumbnail}
-        <img
-          src={image ?? thumbnail}
-          alt={m['partInfo.imageAlt']({ name })}
-          width="240"
-          height="240"
-          data-testid="part-info-image"
-          data-large={image ? '' : undefined}
-        />
-      {:else}
-        <span class="placeholder" aria-hidden="true"></span>
+      <LoadingImage
+        src={image ?? thumbnail}
+        pending={imagePending}
+        alt={m['partInfo.imageAlt']({ name })}
+        width={240}
+        height={240}
+        data-testid="part-info-image"
+        data-large={image ? '' : undefined}
+      />
+      {#if imagePending && !image && thumbnail}
+        <!-- The small picture shows while the large one is drawn. -->
+        <span class="drawing"><Spinner /></span>
       {/if}
     </div>
     <div class="words">
@@ -212,7 +222,7 @@
         {#if about}
           <Markdown source={about} />
         {:else if !aboutLoaded}
-          <p class="muted" role="status">{m['learning.loading']()}</p>
+          <LoadingIndicator title={m['loading.partInfo']()} compact />
         {/if}
       </div>
       {#if use}
@@ -339,13 +349,29 @@
     align-items: start;
   }
 
-  .picture img,
-  .placeholder {
-    display: block;
+  .picture {
+    position: relative;
+  }
+
+  .picture :global(.loading-image) {
+    display: grid;
     width: 240px;
     height: 240px;
     border-radius: var(--radius-md);
     background: var(--color-surface-2);
+  }
+
+  /* A spinner in the corner while the large picture is drawn over the small one. */
+  .drawing {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    display: grid;
+    place-items: center;
+    padding: var(--space-1);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
   }
 
   .summary {
@@ -464,11 +490,14 @@
       grid-template-columns: 1fr;
     }
 
-    .picture img,
-    .placeholder {
+    .picture {
+      width: 160px;
+      margin-inline: auto;
+    }
+
+    .picture :global(.loading-image) {
       width: 160px;
       height: 160px;
-      margin-inline: auto;
     }
   }
 </style>

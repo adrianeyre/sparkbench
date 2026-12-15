@@ -17,6 +17,7 @@
   import type { Component } from '../../model/circuit';
   import { definitions, programLanguageOf, isUsbSerialModule } from '../../model';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
   import { componentName } from '../labels';
   import { runtimeErrorText } from './diagnostic-text';
   import type { SerialMonitor } from './serial.svelte';
@@ -202,7 +203,10 @@
   {#if serial.plotterOpen}
     <!-- The Serial plotter (#250) loads the first time it is shown. -->
     {#await import('./SerialPlotter.svelte')}
-      <p class="muted" role="status">{m['learning.loading']()}</p>
+      <LoadingIndicator
+        title={m['loading.named']({ name: m['serial.plotter.heading']() })}
+        compact
+      />
     {:then { default: SerialPlotter }}
       <SerialPlotter
         {serial}

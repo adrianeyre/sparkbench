@@ -12,6 +12,8 @@
   import { createHistory } from '../../model/commands/history';
   import { createCircuitStore } from '../../model/store';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import { CONTENT_STEPS } from '../loading/steps';
   import { editor } from '../editor.svelte';
   import { currentLocale } from '../i18n';
   import { componentName } from '../labels';
@@ -68,10 +70,17 @@
   let tabButtons: HTMLButtonElement[] = $state([]);
   let heading = $state<HTMLElement | null>(null);
 
+  /** Which of CONTENT_STEPS the content is on while it loads. */
+  let loadStep = $state(1);
+
   $effect(() => {
     let cancelled = false;
+    loadStep = 1;
     void import('../../learning/content/loader')
-      .then(({ loadContent }) => loadContent('lessons', id, currentLocale()))
+      .then(({ loadContent }) => {
+        loadStep = 2;
+        return loadContent('lessons', id, currentLocale());
+      })
       .then((loaded) => {
         if (cancelled) return;
         lesson = loaded.item;
@@ -190,7 +199,12 @@
   {#if failed}
     <p role="alert">{m['learning.loadFailed']()}</p>
   {:else if !lesson}
-    <p role="status">{m['learning.loading']()}</p>
+    <LoadingIndicator
+      title={m['loading.lesson']()}
+      detail={CONTENT_STEPS[loadStep - 1]?.()}
+      step={loadStep}
+      steps={CONTENT_STEPS.length}
+    />
   {:else}
     <h1 id="lesson-title" tabindex="-1" bind:this={heading}>{text.title}</h1>
     <p class="summary">{text.summary}</p>

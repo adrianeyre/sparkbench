@@ -9,6 +9,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { m } from '../../paraglide/messages.js';
+  import LoadingIndicator from '../loading/LoadingIndicator.svelte';
+  import Spinner from '../loading/Spinner.svelte';
   import { savedLayout } from '../saved-layout.svelte';
   import type { CircuitState } from '../circuit-state.svelte';
   import { feedback } from '../circuitActions.svelte';
@@ -28,6 +30,8 @@
   let error = $state('');
   /** A Template is loading: ignore further clicks until it opens. */
   let busy = false;
+  /** The Template loading, shown with a spinner and progress bar. */
+  let opening = $state<string | null>(null);
 
   const language = currentLocale();
   const templates = templateEntries().map((entry) => templateText(entry, language));
@@ -66,6 +70,7 @@
   async function open(id: string, name: string) {
     if (busy) return;
     busy = true;
+    opening = id;
     error = '';
     try {
       const { run } = await openTemplate(editor, id, language);
@@ -76,6 +81,7 @@
       error = m['templates.openFailed']({ name });
     } finally {
       busy = false;
+      opening = null;
     }
   }
 </script>
@@ -141,13 +147,20 @@
               <div class="info">
                 <span class="name">{template.name}</span>
                 <span class="summary">{template.summary}</span>
+                {#if opening === template.id}
+                  <LoadingIndicator title={m['loading.named']({ name: template.name })} compact />
+                {/if}
               </div>
               <button
                 type="button"
                 class="primary open"
                 aria-label={m['templates.openLabel']({ name: template.name })}
+                aria-busy={opening === template.id ? 'true' : undefined}
                 onclick={() => open(template.id, template.name)}
               >
+                {#if opening === template.id}
+                  <Spinner />
+                {/if}
                 {m['templates.open']()}
               </button>
             </li>

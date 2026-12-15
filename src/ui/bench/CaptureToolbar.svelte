@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import { m } from '../../paraglide/messages.js';
+  import Spinner from '../loading/Spinner.svelte';
   import { GIF_LIMITS } from '../capture/gif';
   import { gifRecording, saveScreenshot } from '../capture/capture.svelte';
   import type { RunController } from '../simulation/run-controller.svelte';
@@ -110,19 +111,24 @@
       views.view === 'arena' ||
       busy ||
       gifRecording.recording}
+    aria-busy={busy ? 'true' : undefined}
     onclick={screenshot}
   >
-    <!-- A camera. -->
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-      <path
-        d="M4 8h3l2-3h6l2 3h3v11H4z"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linejoin="round"
-      />
-      <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2" />
-    </svg>
+    {#if busy}
+      <Spinner />
+    {:else}
+      <!-- A camera. -->
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path
+          d="M4 8h3l2-3h6l2 3h3v11H4z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+    {/if}
   </button>
   <button
     type="button"
