@@ -134,8 +134,12 @@ test.describe('Serial plotter (#250)', () => {
     await expect(table.locator('thead th')).toHaveText(['Point', 'Time (s)', 'up', 'down']);
     await expect.poll(() => rows(page).count()).toBeGreaterThan(2);
     // Newest first; each row's values add up to 100 (up:n, down:100 − n).
-    const first = rows(page).first().locator('td');
-    const [up, down] = [await first.nth(1).innerText(), await first.nth(2).innerText()];
+    // Read the row in one go: the table moves on as points arrive, so two reads could
+    // take `up` from one point and `down` from the next.
+    const [, up, down] = await rows(page)
+      .first()
+      .locator('td')
+      .evaluateAll((cells) => cells.map((cell) => cell.textContent?.trim() ?? ''));
     expect(Number(up) + Number(down)).toBe(100);
 
     // Pause holds the table; Resume follows again.
