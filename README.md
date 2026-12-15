@@ -1,5 +1,15 @@
 # Sparkbench
 
+[![CI](https://github.com/adrianeyre/sparkbench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianeyre/sparkbench/actions/workflows/ci.yml?query=branch%3Amain)
+[![End-to-end](https://github.com/adrianeyre/sparkbench/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/adrianeyre/sparkbench/actions/workflows/e2e.yml?query=branch%3Amain)
+[![Release](https://github.com/adrianeyre/sparkbench/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/adrianeyre/sparkbench/actions/workflows/release.yml)
+[![Deploy](https://github.com/adrianeyre/sparkbench/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/adrianeyre/sparkbench/actions/workflows/deploy.yml)
+[![Latest release](https://img.shields.io/github/v/release/adrianeyre/sparkbench?sort=semver)](https://github.com/adrianeyre/sparkbench/releases/latest)
+[![Node](https://img.shields.io/badge/node-26.14.0-339933?logo=node.js&logoColor=white)](package.json)
+[![pnpm](https://img.shields.io/badge/pnpm-12.26.0-F69220?logo=pnpm&logoColor=white)](package.json)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+[![semantic-release](https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
+
 A free 3D electronics simulator in your browser: place Components on a breadboard, wire them up, press **Run** and watch the Circuit behave. Guided Missions, Lessons and Quizzes teach electronics as you go.
 
 - **Live site:** https://sparkbench.adrianeyre.co.uk
