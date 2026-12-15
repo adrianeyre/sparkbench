@@ -56,7 +56,13 @@ import { componentTemplate } from '../geometry/components';
 import { canvasTexture } from '../geometry/helpers';
 import { BENCH_LOOKS, QUALITY, type BenchTheme, type QualityLevel } from '../looks';
 import { plastic } from '../materials';
-import { MAX_PIXEL_RATIO, type Backend, type RendererHandle } from '../renderer';
+import {
+  MAX_PIXEL_RATIO,
+  renderScene,
+  type Backend,
+  type RendererHandle,
+  type SavedRenderState,
+} from '../renderer';
 import {
   CHASE_CAMERA,
   OVERHEAD_TILT,
@@ -293,6 +299,7 @@ export class ArenaScene {
   readonly canvas: HTMLCanvasElement;
   readonly backend: Backend;
   readonly #handle: RendererHandle;
+  readonly #savedRenderState: SavedRenderState = {};
   readonly #options: ArenaSceneOptions;
   readonly #scene = new Scene();
   readonly #camera = new PerspectiveCamera(50, 1, 0.02, 60);
@@ -652,7 +659,7 @@ export class ArenaScene {
     this.#applyCamera(dt);
     const view = this.#camera.matrixWorld.elements.join(',');
     if (this.#dirty || this.alwaysRender || view !== this.#lastView) {
-      this.#handle.renderer.render(this.#scene, this.#camera);
+      renderScene(this.#handle.renderer, this.#scene, this.#camera, this.#savedRenderState);
       this.renderCount += 1;
       this.#framesInWindow += 1;
       this.#dirty = false;
@@ -669,7 +676,7 @@ export class ArenaScene {
   renderNow(): void {
     this.#placeRobots(this.#options.poses());
     this.#applyCamera(0);
-    this.#handle.renderer.render(this.#scene, this.#camera);
+    renderScene(this.#handle.renderer, this.#scene, this.#camera, this.#savedRenderState);
     this.renderCount += 1;
   }
 

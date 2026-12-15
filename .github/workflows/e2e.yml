@@ -25,7 +25,7 @@ jobs:
   e2e-shard:
     name: End-to-end tests (${{ matrix.shard }}/24)
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -49,11 +49,28 @@ jobs:
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: pnpm exec playwright install chromium firefox webkit
 
+      # Usually 40 s, but now and then one machine gets the Ubuntu mirror at a crawl and
+      # takes half an hour, so its tests are cancelled. Give each try four minutes (apt
+      # keeps what it already fetched), and make the last try from the main archive.
       - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm exec playwright install-deps chromium firefox webkit
+        timeout-minutes: 15
+        run: |
+          for attempt in 1 2 3; do
+            if [ "$attempt" = 3 ]; then
+              sudo sed -i 's|http://azure.archive.ubuntu.com|http://archive.ubuntu.com|g' \
+                /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+            fi
+            if timeout 240 pnpm exec playwright install-deps chromium firefox webkit; then
+              exit 0
+            fi
+            echo "::warning::Installing the browsers' system dependencies failed or took too long (try $attempt of 3)"
+            sudo pkill -x apt-get || true
+            sleep 5
+            sudo dpkg --configure -a || true
+          done
+          exit 1
 
       # One retry, not two, so a real failure doesn't triple the run. Playwright stops
       # itself after 25 minutes, before the job's own timeout, so a slow shard reports

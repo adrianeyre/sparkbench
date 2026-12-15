@@ -1,5 +1,5 @@
 diff --git a/build/three.webgpu.js b/build/three.webgpu.js
-index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..f15f7ef577557f68a26b65f6b95793fe3b01a302 100644
+index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..42b3e132f66679f4c05ecd7160e70ba5b499b0ed 100644
 --- a/build/three.webgpu.js
 +++ b/build/three.webgpu.js
 @@ -6683,7 +6683,7 @@ class Attributes extends DataMap {
@@ -47,7 +47,53 @@ index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..f15f7ef577557f68a26b65f6b95793fe
  				node.dispose();
  
  			}
-@@ -46104,7 +46104,7 @@ class WebGPUAttributeUtils {
+@@ -45874,13 +45874,41 @@ class WebGPUAttributeUtils {
+ 			_bufferDescriptor$3.usage = usage;
+ 			_bufferDescriptor$3.mappedAtCreation = true;
+ 
+-			buffer = device.createBuffer( _bufferDescriptor$3 );
++			try {
+ 
+-			_bufferDescriptor$3.reset();
++				buffer = device.createBuffer( _bufferDescriptor$3 );
++
++			} catch ( error ) {
++
++				// Some implementations (SwiftShader's WebGPU) cannot always map a new buffer:
++				// make it unmapped and upload through the queue instead.
++				if ( ! ( error instanceof RangeError ) ) throw error;
++				buffer = undefined;
++
++			}
++
++			if ( buffer !== undefined ) {
++
++				_bufferDescriptor$3.reset();
++
++				new array.constructor( buffer.getMappedRange() ).set( array );
+ 
+-			new array.constructor( buffer.getMappedRange() ).set( array );
++				buffer.unmap();
+ 
+-			buffer.unmap();
++			} else {
++
++				_bufferDescriptor$3.mappedAtCreation = false;
++
++				buffer = device.createBuffer( _bufferDescriptor$3 );
++
++				_bufferDescriptor$3.reset();
++
++				// The queue writes whole 4-byte words: pad to the buffer's size.
++				const bytes = new Uint8Array( size );
++				bytes.set( new Uint8Array( array.buffer, array.byteOffset, array.byteLength ) );
++				device.queue.writeBuffer( buffer, 0, bytes );
++
++			}
+ 
+ 			bufferData.buffer = buffer;
+ 
+@@ -46104,7 +46132,7 @@ class WebGPUAttributeUtils {
  		const bufferAttribute = backend.getBufferAttribute( attribute );
  		const data = backend.get( bufferAttribute );
  
@@ -56,7 +102,7 @@ index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..f15f7ef577557f68a26b65f6b95793fe
  
  		backend.delete( bufferAttribute );
  
-@@ -47331,6 +47331,10 @@ class WebGPUPipelineUtils {
+@@ -47331,6 +47359,10 @@ class WebGPUPipelineUtils {
  
  				}
  
@@ -67,7 +113,7 @@ index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..f15f7ef577557f68a26b65f6b95793fe
  			} );
  
  		} else {
-@@ -47492,6 +47496,10 @@ class WebGPUPipelineUtils {
+@@ -47492,6 +47524,10 @@ class WebGPUPipelineUtils {
  
  				}
  
@@ -79,7 +125,7 @@ index f8fc49fe7df98cbac4609603a1f2a2c6aea79675..f15f7ef577557f68a26b65f6b95793fe
  
  		} else {
 diff --git a/build/three.webgpu.nodes.js b/build/three.webgpu.nodes.js
-index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..5f69d9e11296f4f15367f17af6a03a18850157e2 100644
+index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..5dc15ef1163b627cc259038808594a98ee1236c9 100644
 --- a/build/three.webgpu.nodes.js
 +++ b/build/three.webgpu.nodes.js
 @@ -33217,7 +33217,7 @@ class Attributes extends DataMap {
@@ -127,7 +173,53 @@ index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..5f69d9e11296f4f15367f17af6a03a18
  				node.dispose();
  
  			}
-@@ -87306,7 +87306,7 @@ class WebGPUAttributeUtils {
+@@ -87076,13 +87076,41 @@ class WebGPUAttributeUtils {
+ 			_bufferDescriptor$3.usage = usage;
+ 			_bufferDescriptor$3.mappedAtCreation = true;
+ 
+-			buffer = device.createBuffer( _bufferDescriptor$3 );
++			try {
+ 
+-			_bufferDescriptor$3.reset();
++				buffer = device.createBuffer( _bufferDescriptor$3 );
++
++			} catch ( error ) {
++
++				// Some implementations (SwiftShader's WebGPU) cannot always map a new buffer:
++				// make it unmapped and upload through the queue instead.
++				if ( ! ( error instanceof RangeError ) ) throw error;
++				buffer = undefined;
++
++			}
++
++			if ( buffer !== undefined ) {
++
++				_bufferDescriptor$3.reset();
++
++				new array.constructor( buffer.getMappedRange() ).set( array );
+ 
+-			new array.constructor( buffer.getMappedRange() ).set( array );
++				buffer.unmap();
+ 
+-			buffer.unmap();
++			} else {
++
++				_bufferDescriptor$3.mappedAtCreation = false;
++
++				buffer = device.createBuffer( _bufferDescriptor$3 );
++
++				_bufferDescriptor$3.reset();
++
++				// The queue writes whole 4-byte words: pad to the buffer's size.
++				const bytes = new Uint8Array( size );
++				bytes.set( new Uint8Array( array.buffer, array.byteOffset, array.byteLength ) );
++				device.queue.writeBuffer( buffer, 0, bytes );
++
++			}
+ 
+ 			bufferData.buffer = buffer;
+ 
+@@ -87306,7 +87334,7 @@ class WebGPUAttributeUtils {
  		const bufferAttribute = backend.getBufferAttribute( attribute );
  		const data = backend.get( bufferAttribute );
  
@@ -136,7 +228,7 @@ index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..5f69d9e11296f4f15367f17af6a03a18
  
  		backend.delete( bufferAttribute );
  
-@@ -88533,6 +88533,10 @@ class WebGPUPipelineUtils {
+@@ -88533,6 +88561,10 @@ class WebGPUPipelineUtils {
  
  				}
  
@@ -147,7 +239,7 @@ index 39c897cb2f5f2092419c2cd4f464a88f1151d7d0..5f69d9e11296f4f15367f17af6a03a18
  			} );
  
  		} else {
-@@ -88694,6 +88698,10 @@ class WebGPUPipelineUtils {
+@@ -88694,6 +88726,10 @@ class WebGPUPipelineUtils {
  
  				}
  
@@ -220,10 +312,56 @@ index 1084b2f90288142f45e01ddc9dd44b32eaadce45..7520abf7395759d2be4fd97e9f70d293
  			// if a texture is not ready for use, it falls back to a default texture so it's possible
  			// to use it for rendering. If a texture in this state is disposed, it's important to
 diff --git a/src/renderers/webgpu/utils/WebGPUAttributeUtils.js b/src/renderers/webgpu/utils/WebGPUAttributeUtils.js
-index 4806f614d86d877b353392f1223b2912386c92d3..38c9e19b357c35ddc6dfb76008ae2e249aa17eb7 100644
+index 4806f614d86d877b353392f1223b2912386c92d3..ba4fb7a5f4f38d06ac0b4496faad78be9196920e 100644
 --- a/src/renderers/webgpu/utils/WebGPUAttributeUtils.js
 +++ b/src/renderers/webgpu/utils/WebGPUAttributeUtils.js
-@@ -443,7 +443,7 @@ class WebGPUAttributeUtils {
+@@ -213,13 +213,41 @@ class WebGPUAttributeUtils {
+ 			_bufferDescriptor.usage = usage;
+ 			_bufferDescriptor.mappedAtCreation = true;
+ 
+-			buffer = device.createBuffer( _bufferDescriptor );
++			try {
+ 
+-			_bufferDescriptor.reset();
++				buffer = device.createBuffer( _bufferDescriptor );
++
++			} catch ( error ) {
++
++				// Some implementations (SwiftShader's WebGPU) cannot always map a new buffer:
++				// make it unmapped and upload through the queue instead.
++				if ( ! ( error instanceof RangeError ) ) throw error;
++				buffer = undefined;
++
++			}
++
++			if ( buffer !== undefined ) {
++
++				_bufferDescriptor.reset();
++
++				new array.constructor( buffer.getMappedRange() ).set( array );
+ 
+-			new array.constructor( buffer.getMappedRange() ).set( array );
++				buffer.unmap();
+ 
+-			buffer.unmap();
++			} else {
++
++				_bufferDescriptor.mappedAtCreation = false;
++
++				buffer = device.createBuffer( _bufferDescriptor );
++
++				_bufferDescriptor.reset();
++
++				// The queue writes whole 4-byte words: pad to the buffer's size.
++				const bytes = new Uint8Array( size );
++				bytes.set( new Uint8Array( array.buffer, array.byteOffset, array.byteLength ) );
++				device.queue.writeBuffer( buffer, 0, bytes );
++
++			}
+ 
+ 			bufferData.buffer = buffer;
+ 
+@@ -443,7 +471,7 @@ class WebGPUAttributeUtils {
  		const bufferAttribute = backend.getBufferAttribute( attribute );
  		const data = backend.get( bufferAttribute );
  

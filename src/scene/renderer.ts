@@ -1,4 +1,4 @@
-import { WebGPURenderer } from 'three/webgpu';
+import { RendererUtils, WebGPURenderer, type Camera, type Scene } from 'three/webgpu';
 
 export type Backend = 'webgpu' | 'webgl2';
 
@@ -57,4 +57,35 @@ export async function createRenderer(): Promise<RendererHandle> {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
   renderer.shadowMap.enabled = true;
   return { renderer, backend: isWebGPU ? 'webgpu' : 'webgl2' };
+}
+
+/** What `renderScene` saves before each frame, kept between frames so it allocates once. */
+export interface SavedRenderState {
+  renderer?: RendererUtils.RendererState;
+  scene?: RendererUtils.SceneState;
+}
+
+/**
+ * Renders `scene`, and if the frame throws part-way (a GPU that runs out of memory or
+ * is lost: SwiftShader's WebGPU does this), puts the renderer and scene back as they
+ * were before rethrowing. three.js's shadow pass clears the scene's background and
+ * points the renderer at the shadow map for its own render, and only restores them
+ * when that render returns, so one failed frame would otherwise leave the Bench with
+ * no background, drawing into the shadow map, from then on.
+ */
+export function renderScene(
+  renderer: WebGPURenderer,
+  scene: Scene,
+  camera: Camera,
+  saved: SavedRenderState = {},
+): void {
+  saved.renderer = RendererUtils.saveRendererState(renderer, saved.renderer);
+  saved.scene = RendererUtils.saveSceneState(scene, saved.scene);
+  try {
+    renderer.render(scene, camera);
+  } catch (error) {
+    RendererUtils.restoreRendererState(renderer, saved.renderer);
+    RendererUtils.restoreSceneState(scene, saved.scene);
+    throw error;
+  }
 }

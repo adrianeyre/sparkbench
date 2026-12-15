@@ -196,7 +196,13 @@ import {
   outlineMaterial,
 } from './overlays';
 import { boardStrips, setBoardGhosted, solderJoint, visibleStripCount } from './view-aids';
-import { MAX_PIXEL_RATIO, type Backend, type RendererHandle } from './renderer';
+import {
+  MAX_PIXEL_RATIO,
+  renderScene,
+  type Backend,
+  type RendererHandle,
+  type SavedRenderState,
+} from './renderer';
 
 export type PlacementMode = 'pointer' | 'keyboard';
 
@@ -751,6 +757,7 @@ export class SceneController {
   readonly canvas: HTMLCanvasElement;
   readonly rig = new CameraRig();
   readonly #renderer: RendererHandle['renderer'];
+  readonly #savedRenderState: SavedRenderState = {};
   readonly #scene = new Scene();
   readonly #camera = new PerspectiveCamera(45, 1, 1, 6000);
   readonly #cache = new GeometryCache();
@@ -1169,7 +1176,7 @@ export class SceneController {
     // Render only when the view or the scene changed: an idle Bench costs no GPU time or battery.
     const view = this.#camera.matrixWorld.elements.join(',');
     if (this.#dirty || view !== this.#lastView) {
-      this.#renderer.render(this.#scene, this.#camera);
+      renderScene(this.#renderer, this.#scene, this.#camera, this.#savedRenderState);
       this.#reportFrame();
       this.#dirty = false;
       this.#lastView = view;
@@ -6499,7 +6506,7 @@ export class SceneController {
     try {
       this.#applyCamera();
       this.#renderer.setRenderTarget(target);
-      this.#renderer.render(this.#scene, this.#camera);
+      renderScene(this.#renderer, this.#scene, this.#camera);
       this.#renderer.setRenderTarget(null);
       const pixels = (await this.#renderer.readRenderTargetPixelsAsync(
         target,
